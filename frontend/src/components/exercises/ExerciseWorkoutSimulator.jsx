@@ -751,24 +751,6 @@ export function ExerciseWorkoutSimulator({
           </div>
         </div>
       </div>
-
-      {/* 3. STEP-BY-STEP VISUAL FORM SEQUENCE (Reusable Hybrid 4-Step Component) */}
-      <div className="pt-2">
-        <FourStepVisualFormSequence
-          exercise={exercise}
-          selectedEquipmentSlug={selectedEquipmentSlug}
-          activePhaseProgress={phaseProgress}
-          isPerforming={isPerforming}
-          onSelectStepPhase={(phase) => {
-            setStudioMode('PERFORM');
-            setIsPerforming(false);
-            setPhaseProgress(phase);
-          }}
-          showOpenGuideLink={true}
-          guideHref={`/exercises/${exercise.slug}`}
-          guideLabel="Open Full Exercise Guide"
-        />
-      </div>
     </section>
   );
 }

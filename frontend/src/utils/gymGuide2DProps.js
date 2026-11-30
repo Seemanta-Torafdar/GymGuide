@@ -5,6 +5,30 @@
 // muscle fiber illumination overlays.
 // ============================================================================
 
+let _studioBackdropImg = null;
+let _studioBackdropPromise = null;
+
+export function preloadStudioBackdrop() {
+  if (typeof Image === 'undefined') return Promise.resolve(null);
+  if (!_studioBackdropPromise) {
+    _studioBackdropPromise = new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        _studioBackdropImg = img;
+        resolve(img);
+      };
+      img.onerror = () => resolve(null);
+      img.src = '/images/studio/gym-studio-backdrop.webp?v=3';
+    });
+  }
+  return _studioBackdropPromise;
+}
+
+if (typeof window !== 'undefined') {
+  preloadStudioBackdrop();
+}
+
 /**
  * Draws a 3D perspective tiled studio stage with depth fog, spotlight halo, and horizon.
  */
@@ -21,6 +45,13 @@ export function drawStudioEnvironment(ctx, width, height, isDarkTheme) {
   }
   ctx.fillStyle = skyGrad;
   ctx.fillRect(0, 0, width, height);
+
+  if (isDarkTheme && _studioBackdropImg && _studioBackdropImg.complete && _studioBackdropImg.naturalWidth > 0) {
+    ctx.save();
+    ctx.globalAlpha = 0.88;
+    ctx.drawImage(_studioBackdropImg, 0, 0, width, height * 0.78);
+    ctx.restore();
+  }
 
   // Dark commercial gym steel uprights, rack silhouette & studio rim lighting
   if (isDarkTheme) {
@@ -439,7 +470,7 @@ function getGlowLayer(w, h) {
  */
 export function drawAnatomicalMuscleGlow(
   ctx,
-  { exercise, anchors, phaseProgress, showMuscleOverlay, accentMode, maskCanvas = null }
+  { exercise, anchors, phaseProgress, showMuscleOverlay, accentMode, maskCanvas = null, muscleCanvas = null }
 ) {
   if (!showMuscleOverlay || !exercise) return;
   const p = Math.max(0, Math.min(1, phaseProgress));
@@ -458,6 +489,16 @@ export function drawAnatomicalMuscleGlow(
     typeof ctx.getTransform === 'function';
   const glowLayer = canMask ? getGlowLayer(ctx.canvas.width, ctx.canvas.height) : null;
   const targetCtx = glowLayer ? glowLayer.ctx : ctx;
+
+  if (glowLayer && muscleCanvas) {
+    targetCtx.save();
+    targetCtx.setTransform(1, 0, 0, 1, 0, 0);
+    targetCtx.filter = 'blur(4.5px)';
+    targetCtx.globalAlpha = 1;
+    targetCtx.drawImage(muscleCanvas, 0, 0);
+    targetCtx.filter = 'none';
+    targetCtx.restore();
+  }
 
   if (glowLayer) {
     targetCtx.setTransform(ctx.getTransform());
@@ -543,15 +584,19 @@ export function drawAnatomicalMuscleGlow(
     glowLayer.ctx.drawImage(maskCanvas, 0, 0);
     glowLayer.ctx.restore();
 
-    // Stain silver striations to vivid emerald/teal while keeping dark grooves razor-sharp
+    // Stain muscle fibers to vivid emerald/teal while keeping dark grooves razor-sharp
     ctx.save();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalCompositeOperation = 'color';
-    ctx.globalAlpha = 0.94;
+    ctx.globalAlpha = 0.96;
+    ctx.drawImage(glowLayer.canvas, 0, 0);
+
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.globalAlpha = 0.22;
     ctx.drawImage(glowLayer.canvas, 0, 0);
 
     ctx.globalCompositeOperation = 'soft-light';
-    ctx.globalAlpha = 0.28;
+    ctx.globalAlpha = 0.26;
     ctx.drawImage(glowLayer.canvas, 0, 0);
     ctx.restore();
   }

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "eq-barbell",
+    "slug": "barbell",
+    "name": "Barbell",
+    "category": "Free Weights",
+    "description": "Standard 20kg (45lb) Olympic bar enabling maximal bilateral progressive overload across compound lifts.",
+    "exerciseCount": 14
+  },
+  {
+    "id": "eq-dumbbell",
+    "slug": "dumbbell",
+    "name": "Dumbbell",
+    "category": "Free Weights",
+    "description": "Handheld independent free weights ideal for correcting left/right imbalances and allowing natural joint paths.",
+    "exerciseCount": 20
+  },
+  {
+    "id": "eq-cable",
+    "slug": "cable-machine",
+    "name": "Cable Machine",
+    "category": "Cables & Pulleys",
+    "description": "Adjustable pulley system providing continuous tension throughout the entire range of motion.",
+    "exerciseCount": 12
+  },
+  {
+    "id": "eq-bodyweight",
+    "slug": "bodyweight",
+    "name": "Bodyweight",
+    "category": "Calisthenics",
+    "description": "Zero-equipment movements using your own body mass and gravity to build foundational relative strength.",
+    "exerciseCount": 15
+  },
+  {
+    "id": "eq-pullup-bar",
+    "slug": "pull-up-bar",
+    "name": "Pull-Up Bar",
+    "category": "Calisthenics",
+    "description": "Overhead horizontal bar used for vertical pulling and hanging core exercises.",
+    "exerciseCount": 2
+  },
+  {
+    "id": "eq-ez-bar",
+    "slug": "ez-curl-bar",
+    "name": "EZ-Curl Bar",
+    "category": "Free Weights",
+    "description": "Cambered angled bar designed to place the wrists and elbows in a comfortable semi-supinated angle.",
+    "exerciseCount": 3
+  },
+  {
+    "id": "eq-machine",
+    "slug": "machine",
+    "name": "Machine",
+    "category": "Selectorized / Plate-Loaded",
+    "description": "Guided-path resistance machines providing high stability so beginners can safely isolate target muscles.",
+    "exerciseCount": 10
+  },
+  {
+    "id": "eq-bench",
+    "slug": "bench",
+    "name": "Flat / Adjustable Bench",
+    "category": "Benches & Racks",
+    "description": "Padded support bench adjustable from flat (0°) to incline (15°–75°) or decline angles.",
+    "exerciseCount": 22
+  },
+  {
+    "id": "eq-dip-station",
+    "slug": "dip-station",
+    "name": "Dip Station",
+    "category": "Calisthenics",
+    "description": "Parallel bars supporting bodyweight and weighted vertical pushing exercises for chest and triceps.",
+    "exerciseCount": 2
+  },
+  {
+    "id": "eq-ab-wheel",
+    "slug": "ab-wheel",
+    "name": "Ab Wheel",
+    "category": "Core Accessories",
+    "description": "Dual-handle rolling wheel for dynamic anti-extension anterior core strengthening.",
+    "exerciseCount": 1
+  },
+  {
+    "id": "eq-kettlebell",
+    "slug": "kettlebell",
+    "name": "Kettlebell",
+    "category": "Free Weights",
+    "description": "Cast-iron offset-center weight ideal for carries, swings, goblets, and functional unilateral work.",
+    "exerciseCount": 1
+  },
+  {
+    "id": "eq-smith",
+    "slug": "smith-machine",
+    "name": "Smith Machine",
+    "category": "Benches & Racks",
+    "description": "Fixed vertical track barbell system with integrated safety catches for controlled pressing and calf work.",
+    "exerciseCount": 1
+  }
+]

@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Heart,
   Dumbbell,
+  Video,
 } from 'lucide-react';
 import { ExerciseVisualDemo } from './ExerciseVisualDemo';
 import {
@@ -97,23 +98,26 @@ export function ExerciseCard({ exercise, onQuickPreview, onPerformInStudio }) {
             {formatDifficultyLabel(exercise.difficulty)}
           </span>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            {exercise.youtubeUrl && (
+              <a
+                href={exercise.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white text-[11px] font-bold transition-colors"
+              >
+                <Video className="w-3 h-3" />
+                <span>See Video</span>
+              </a>
+            )}
             {onPerformInStudio && (
               <button
                 type="button"
                 onClick={() => onPerformInStudio(exercise)}
                 className="px-2.5 py-1 rounded-full bg-[#173F35] hover:bg-[#789575] text-white text-[11px] font-bold transition-colors"
               >
-                Perform
-              </button>
-            )}
-            {onQuickPreview && (
-              <button
-                type="button"
-                onClick={() => onQuickPreview(exercise)}
-                className="text-[11px] font-semibold text-[#657565] hover:text-[#173F35] transition-colors"
-              >
-                Preview
+                Select
               </button>
             )}
             <Link

@@ -4,7 +4,9 @@ import { gymGuideApi } from '../services/api.service';
 const GymGuideContext = createContext(null);
 
 const WORKOUT_STORAGE_KEY = 'gymguide_active_workout_v1';
+const WORKOUT_HISTORY_KEY = 'gymguide_workout_history_v1';
 const SAVED_EXERCISES_KEY = 'gymguide_saved_exercises_v1';
+const USER_PREFERENCES_KEY = 'gymguide_user_preferences_v1';
 
 export const DEFAULT_PRESELECTED_EQUIPMENT = [
   'dumbbell',
@@ -14,35 +16,77 @@ export const DEFAULT_PRESELECTED_EQUIPMENT = [
   'bodyweight',
 ];
 
+function loadSavedPreferences() {
+  try {
+    const raw = window.localStorage.getItem(USER_PREFERENCES_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (_) {
+    return null;
+  }
+}
+
 export function GymGuideProvider({ children }) {
+  const initialPrefs = loadSavedPreferences();
+
   const [muscles, setMuscles] = useState([]);
   const [muscleGroups, setMuscleGroups] = useState([]);
   const [equipmentList, setEquipmentList] = useState([]);
-  const [selectedMuscleSlug, setSelectedMuscleSlug] = useState('chest');
+  const [selectedMuscleSlug, setSelectedMuscleSlug] = useState(
+    initialPrefs?.selectedMuscleSlug || 'chest'
+  );
   const [selectedSubMuscleId, setSelectedSubMuscleId] = useState(null);
   const [hasActiveSelection, setHasActiveSelection] = useState(false);
-  const [bodyView, setBodyView] = useState('FRONT'); // 'FRONT' | 'BACK' | 'DUAL'
+  const [bodyView, setBodyView] = useState(initialPrefs?.bodyView || 'FRONT'); // 'FRONT' | 'BACK' | 'DUAL'
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
   const [isWorkoutDrawerOpen, setIsWorkoutDrawerOpen] = useState(false);
-  const [compareSlugs, setCompareSlugs] = useState([
-    'barbell-bench-press',
-    'dumbbell-bench-press',
-  ]);
+  const [compareSlugs, setCompareSlugs] = useState(
+    Array.isArray(initialPrefs?.compareSlugs) && initialPrefs.compareSlugs.length === 2
+      ? initialPrefs.compareSlugs
+      : ['barbell-bench-press', 'dumbbell-bench-press']
+  );
+  const [recentlyViewedExercises, setRecentlyViewedExercises] = useState([]);
   const [loadingInitial, setLoadingInitial] = useState(true);
 
-  // Persistent Discovery Filter State (Preserved across Exercise Details navigation)
-  const [discoveryFilters, setDiscoveryFilters] = useState({
-    category: 'Chest',
-    muscleSlug: 'chest',
-    subRegion: 'ALL',
-    equipment: DEFAULT_PRESELECTED_EQUIPMENT,
+  // Persistent Discovery Filter State (Stored in localStorage across reloads)
+  const [discoveryFilters, setDiscoveryFilters] = useState(() => ({
+    category: initialPrefs?.discoveryFilters?.category || 'Chest',
+    muscleSlug: initialPrefs?.discoveryFilters?.muscleSlug || 'chest',
+    subRegion: initialPrefs?.discoveryFilters?.subRegion || 'ALL',
+    equipment:
+      Array.isArray(initialPrefs?.discoveryFilters?.equipment) &&
+      initialPrefs.discoveryFilters.equipment.length > 0
+        ? initialPrefs.discoveryFilters.equipment
+        : DEFAULT_PRESELECTED_EQUIPMENT,
     searchQuery: '',
-    sortBy: 'popular',
-    difficulty: 'ALL',
-    savedOnly: false,
-  });
+    sortBy: initialPrefs?.discoveryFilters?.sortBy || 'popular',
+    difficulty: initialPrefs?.discoveryFilters?.difficulty || 'ALL',
+    savedOnly: Boolean(initialPrefs?.discoveryFilters?.savedOnly),
+  }));
 
-  // Saved / Favorited Exercises
+  // Persist user preferences in localStorage
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        USER_PREFERENCES_KEY,
+        JSON.stringify({
+          selectedMuscleSlug,
+          bodyView,
+          compareSlugs,
+          discoveryFilters: {
+            category: discoveryFilters.category,
+            muscleSlug: discoveryFilters.muscleSlug,
+            subRegion: discoveryFilters.subRegion,
+            equipment: discoveryFilters.equipment,
+            sortBy: discoveryFilters.sortBy,
+            difficulty: discoveryFilters.difficulty,
+            savedOnly: discoveryFilters.savedOnly,
+          },
+        })
+      );
+    } catch (_) {}
+  }, [selectedMuscleSlug, bodyView, compareSlugs, discoveryFilters]);
+
+  // Saved / Favorited Exercises in localStorage
   const [savedExerciseSlugs, setSavedExerciseSlugs] = useState(() => {
     try {
       const raw = window.localStorage.getItem(SAVED_EXERCISES_KEY);
@@ -75,11 +119,13 @@ export function GymGuideProvider({ children }) {
     );
   }, []);
 
-  // User's Custom Workout Session
+  // User's Custom Workout Session (Persisted in localStorage with sessionStorage fallback)
   const [workoutItems, setWorkoutItems] = useState(() => {
     try {
-      const saved = window.sessionStorage.getItem(WORKOUT_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : [];
+      const localSaved = window.localStorage.getItem(WORKOUT_STORAGE_KEY);
+      if (localSaved) return JSON.parse(localSaved);
+      const sessionSaved = window.sessionStorage.getItem(WORKOUT_STORAGE_KEY);
+      return sessionSaved ? JSON.parse(sessionSaved) : [];
     } catch (_) {
       return [];
     }
@@ -87,23 +133,49 @@ export function GymGuideProvider({ children }) {
 
   useEffect(() => {
     try {
+      window.localStorage.setItem(WORKOUT_STORAGE_KEY, JSON.stringify(workoutItems));
       window.sessionStorage.setItem(WORKOUT_STORAGE_KEY, JSON.stringify(workoutItems));
     } catch (_) {}
   }, [workoutItems]);
+
+  // User's Workout History in localStorage
+  const [workoutHistory, setWorkoutHistory] = useState(() => {
+    try {
+      const raw = window.localStorage.getItem(WORKOUT_HISTORY_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (_) {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(WORKOUT_HISTORY_KEY, JSON.stringify(workoutHistory));
+    } catch (_) {}
+  }, [workoutHistory]);
+
+  const refreshRecentlyViewed = useCallback(async () => {
+    try {
+      const recent = await gymGuideApi.getRecentlyViewedExercises();
+      setRecentlyViewedExercises(recent || []);
+    } catch (_) {}
+  }, []);
 
   useEffect(() => {
     let mounted = true;
     async function loadMetadata() {
       try {
-        const [musclesData, groupsData, eqData] = await Promise.all([
+        const [musclesData, groupsData, eqData, recentData] = await Promise.all([
           gymGuideApi.getMuscles(),
           gymGuideApi.getMuscleGroups(),
           gymGuideApi.getEquipment(),
+          gymGuideApi.getRecentlyViewedExercises(),
         ]);
         if (!mounted) return;
         setMuscles(musclesData || []);
         setMuscleGroups(groupsData || []);
         setEquipmentList(eqData || []);
+        setRecentlyViewedExercises(recentData || []);
       } catch (err) {
         console.error('Failed to load initial GymGuide metadata:', err);
       } finally {
@@ -210,6 +282,36 @@ export function GymGuideProvider({ children }) {
     setWorkoutItems([]);
   }, []);
 
+  const completeAndLogWorkout = useCallback(() => {
+    if (!workoutItems.length) return;
+    const totalSets = workoutItems.reduce((sum, item) => sum + (item.sets || 3), 0);
+    const completedSets = workoutItems.reduce(
+      (sum, item) => sum + Math.min(item.completedSets || 0, item.sets || 3),
+      0
+    );
+    const entry = {
+      id: `wk-${Date.now()}`,
+      completedAt: new Date().toISOString(),
+      exercisesCount: workoutItems.length,
+      totalSets,
+      completedSets: completedSets || totalSets,
+      exercises: workoutItems.map((i) => ({
+        slug: i.slug,
+        name: i.name,
+        sets: i.sets,
+        completedSets: i.completedSets || i.sets,
+      })),
+    };
+    setWorkoutHistory((prev) => [entry, ...prev].slice(0, 25));
+    setWorkoutItems((prev) =>
+      prev.map((item) => ({ ...item, completedSets: 0 }))
+    );
+  }, [workoutItems]);
+
+  const clearWorkoutHistory = useCallback(() => {
+    setWorkoutHistory([]);
+  }, []);
+
   const loadPlanDayIntoWorkout = useCallback((day) => {
     if (!day || !Array.isArray(day.exercises)) return;
     const mapped = day.exercises
@@ -256,7 +358,12 @@ export function GymGuideProvider({ children }) {
     savedExerciseSlugs,
     isExerciseSaved,
     toggleSavedExercise,
+    recentlyViewedExercises,
+    refreshRecentlyViewed,
     workoutItems,
+    workoutHistory,
+    completeAndLogWorkout,
+    clearWorkoutHistory,
     isExerciseInWorkout,
     toggleWorkoutExercise,
     updateWorkoutItemSets,

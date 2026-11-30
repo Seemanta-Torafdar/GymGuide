@@ -18,7 +18,14 @@ import {
   drawCableTower3D,
   drawEquippedProp3D,
   drawAnatomicalMuscleGlow,
+  preloadStudioBackdrop,
 } from './gymGuide2DProps';
+import {
+  FRONT_CHARACTER_REGIONS,
+  BACK_CHARACTER_REGIONS,
+  SIDE_CHARACTER_REGIONS,
+  deriveActiveSubMuscleIdsForExercise,
+} from '../data/characterHitRegions';
 
 const MODEL_PATHS = {
   front: '/images/character/character-front-cutout.png?v=9',
@@ -44,7 +51,7 @@ function loadImage(src) {
  */
 function makeAlignedSprite(
   img,
-  { sx, sy, sw, sh, imgPivotX, imgPivotY, clipPoly = null, roundTop = 0, roundBottom = 0 }
+  { sx, sy, sw, sh, imgPivotX, imgPivotY, clipPoly = null, roundTop = 0, roundBottom = 0, limbPart = 'torso', sideHint = 'ALL' }
 ) {
   const canvas = document.createElement('canvas');
   canvas.width = sw;
@@ -93,15 +100,39 @@ function makeAlignedSprite(
         alpha = Math.round(alpha * Math.min(1, (0.25 + edgeRatio * 0.75) * ovalWeight));
       }
 
+      // Feather inner armpit/pectoral vertical seam on rotating upper-arm sprites so raising arms never shows a straight cut line
+      if (alpha > 0 && limbPart === 'upperArm' && y < 96) {
+        const innerDist = sideHint === 'L' ? sw - 1 - x : sideHint === 'R' ? x : 999;
+        if (innerDist < 22) {
+          const seamFade = Math.max(0, innerDist / 22);
+          alpha = Math.round(alpha * (0.15 + 0.85 * seamFade));
+        }
+      }
+
       d[idx + 3] = alpha;
     }
   }
   ctx.putImageData(imgData, 0, 0);
 
+  const regions =
+    img.width === 316
+      ? FRONT_CHARACTER_REGIONS
+      : img.width === 302
+      ? BACK_CHARACTER_REGIONS
+      : SIDE_CHARACTER_REGIONS;
+
   return {
     canvas,
     w: sw,
     h: sh,
+    sx,
+    sy,
+    imgPivotX,
+    imgPivotY,
+    clipPoly,
+    regions,
+    limbPart,
+    sideHint,
     pivotX: imgPivotX - sx,
     pivotY: imgPivotY - sy,
   };
@@ -175,6 +206,7 @@ export function loadGymGuide2DSprites() {
       loadImage(MODEL_PATHS.front),
       loadImage(MODEL_PATHS.back),
       loadImage(MODEL_PATHS.side),
+      preloadStudioBackdrop(),
     ]).then(([frontImg, backImg, sideImg]) => {
       // =====================================================================
       // 1. FRONT RIG (316 x 675, Torso Origin = (158, 325))
@@ -199,56 +231,68 @@ export function loadGymGuide2DSprites() {
           sx: 112, sy: 0, sw: 94, sh: 122,
           imgPivotX: 159, imgPivotY: 108,
           roundBottom: 12,
+          limbPart: 'head',
         }),
         torso: makeAlignedSprite(frontImg, {
-          sx: 78, sy: 100, sw: 162, sh: 298,
+          sx: 72, sy: 100, sw: 174, sh: 298,
           imgPivotX: FRONT_REF.x, imgPivotY: FRONT_REF.y,
+          limbPart: 'torso',
           clipPoly: [
-            [122, 100], [196, 100], [220, 128], [218, 180],
-            [215, 232], [240, 358], [218, 396], [164, 396],
+            [122, 100], [196, 100], [234, 128], [230, 184],
+            [218, 232], [240, 358], [218, 396], [164, 396],
             [158, 384], [152, 396], [98, 396], [80, 358],
-            [102, 232], [98, 180], [96, 128],
+            [100, 232], [88, 184], [84, 128],
           ],
         }),
         lUpperArm: makeAlignedSprite(frontImg, {
-          sx: 30, sy: 122, sw: 68, sh: 130,
+          sx: 26, sy: 120, sw: 78, sh: 132,
           imgPivotX: 82, imgPivotY: 148,
-          roundTop: 18, roundBottom: 14,
+          roundTop: 26, roundBottom: 18,
+          limbPart: 'upperArm', sideHint: 'L',
         }),
         lForearm: makeAlignedSprite(frontImg, {
           sx: 6, sy: 222, sw: 72, sh: 178,
           imgPivotX: 58, imgPivotY: 235,
-          roundTop: 14,
+          roundTop: 16,
+          limbPart: 'forearm', sideHint: 'L',
+          clipPoly: [[6, 222], [76, 222], [68, 318], [52, 398], [6, 398]],
         }),
         rUpperArm: makeAlignedSprite(frontImg, {
-          sx: 218, sy: 122, sw: 68, sh: 130,
+          sx: 212, sy: 120, sw: 78, sh: 132,
           imgPivotX: 235, imgPivotY: 148,
-          roundTop: 18, roundBottom: 14,
+          roundTop: 26, roundBottom: 18,
+          limbPart: 'upperArm', sideHint: 'R',
         }),
         rForearm: makeAlignedSprite(frontImg, {
           sx: 236, sy: 222, sw: 74, sh: 178,
           imgPivotX: 258, imgPivotY: 235,
-          roundTop: 14,
+          roundTop: 16,
+          limbPart: 'forearm', sideHint: 'R',
+          clipPoly: [[240, 222], [310, 222], [310, 398], [264, 398], [248, 318]],
         }),
         lThigh: makeAlignedSprite(frontImg, {
           sx: 76, sy: 334, sw: 80, sh: 132,
           imgPivotX: 118, imgPivotY: 352,
           roundTop: 18, roundBottom: 16,
+          limbPart: 'thigh', sideHint: 'L',
         }),
         lShin: makeAlignedSprite(frontImg, {
           sx: 46, sy: 432, sw: 98, sh: 243,
           imgPivotX: 114, imgPivotY: 448,
           roundTop: 16,
+          limbPart: 'shin', sideHint: 'L',
         }),
         rThigh: makeAlignedSprite(frontImg, {
           sx: 160, sy: 334, sw: 80, sh: 132,
           imgPivotX: 200, imgPivotY: 352,
           roundTop: 18, roundBottom: 16,
+          limbPart: 'thigh', sideHint: 'R',
         }),
         rShin: makeAlignedSprite(frontImg, {
           sx: 174, sy: 432, sw: 100, sh: 243,
           imgPivotX: 204, imgPivotY: 448,
           roundTop: 16,
+          limbPart: 'shin', sideHint: 'R',
         }),
       };
 
@@ -275,55 +319,67 @@ export function loadGymGuide2DSprites() {
           sx: 106, sy: 0, sw: 92, sh: 120,
           imgPivotX: 152, imgPivotY: 108,
           roundBottom: 12,
+          limbPart: 'head',
         }),
         torso: makeAlignedSprite(backImg, {
-          sx: 68, sy: 98, sw: 168, sh: 294,
+          sx: 62, sy: 98, sw: 180, sh: 294,
           imgPivotX: BACK_REF.x, imgPivotY: BACK_REF.y,
+          limbPart: 'torso',
           clipPoly: [
-            [114, 98], [190, 98], [214, 128], [212, 178],
-            [206, 232], [232, 355], [214, 390], [88, 390],
-            [72, 355], [96, 232], [90, 178], [90, 128],
+            [114, 98], [190, 98], [228, 128], [224, 184],
+            [210, 232], [232, 355], [214, 390], [88, 390],
+            [72, 355], [92, 232], [78, 184], [76, 128],
           ],
         }),
         lUpperArm: makeAlignedSprite(backImg, {
-          sx: 24, sy: 122, sw: 68, sh: 130,
+          sx: 20, sy: 120, sw: 76, sh: 132,
           imgPivotX: 74, imgPivotY: 148,
-          roundTop: 18, roundBottom: 14,
+          roundTop: 26, roundBottom: 18,
+          limbPart: 'upperArm', sideHint: 'L',
         }),
         lForearm: makeAlignedSprite(backImg, {
           sx: 4, sy: 222, sw: 70, sh: 178,
           imgPivotX: 52, imgPivotY: 235,
-          roundTop: 14,
+          roundTop: 16,
+          limbPart: 'forearm', sideHint: 'L',
+          clipPoly: [[4, 222], [72, 222], [62, 318], [46, 398], [4, 398]],
         }),
         rUpperArm: makeAlignedSprite(backImg, {
-          sx: 210, sy: 122, sw: 68, sh: 130,
+          sx: 206, sy: 120, sw: 76, sh: 132,
           imgPivotX: 228, imgPivotY: 148,
-          roundTop: 18, roundBottom: 14,
+          roundTop: 26, roundBottom: 18,
+          limbPart: 'upperArm', sideHint: 'R',
         }),
         rForearm: makeAlignedSprite(backImg, {
           sx: 228, sy: 222, sw: 72, sh: 178,
           imgPivotX: 252, imgPivotY: 235,
-          roundTop: 14,
+          roundTop: 16,
+          limbPart: 'forearm', sideHint: 'R',
+          clipPoly: [[232, 222], [300, 222], [300, 398], [256, 398], [240, 318]],
         }),
         lThigh: makeAlignedSprite(backImg, {
           sx: 66, sy: 334, sw: 86, sh: 134,
           imgPivotX: 108, imgPivotY: 352,
           roundTop: 18, roundBottom: 16,
+          limbPart: 'thigh', sideHint: 'L',
         }),
         lShin: makeAlignedSprite(backImg, {
           sx: 38, sy: 432, sw: 98, sh: 243,
           imgPivotX: 106, imgPivotY: 448,
           roundTop: 16,
+          limbPart: 'shin', sideHint: 'L',
         }),
         rThigh: makeAlignedSprite(backImg, {
           sx: 150, sy: 334, sw: 86, sh: 134,
           imgPivotX: 196, imgPivotY: 352,
           roundTop: 18, roundBottom: 16,
+          limbPart: 'thigh', sideHint: 'R',
         }),
         rShin: makeAlignedSprite(backImg, {
           sx: 164, sy: 432, sw: 102, sh: 243,
           imgPivotX: 198, imgPivotY: 448,
           roundTop: 16,
+          limbPart: 'shin', sideHint: 'R',
         }),
       };
 
@@ -347,10 +403,12 @@ export function loadGymGuide2DSprites() {
           sx: 22, sy: 0, sw: 112, sh: 118,
           imgPivotX: 70, imgPivotY: 108,
           roundBottom: 12,
+          limbPart: 'head',
         }),
         torso: makeAlignedSprite(cleanSideImg, {
           sx: 8, sy: 104, sw: 136, sh: 266,
           imgPivotX: SIDE_REF.x, imgPivotY: SIDE_REF.y,
+          limbPart: 'torso',
           clipPoly: [
             [40, 104], [100, 104], [134, 152], [138, 224],
             [132, 344], [100, 366], [30, 366], [24, 300],
@@ -362,6 +420,7 @@ export function loadGymGuide2DSprites() {
         armUpper: makeAlignedSprite(sideImg, {
           sx: 18, sy: 122, sw: 74, sh: 128,
           imgPivotX: 56, imgPivotY: 152,
+          limbPart: 'upperArm',
           clipPoly: [
             [28, 124], [86, 128], [90, 180], [88, 242],
             [44, 244], [30, 190], [22, 152],
@@ -371,6 +430,7 @@ export function loadGymGuide2DSprites() {
         armForearm: makeAlignedSprite(sideImg, {
           sx: 40, sy: 224, sw: 110, sh: 174,
           imgPivotX: 64, imgPivotY: 236,
+          limbPart: 'forearm',
           clipPoly: [
             [42, 224], [88, 224], [104, 260], [122, 296],
             [142, 336], [149, 376], [136, 396], [102, 394],
@@ -382,11 +442,13 @@ export function loadGymGuide2DSprites() {
           sx: 22, sy: 320, sw: 112, sh: 152,
           imgPivotX: 74, imgPivotY: 336,
           roundTop: 22, roundBottom: 18,
+          limbPart: 'thigh',
         }),
         shin: makeAlignedSprite(sideImg, {
           sx: 4, sy: 432, sw: 138, sh: 243,
           imgPivotX: 72, imgPivotY: 448,
           roundTop: 18,
+          limbPart: 'shin',
         }),
       };
 
@@ -400,7 +462,12 @@ let _cachedMaskCanvas = null;
 let _cachedMaskCtx = null;
 let _charMaskCtx = null;
 
-function beginCharMask(ctx) {
+let _cachedMuscleCanvas = null;
+let _cachedMuscleCtx = null;
+let _charMuscleCtx = null;
+let _activeMuscleTheme = null;
+
+function beginCharMask(ctx, exercise, phaseProgress, accentMode) {
   if (
     typeof document === 'undefined' ||
     !ctx?.canvas?.width ||
@@ -408,15 +475,23 @@ function beginCharMask(ctx) {
     typeof ctx.getTransform !== 'function'
   ) {
     _charMaskCtx = null;
-    return null;
+    _charMuscleCtx = null;
+    _activeMuscleTheme = null;
+    return { maskCanvas: null, muscleCanvas: null };
   }
   if (!_cachedMaskCanvas) {
     _cachedMaskCanvas = document.createElement('canvas');
     _cachedMaskCtx = _cachedMaskCanvas.getContext('2d');
   }
-  if (!_cachedMaskCtx) {
+  if (!_cachedMuscleCanvas) {
+    _cachedMuscleCanvas = document.createElement('canvas');
+    _cachedMuscleCtx = _cachedMuscleCanvas.getContext('2d');
+  }
+  if (!_cachedMaskCtx || !_cachedMuscleCtx) {
     _charMaskCtx = null;
-    return null;
+    _charMuscleCtx = null;
+    _activeMuscleTheme = null;
+    return { maskCanvas: null, muscleCanvas: null };
   }
   if (
     _cachedMaskCanvas.width !== ctx.canvas.width ||
@@ -424,12 +499,33 @@ function beginCharMask(ctx) {
   ) {
     _cachedMaskCanvas.width = ctx.canvas.width;
     _cachedMaskCanvas.height = ctx.canvas.height;
+    _cachedMuscleCanvas.width = ctx.canvas.width;
+    _cachedMuscleCanvas.height = ctx.canvas.height;
   } else {
     _cachedMaskCtx.setTransform(1, 0, 0, 1, 0, 0);
     _cachedMaskCtx.clearRect(0, 0, _cachedMaskCanvas.width, _cachedMaskCanvas.height);
+    _cachedMuscleCtx.setTransform(1, 0, 0, 1, 0, 0);
+    _cachedMuscleCtx.clearRect(0, 0, _cachedMuscleCanvas.width, _cachedMuscleCanvas.height);
   }
   _charMaskCtx = _cachedMaskCtx;
-  return _cachedMaskCanvas;
+  _charMuscleCtx = _cachedMuscleCtx;
+
+  if (exercise) {
+    const p = Math.max(0, Math.min(1, Number(phaseProgress ?? 0.5)));
+    _activeMuscleTheme = {
+      primarySlugs: new Set((exercise.primaryMuscles || []).map((m) => m.slug)),
+      secondarySlugs: new Set((exercise.secondaryMuscles || []).map((m) => m.slug)),
+      activeSubIds: deriveActiveSubMuscleIdsForExercise(exercise),
+      primaryCol: accentMode === 'emerald' ? '#18C978' : '#DC1414',
+      secondaryCol: accentMode === 'emerald' ? '#76CBB3' : '#F59E0B',
+      primaryAlpha: 0.76 + 0.22 * p,
+      secondaryAlpha: 0.52 + 0.22 * p,
+    };
+  } else {
+    _activeMuscleTheme = null;
+  }
+
+  return { maskCanvas: _cachedMaskCanvas, muscleCanvas: _cachedMuscleCanvas };
 }
 
 function drawLimbSprite(
@@ -461,6 +557,82 @@ function drawLimbSprite(
     _charMaskCtx.scale(scale, scale * scaleYMult);
     _charMaskCtx.drawImage(sprite.canvas, -sprite.pivotX, -sprite.pivotY);
     _charMaskCtx.restore();
+  }
+
+  // Occlude any underlying limb's muscle highlight when a nearer limb overlaps it (e.g. forearm curling over biceps)
+  if (_charMuscleCtx) {
+    _charMuscleCtx.save();
+    _charMuscleCtx.setTransform(ctx.getTransform());
+    _charMuscleCtx.translate(wx, wy);
+    _charMuscleCtx.rotate(angleRad);
+    _charMuscleCtx.scale(scale, scale * scaleYMult);
+    _charMuscleCtx.globalCompositeOperation = 'destination-out';
+    _charMuscleCtx.drawImage(sprite.canvas, -sprite.pivotX, -sprite.pivotY);
+    _charMuscleCtx.restore();
+  }
+
+  if (_charMuscleCtx && _activeMuscleTheme && sprite.regions && sprite.limbPart !== 'head' && typeof Path2D !== 'undefined') {
+    const LIMB_ALLOWED_SLUGS = {
+      torso: new Set(['chest', 'trapezius', 'latissimus-dorsi', 'lower-back', 'rectus-abdominis', 'obliques', 'glutes']),
+      upperArm: new Set(['front-deltoids', 'rear-deltoids', 'biceps', 'triceps']),
+      forearm: new Set(['forearms']),
+      thigh: new Set(['quadriceps', 'hamstrings']),
+      shin: new Set(['calves']),
+    };
+    const allowedForLimb = LIMB_ALLOWED_SLUGS[sprite.limbPart] || LIMB_ALLOWED_SLUGS.torso;
+    const {
+      primarySlugs,
+      secondarySlugs,
+      activeSubIds,
+      primaryCol,
+      secondaryCol,
+      primaryAlpha,
+      secondaryAlpha,
+    } = _activeMuscleTheme;
+
+    _charMuscleCtx.save();
+    _charMuscleCtx.setTransform(ctx.getTransform());
+    _charMuscleCtx.translate(wx, wy);
+    _charMuscleCtx.rotate(angleRad);
+    _charMuscleCtx.scale(scale, scale * scaleYMult);
+
+    if (sprite.clipPoly && sprite.clipPoly.length >= 3) {
+      _charMuscleCtx.beginPath();
+      sprite.clipPoly.forEach(([px, py], i) => {
+        if (i === 0) _charMuscleCtx.moveTo(px - sprite.imgPivotX, py - sprite.imgPivotY);
+        else _charMuscleCtx.lineTo(px - sprite.imgPivotX, py - sprite.imgPivotY);
+      });
+      _charMuscleCtx.closePath();
+      _charMuscleCtx.clip();
+    } else {
+      _charMuscleCtx.beginPath();
+      _charMuscleCtx.rect(-sprite.pivotX, -sprite.pivotY, sprite.w, sprite.h);
+      _charMuscleCtx.clip();
+    }
+
+    _charMuscleCtx.translate(-sprite.imgPivotX, -sprite.imgPivotY);
+
+    for (const reg of sprite.regions) {
+      if (!allowedForLimb.has(reg.slug)) continue;
+      const isPrimSlug = primarySlugs.has(reg.slug);
+      const isSecSlug = !isPrimSlug && secondarySlugs.has(reg.slug);
+      if (!isPrimSlug && !isSecSlug) continue;
+
+      const isSubMatched = activeSubIds.size === 0 || activeSubIds.has(reg.id);
+      if (isPrimSlug && isSubMatched) {
+        _charMuscleCtx.fillStyle = primaryCol;
+        _charMuscleCtx.globalAlpha = isFar ? primaryAlpha * 0.78 : primaryAlpha;
+      } else {
+        _charMuscleCtx.fillStyle = secondaryCol;
+        _charMuscleCtx.globalAlpha = isFar ? secondaryAlpha * 0.72 : secondaryAlpha;
+      }
+
+      for (const d of reg.paths) {
+        _charMuscleCtx.fill(new Path2D(d));
+      }
+    }
+
+    _charMuscleCtx.restore();
   }
 }
 
@@ -521,7 +693,7 @@ export function renderGymGuide2DFrame(ctx, sprites, options) {
     nameLower.includes('incline push');
 
   drawStudioEnvironment(ctx, width, height, isDarkTheme);
-  const maskCanvas = beginCharMask(ctx);
+  const { maskCanvas, muscleCanvas } = beginCharMask(ctx, exercise, p, accentMode);
 
   const LOGICAL_W = 640;
   const LOGICAL_H = 360;
@@ -1068,8 +1240,8 @@ export function renderGymGuide2DFrame(ctx, sprites, options) {
       drawLimbSprite(ctx, s.head, neck.x, neck.y, torsoAng * 0.45, S);
 
       const sh = socketWorld(s, 'shoulder', torsoOrigin.x, torsoOrigin.y, torsoAng, S);
-      const uArmAng = isSquat ? -0.45 : isRow ? lerp(0.0, -0.78, p) : isDip ? lerp(0.15, -0.95, p) : -torsoAng * 0.65;
-      const fArmAng = isSquat ? -2.4 : isRow ? lerp(0.05, 0.15, p) : 0.05;
+      const uArmAng = isSquat ? 0.35 : isRow ? lerp(0.0, -0.78, p) : isDip ? lerp(0.15, -0.95, p) : -torsoAng * 0.65;
+      const fArmAng = isSquat ? -2.25 : isRow ? lerp(0.05, 0.15, p) : 0.05;
 
       drawLimbSprite(ctx, s.armUpper, sh.x, sh.y, uArmAng, S);
       const elb = boneEndWorld(s, 'shoulder', 'elbow', sh.x, sh.y, uArmAng, S);
@@ -1077,7 +1249,7 @@ export function renderGymGuide2DFrame(ctx, sprites, options) {
       const hand = boneEndWorld(s, 'elbow', 'hand', elb.x, elb.y, fArmAng, S);
 
       if (isSquat && eqKind === 'barbell') {
-        drawEquippedProp3D(ctx, 'barbell', sh.x - 10, sh.y - 12, 0, 1.0);
+        drawEquippedProp3D(ctx, 'barbell', sh.x - 6, sh.y - 4, 0, 1.0);
       } else if (!isCalf && !isDip) {
         drawEquippedProp3D(ctx, eqKind, hand.x, hand.y, 0, 0.96);
       }
@@ -1251,8 +1423,11 @@ export function renderGymGuide2DFrame(ctx, sprites, options) {
     showMuscleOverlay,
     accentMode,
     maskCanvas,
+    muscleCanvas,
   });
   _charMaskCtx = null;
+  _charMuscleCtx = null;
+  _activeMuscleTheme = null;
 
   ctx.restore();
 

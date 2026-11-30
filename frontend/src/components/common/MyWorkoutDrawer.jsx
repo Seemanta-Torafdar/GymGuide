@@ -7,6 +7,9 @@ import {
   Plus,
   Minus,
   Activity,
+  CheckCircle2,
+  History,
+  HardDrive,
 } from 'lucide-react';
 import { useGymGuide } from '../../context/GymGuideContext';
 
@@ -16,6 +19,9 @@ export function MyWorkoutDrawer() {
     isWorkoutDrawerOpen,
     setIsWorkoutDrawerOpen,
     workoutItems,
+    workoutHistory,
+    completeAndLogWorkout,
+    clearWorkoutHistory,
     updateWorkoutItemSets,
     toggleCompletedSet,
     removeWorkoutExercise,
@@ -65,6 +71,14 @@ export function MyWorkoutDrawer() {
           >
             <X className="w-4 h-4" />
           </button>
+        </div>
+
+        {/* Browser LocalStorage Persistence Notice */}
+        <div className="px-5 py-2 bg-[#F1F2E8] border-b border-[#D2D9C5] flex items-center gap-2 text-[11px] text-[#657565]">
+          <HardDrive className="w-3.5 h-3.5 text-[#173F35] shrink-0" />
+          <span>
+            Saved exercises, workout sessions &amp; history are stored locally in this browser (<code>localStorage</code>).
+          </span>
         </div>
 
         {/* Progress Bar */}
@@ -208,11 +222,58 @@ export function MyWorkoutDrawer() {
               </div>
             ))
           )}
+
+          {/* Workout History Stored in Browser localStorage */}
+          {workoutHistory?.length > 0 && (
+            <div className="pt-3 border-t border-[#D2D9C5] space-y-2">
+              <div className="flex items-center justify-between text-xs">
+                <span className="inline-flex items-center gap-1.5 font-bold text-[#173F35]">
+                  <History className="w-3.5 h-3.5" />
+                  <span>Workout History ({workoutHistory.length})</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={clearWorkoutHistory}
+                  className="text-[11px] font-semibold text-[#657565] hover:text-rose-700"
+                >
+                  Clear History
+                </button>
+              </div>
+              <div className="space-y-1.5">
+                {workoutHistory.slice(0, 5).map((log) => (
+                  <div
+                    key={log.id}
+                    className="p-2.5 rounded-xl bg-white border border-[#D2D9C5] text-[11px] flex items-center justify-between gap-2"
+                  >
+                    <div>
+                      <p className="font-bold text-[#263B2D]">
+                        {log.exercisesCount} Exercises • {log.completedSets}/{log.totalSets} Sets
+                      </p>
+                      <p className="text-[10px] text-[#657565] truncate max-w-[230px]">
+                        {(log.exercises || []).map((e) => e.name).join(', ')}
+                      </p>
+                    </div>
+                    <span className="text-[10px] font-mono text-[#657565] shrink-0">
+                      {new Date(log.completedAt).toLocaleDateString()}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Drawer Footer */}
         {workoutItems.length > 0 && (
           <div className="p-4 bg-[#E5E8CE] border-t border-[#D2D9C5] space-y-2.5">
+            <button
+              type="button"
+              onClick={completeAndLogWorkout}
+              className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#18C978] hover:bg-[#14b068] text-[#173F35] text-xs font-extrabold transition-all cursor-pointer"
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              <span>Finish &amp; Log Workout to Browser History</span>
+            </button>
             <div className="flex items-center justify-between gap-2">
               <button
                 type="button"

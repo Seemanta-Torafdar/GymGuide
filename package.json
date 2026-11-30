@@ -1,19 +1,16 @@
 {
-  "name": "gymguide-monorepo",
-  "version": "1.0.0",
-  "description": "GymGuide Monorepo Root — Interactive Muscle Explorer & Workout Learning Platform",
+  "name": "gymguide-static-app",
+  "version": "2.0.0",
+  "description": "GymGuide 100% Static Frontend Application — Interactive Muscle Explorer & Workout Learning Platform (React + Vite + Local JSON + Static WebP/MP4 + localStorage)",
   "private": true,
   "scripts": {
-    "postinstall": "npm --prefix backend install && npm --prefix frontend install",
-    "install:all": "npm --prefix backend install && npm --prefix frontend install",
-    "build": "npm --prefix backend run build && npm --prefix frontend run build",
-    "start": "node start-all.js",
-    "dev": "node start-all.js",
-    "start:backend": "npm --prefix backend start",
+    "postinstall": "npm --prefix frontend install",
+    "install:all": "npm --prefix frontend install",
+    "build": "npm --prefix frontend run build",
+    "start": "npm --prefix frontend run dev",
+    "dev": "npm --prefix frontend run dev",
+    "preview": "npm --prefix frontend run preview",
     "start:frontend": "npm --prefix frontend run dev",
-    "test": "npm --prefix backend test",
-    "prisma:generate": "npm --prefix backend run prisma:generate",
-    "prisma:migrate": "npm --prefix backend run prisma:migrate",
-    "prisma:seed": "npm --prefix backend run prisma:seed"
+    "start:legacy-backend": "npm --prefix backend start"
   }
 }

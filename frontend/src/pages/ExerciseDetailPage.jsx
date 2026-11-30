@@ -17,6 +17,8 @@ import {
   Bookmark,
   ChevronRight,
   Video,
+  ExternalLink,
+  History,
 } from 'lucide-react';
 import { ExerciseVisualDemo } from '../components/exercises/ExerciseVisualDemo';
 import { FourStepVisualFormSequence } from '../components/exercises/FourStepVisualFormSequence';
@@ -46,11 +48,18 @@ export default function ExerciseDetailPage() {
     toggleWorkoutExercise,
     isExerciseSaved,
     toggleSavedExercise,
+    recentlyViewedExercises,
+    refreshRecentlyViewed,
   } = useGymGuide();
 
   const [exercise, setExercise] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [useStepOneFallback, setUseStepOneFallback] = useState(false);
+
+  useEffect(() => {
+    setUseStepOneFallback(false);
+  }, [id]);
 
   useEffect(() => {
     let mounted = true;
@@ -59,7 +68,10 @@ export default function ExerciseDetailPage() {
       setError(null);
       try {
         const data = await gymGuideApi.getExerciseById(id);
-        if (mounted) setExercise(data);
+        if (mounted) {
+          setExercise(data);
+          refreshRecentlyViewed();
+        }
       } catch (err) {
         if (mounted) setError(err.message || 'Exercise not found.');
       } finally {
@@ -70,7 +82,7 @@ export default function ExerciseDetailPage() {
     return () => {
       mounted = false;
     };
-  }, [id]);
+  }, [id, refreshRecentlyViewed]);
 
   if (loading) {
     return (
@@ -211,30 +223,48 @@ export default function ExerciseDetailPage() {
           </p>
         </div>
 
-        {/* Preserved Existing Video Demonstration Player */}
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#173F35]">
-            <span className="inline-flex items-center gap-1.5">
+        {/* SINGLE EXERCISE IMAGE + "SEE VIDEO" BUTTON (OPENS YOUTUBE) */}
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#173F35]">
               <Video className="w-4 h-4" />
-              <span>Video Demonstration • {exercise.name}</span>
+              <span>Visual Exercise Guide • {exercise.name}</span>
             </span>
-            {exercise.videoNotes && (
-              <span className="text-[#657565] font-medium">{exercise.videoNotes}</span>
-            )}
+
+            <a
+              href={
+                exercise.youtubeUrl ||
+                `https://www.youtube.com/results?search_query=${encodeURIComponent(
+                  `${exercise.name} exercise tutorial`
+                )}`
+              }
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors"
+            >
+              <Video className="w-4 h-4" />
+              <span>See Video</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
-          <ExerciseVisualDemo exercise={exercise} size="hero" />
+
+          <div className="rounded-2xl overflow-hidden border-2 border-[#789575]/60 bg-[#121820]">
+            <img
+              key={exercise.slug}
+              src={
+                useStepOneFallback
+                  ? `/images/exercises/${exercise.slug}/step-01-starting.webp?v=53`
+                  : `/images/exercises/${exercise.slug}/four-step-grid.webp?v=53`
+              }
+              alt={`${exercise.name} Visual Guide`}
+              onError={() => {
+                if (!useStepOneFallback) setUseStepOneFallback(true);
+              }}
+              className="w-full h-auto max-h-[640px] object-contain mx-auto block select-none"
+            />
+          </div>
         </div>
       </section>
-
-      {/* 3. STEP-BY-STEP VISUAL FORM SEQUENCE (FOUR IMAGE CARDS DIRECTLY BELOW VIDEO) */}
-      <div className="bg-[#F1F2E8] border border-[#D2D9C5] rounded-2xl p-6 sm:p-7 shadow-sm">
-        <FourStepVisualFormSequence
-          exercise={exercise}
-          showOpenGuideLink={true}
-          guideHref="#exercise-instructions"
-          guideLabel="Open Full Exercise Guide"
-        />
-      </div>
 
       {/* 4. TARGET & SECONDARY MUSCLE INFORMATION + 5. EQUIPMENT INFORMATION */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -416,8 +446,7 @@ export default function ExerciseDetailPage() {
             const step = (exercise.instructions || []).find(
               (s) => Number(s.stepNumber) === stepNum
             );
-            const stepImage = exercise.instructionImages?.[stepNum] || null;
-            if (!step && !stepImage) return null;
+            if (!step) return null;
             const stepTitle =
               step?.title || STEP_ROLE_LABELS[stepNum] || `Step ${stepNum}`;
 
@@ -446,18 +475,6 @@ export default function ExerciseDetailPage() {
                     )}
                   </div>
                 </div>
-
-                {stepImage && (
-                  <div className="w-full sm:w-48 shrink-0">
-                    <SecureInstructionImage
-                      mediaItem={stepImage}
-                      exerciseName={exercise.name}
-                      stepNumber={stepNum}
-                      stepTitle={stepTitle}
-                      className="w-full h-32"
-                    />
-                  </div>
-                )}
               </div>
             );
           })}
@@ -557,9 +574,6 @@ export default function ExerciseDetailPage() {
         </div>
       </section>
 
-      {/* Interactive Perform Workout Studio */}
-      <ExerciseWorkoutSimulator exercise={exercise} />
-
       {/* Similar Movements */}
       {exercise.similarExercises?.length > 0 && (
         <section className="pt-6 border-t border-[#D2D9C5]">
@@ -584,6 +598,31 @@ export default function ExerciseDetailPage() {
             {exercise.similarExercises.map((sim) => (
               <ExerciseCard key={sim.id} exercise={sim} />
             ))}
+          </div>
+        </section>
+      )}
+
+      {/* Recently Viewed Exercises (Persisted in Browser localStorage) */}
+      {recentlyViewedExercises?.filter((r) => r.slug !== exercise.slug).length > 0 && (
+        <section className="pt-6 border-t border-[#D2D9C5]">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="flex items-center gap-2">
+              <History className="w-4 h-4 text-[#173F35]" />
+              <h2 className="text-lg sm:text-xl font-extrabold font-display text-[#263B2D]">
+                Recently Viewed Exercises
+              </h2>
+            </div>
+            <span className="text-[11px] font-medium text-[#657565]">
+              Saved in this browser (localStorage)
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {recentlyViewedExercises
+              .filter((r) => r.slug !== exercise.slug)
+              .slice(0, 4)
+              .map((rec) => (
+                <ExerciseCard key={`recent-${rec.id}`} exercise={rec} />
+              ))}
           </div>
         </section>
       )}

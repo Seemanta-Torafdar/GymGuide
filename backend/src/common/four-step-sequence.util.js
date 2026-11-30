@@ -233,19 +233,27 @@ function buildFourStepInstructions(exercise, minioStepMap = {}) {
       ? '/images/character/character-back-cutout.png?v=9'
       : '/images/character/character-front-cutout.png?v=9';
 
+  const STEP_STAGE_FILES = {
+    1: 'step-01-starting.webp',
+    2: 'step-02-movement.webp',
+    3: 'step-03-contraction.webp',
+    4: 'step-04-return-muscle.webp',
+  };
+
   return steps.map((step) => {
     const minioItem = minioStepMap[step.stepNumber] || null;
     const minioUrl = minioItem ? minioItem.streamUrl || _buildStreamUrl(minioItem.id) : null;
-    const curatedStepUrl =
-      exercise?.slug === 'incline-dumbbell-bench-press'
+    const generatedStepUrl = exercise?.slug
+      ? exercise.slug === 'incline-dumbbell-bench-press'
         ? `/images/exercises/incline-dumbbell-bench-press/step-0${step.stepNumber}-card.webp?v=3`
-        : null;
+        : `/images/exercises/${exercise.slug}/${STEP_STAGE_FILES[step.stepNumber]}?v=4`
+      : null;
     return {
       ...step,
-      imageUrl: minioUrl || curatedStepUrl || fallbackSide,
-      imageSource: minioItem ? 'minio' : curatedStepUrl ? 'curated-3d' : 'anatomical-2d-rig',
+      imageUrl: minioUrl || generatedStepUrl || fallbackSide,
+      imageSource: minioItem ? 'minio' : generatedStepUrl ? 'exercise-4step-webp' : 'anatomical-2d-rig',
       objectKey: minioItem?.objectKey || null,
-      mimeType: minioItem?.mimeType || null,
+      mimeType: minioItem?.mimeType || 'image/webp',
       fileSize: minioItem?.fileSize || null,
     };
   });

@@ -746,9 +746,11 @@ export default function AdminVideoManagerPage() {
           >
             <HardDrive className="w-3 h-3" />
             <span>
-              {minioOnline
-                ? `MinIO: ${storageStatus?.bucket || 'gymguide-media'}`
-                : 'MinIO Offline (Docker required)'}
+              {storageStatus?.mode === 'static-localStorage'
+                ? 'Static Mode: public/ + Browser localStorage'
+                : minioOnline
+                ? `Storage: ${storageStatus?.bucket || 'gymguide-media'}`
+                : 'Static Browser Storage Mode'}
             </span>
           </span>
 

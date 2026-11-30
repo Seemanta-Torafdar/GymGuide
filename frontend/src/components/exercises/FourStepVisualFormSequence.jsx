@@ -22,20 +22,30 @@ const DEFAULT_STAGE_ROLES = {
   4: { role: 'Controlled Return & Muscle Activation', phaseProgress: 0.24, intensity: 0.95, motionDirection: 'eccentric' },
 };
 
-const CURATED_EXERCISE_STEP_ASSETS = {
+const STEP_STAGE_FILENAMES = {
+  1: 'step-01-starting.webp',
+  2: 'step-02-movement.webp',
+  3: 'step-03-contraction.webp',
+  4: 'step-04-return-muscle.webp',
+};
+
+export function getGeneratedExerciseStepUrl(slug, stepNumber) {
+  if (!slug || !STEP_STAGE_FILENAMES[stepNumber]) return null;
+  return `/images/exercises/${slug}/${STEP_STAGE_FILENAMES[stepNumber]}?v=4`;
+}
+
+const CURATED_FULL_CARD_EXERCISES = {
   'incline-dumbbell-bench-press': {
-    cards: {
-      1: '/images/exercises/incline-dumbbell-bench-press/step-01-card.webp?v=3',
-      2: '/images/exercises/incline-dumbbell-bench-press/step-02-card.webp?v=3',
-      3: '/images/exercises/incline-dumbbell-bench-press/step-03-card.webp?v=3',
-      4: '/images/exercises/incline-dumbbell-bench-press/step-04-card.webp?v=3',
-    },
-    stages: {
-      1: '/images/exercises/incline-dumbbell-bench-press/step-01-starting.webp?v=3',
-      2: '/images/exercises/incline-dumbbell-bench-press/step-02-movement.webp?v=3',
-      3: '/images/exercises/incline-dumbbell-bench-press/step-03-contraction.webp?v=3',
-      4: '/images/exercises/incline-dumbbell-bench-press/step-04-return-muscle.webp?v=3',
-    },
+    1: '/images/exercises/incline-dumbbell-bench-press/step-01-card.webp?v=3',
+    2: '/images/exercises/incline-dumbbell-bench-press/step-02-card.webp?v=3',
+    3: '/images/exercises/incline-dumbbell-bench-press/step-03-card.webp?v=3',
+    4: '/images/exercises/incline-dumbbell-bench-press/step-04-card.webp?v=3',
+  },
+  'high-to-low-cable-fly': {
+    1: '/images/exercises/high-to-low-cable-fly/step-01-card.webp?v=1',
+    2: '/images/exercises/high-to-low-cable-fly/step-02-card.webp?v=1',
+    3: '/images/exercises/high-to-low-cable-fly/step-03-card.webp?v=1',
+    4: '/images/exercises/high-to-low-cable-fly/step-04-card.webp?v=1',
   },
 };
 
@@ -221,12 +231,14 @@ export function FourStepVisualFormSequence({
 }) {
   const [modalStepNumber, setModalStepNumber] = useState(null);
   const [focusedStep, setFocusedStep] = useState(1);
+  const [failedStepImages, setFailedStepImages] = useState({});
 
   const steps = useMemo(() => normalizeFourStepsClient(exercise), [exercise]);
 
   useEffect(() => {
     setModalStepNumber(null);
     setFocusedStep(1);
+    setFailedStepImages({});
   }, [exercise?.slug]);
 
   useEffect(() => {
@@ -357,8 +369,9 @@ export function FourStepVisualFormSequence({
             (!isPerforming &&
               activePhaseProgress !== null &&
               Math.abs(activePhaseProgress - step.phaseProgress) < 0.08);
-          const curatedSet = CURATED_EXERCISE_STEP_ASSETS[exercise?.slug] || null;
-          const curatedCardUrl = !step.minioImg && curatedSet ? curatedSet.cards[step.stepNumber] : null;
+          const curatedCardSet = CURATED_FULL_CARD_EXERCISES[exercise?.slug] || null;
+          const curatedCardUrl = !step.minioImg && curatedCardSet ? curatedCardSet[step.stepNumber] : null;
+          const generatedStageUrl = !step.minioImg ? getGeneratedExerciseStepUrl(exercise?.slug, step.stepNumber) : null;
 
           if (curatedCardUrl) {
             return (
@@ -421,6 +434,20 @@ export function FourStepVisualFormSequence({
                     stepNumber={step.stepNumber}
                     stepTitle={step.stepTitle}
                     className="w-full h-56 sm:h-full border-0 bg-transparent"
+                  />
+                ) : generatedStageUrl && !failedStepImages[step.stepNumber] ? (
+                  <img
+                    src={generatedStageUrl}
+                    alt={`${exercise.name} — Step 0${step.stepNumber}: ${step.headerTitle}`}
+                    className="w-full h-full object-contain block select-none"
+                    loading="lazy"
+                    decoding="async"
+                    onError={() =>
+                      setFailedStepImages((prev) => ({
+                        ...prev,
+                        [step.stepNumber]: true,
+                      }))
+                    }
                   />
                 ) : (
                   <AnatomicalPerformerCanvas
@@ -563,9 +590,15 @@ export function FourStepVisualFormSequence({
                     stepTitle={modalStep.stepTitle}
                     className="w-full max-h-80 border-[#789575]/40"
                   />
-                ) : CURATED_EXERCISE_STEP_ASSETS[exercise?.slug]?.stages?.[modalStep.stepNumber] ? (
+                ) : CURATED_FULL_CARD_EXERCISES[exercise?.slug]?.[modalStep.stepNumber] ? (
                   <img
-                    src={CURATED_EXERCISE_STEP_ASSETS[exercise.slug].stages[modalStep.stepNumber]}
+                    src={CURATED_FULL_CARD_EXERCISES[exercise.slug][modalStep.stepNumber]}
+                    alt={`${exercise.name} Step 0${modalStep.stepNumber}`}
+                    className="w-full max-h-[340px] object-contain rounded-xl select-none"
+                  />
+                ) : getGeneratedExerciseStepUrl(exercise?.slug, modalStep.stepNumber) ? (
+                  <img
+                    src={getGeneratedExerciseStepUrl(exercise.slug, modalStep.stepNumber)}
                     alt={`${exercise.name} Step 0${modalStep.stepNumber}`}
                     className="w-full max-h-[340px] object-contain rounded-xl select-none"
                   />

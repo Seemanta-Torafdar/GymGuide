@@ -9,11 +9,13 @@ import {
   Bookmark,
   ChevronRight,
   Target,
+  ExternalLink,
+  Video,
+  Maximize2,
 } from 'lucide-react';
 import { SelectedMuscleCard } from '../components/anatomy/SelectedMuscleCard';
 import { ExerciseCard } from '../components/exercises/ExerciseCard';
 import { ExerciseDetailModal } from '../components/exercises/ExerciseDetailModal';
-import { ExerciseWorkoutSimulator } from '../components/exercises/ExerciseWorkoutSimulator';
 import {
   SUB_MUSCLE_CATALOG,
   deriveActiveSubMuscleIdsForExercise,
@@ -101,11 +103,13 @@ export default function ExerciseLibraryPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Interactive 4-step guided workflow state (Chest first by default)
-  const [studioExerciseSlug, setStudioExerciseSlug] = useState('barbell-bench-press');
-  const [studioEquipmentSlug, setStudioEquipmentSlug] = useState('barbell');
+  // Interactive guided workflow state (Chest + High-to-Low Cable Fly first by default)
+  const [studioExerciseSlug, setStudioExerciseSlug] = useState('high-to-low-cable-fly');
+  const [studioEquipmentSlug, setStudioEquipmentSlug] = useState('cable-machine');
   const [studioFullDetail, setStudioFullDetail] = useState(null);
   const [studioPerformTrigger, setStudioPerformTrigger] = useState(0);
+  const [enlargedImageUrl, setEnlargedImageUrl] = useState(null);
+  const [singleImageFallbackSlug, setSingleImageFallbackSlug] = useState(null);
   const simulatorSectionRef = useRef(null);
 
   // Default to Chest first on /exercises unless URL explicitly overrides
@@ -404,30 +408,7 @@ export default function ExerciseLibraryPage() {
           <h1 className="text-2xl sm:text-3xl font-extrabold font-display tracking-tight text-[#263B2D]">
             {activeCategoryName} Exercises &amp; Interactive Studio
           </h1>
-          <p className="text-xs sm:text-sm text-[#657565] mt-0.5">
-            Starting with Chest first — pick an exercise name, choose your machine or equipment, preview the exact muscles hit, and perform with live red muscle activation.
-          </p>
         </div>
-
-        <button
-          type="button"
-          onClick={() =>
-            setDiscoveryFilters((prev) => ({
-              ...prev,
-              savedOnly: !prev.savedOnly,
-            }))
-          }
-          className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-bold transition-all self-start sm:self-auto ${
-            discoveryFilters.savedOnly
-              ? 'bg-[#173F35] text-white border-[#173F35]'
-              : 'bg-[#F1F2E8] text-[#263B2D] border-[#D2D9C5] hover:bg-[#789575] hover:text-white'
-          }`}
-        >
-          <Bookmark
-            className={`w-3.5 h-3.5 ${discoveryFilters.savedOnly ? 'fill-current' : ''}`}
-          />
-          <span>Saved ({savedExerciseSlugs.length})</span>
-        </button>
       </div>
 
       {/* Category Quick Switcher Tabs (Chest Always First!) */}
@@ -482,140 +463,303 @@ export default function ExerciseLibraryPage() {
           aria-label="Guided Machine, Exercise & Perform Workout Studio"
           className="bg-[#F1F2E8] border-2 border-[#789575]/45 rounded-3xl p-4 sm:p-6 space-y-5 shadow-sm"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-            {/* Step 1 (FIRST): Choose Machine / Equipment */}
-            <div className="lg:col-span-4 bg-white border border-[#D2D9C5] rounded-2xl p-4 space-y-2.5">
-              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#173F35] block">
-                Step 1 • Choose Machine / Equipment
-              </span>
-              <p className="text-[11px] text-[#657565]">
-                Pick equipment first to filter compatible {activeCategoryName} exercises:
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {DISCOVERY_EQUIPMENT_FILTERS.map((eq) => {
-                  const compatibleCount = allCategoryExercises.filter((ex) =>
-                    exerciseMatchesEquipment(ex, eq.slug)
-                  ).length;
-                  const isCurrentEq = studioEquipmentSlug === eq.slug;
-                  return (
-                    <button
-                      key={eq.slug}
-                      type="button"
-                      onClick={() => handleSelectStudioMachine(eq.slug)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
-                        isCurrentEq
-                          ? 'bg-[#DC2626] text-white border-[#DC2626] shadow-sm'
-                          : compatibleCount > 0
-                          ? 'bg-[#E5E8CE] text-[#263B2D] border-[#D2D9C5] hover:bg-[#173F35] hover:text-white'
-                          : 'bg-[#F1F2E8] text-[#657565]/70 border-[#D2D9C5] hover:border-[#173F35] hover:text-[#263B2D]'
-                      }`}
-                    >
-                      <Dumbbell className="w-3 h-3" />
-                      <span>{eq.label}</span>
-                      <span className="text-[10px] opacity-80">({compatibleCount})</span>
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="pt-1 text-[11px] font-semibold text-[#173F35]">
-                {activeStudioExercise ? (
-                  <>
-                    Active Setup: <strong>{activeStudioExercise.name}</strong> ({getEquipmentDisplayLabel(studioEquipmentSlug)})
-                  </>
-                ) : (
-                  <span className="text-[#DC2626]">
-                    No {activeCategoryName} exercises available for {getEquipmentDisplayLabel(studioEquipmentSlug)}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+            {/* Step 1: Select Machine / Equipment */}
+            <div className="lg:col-span-4 bg-white border border-[#D2D9C5] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-sm">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-lg bg-[#173F35] text-[#18C978] font-mono text-xs font-extrabold flex items-center justify-center">
+                      01
+                    </span>
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#173F35]">
+                      Choose Equipment
+                    </span>
+                  </div>
+                  <span className="px-2 py-0.5 rounded-full bg-[#F1F2E8] border border-[#D2D9C5] text-[10px] font-bold text-[#657565]">
+                    {activeCategoryName}
                   </span>
-                )}
-              </div>
-            </div>
+                </div>
 
-            {/* Step 2 (SECOND): Compatible Exercises for Selected Machine */}
-            <div className="lg:col-span-5 bg-white border border-[#D2D9C5] rounded-2xl p-4 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#173F35]">
-                  Step 2 • {getEquipmentDisplayLabel(studioEquipmentSlug)} {activeCategoryName} Exercises
-                </span>
-                <span className="text-[11px] font-bold text-[#657565]">
-                  {studioCompatibleExercises.length} option{studioCompatibleExercises.length === 1 ? '' : 's'}
-                </span>
-              </div>
-
-              {studioCompatibleExercises.length > 0 ? (
-                <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pr-1">
-                  {studioCompatibleExercises.map((ex) => {
-                    const isActive = activeStudioExercise?.slug === ex.slug;
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2">
+                  {DISCOVERY_EQUIPMENT_FILTERS.map((eq) => {
+                    const compatibleCount = allCategoryExercises.filter((ex) =>
+                      exerciseMatchesEquipment(ex, eq.slug)
+                    ).length;
+                    const isCurrentEq = studioEquipmentSlug === eq.slug;
                     return (
                       <button
-                        key={ex.slug}
+                        key={eq.slug}
                         type="button"
-                        onClick={() => handleSelectStudioExercise(ex)}
-                        className={`px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-all text-left ${
-                          isActive
-                            ? 'bg-[#173F35] text-white border-[#173F35] shadow-sm'
-                            : 'bg-[#F1F2E8] text-[#263B2D] border-[#D2D9C5] hover:border-[#789575]'
+                        onClick={() => handleSelectStudioMachine(eq.slug)}
+                        className={`group flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                          isCurrentEq
+                            ? 'bg-[#173F35] text-white border-[#173F35] ring-2 ring-[#18C978]/40 shadow-sm'
+                            : compatibleCount > 0
+                            ? 'bg-[#F1F2E8] text-[#263B2D] border-[#D2D9C5] hover:bg-[#E5E8CE] hover:border-[#789575]'
+                            : 'bg-[#F1F2E8]/50 text-[#657565]/60 border-[#D2D9C5]/70'
                         }`}
                       >
-                        {ex.name}
+                        <span className="inline-flex items-center gap-1.5 truncate">
+                          <Dumbbell
+                            className={`w-3.5 h-3.5 shrink-0 ${
+                              isCurrentEq ? 'text-[#18C978]' : 'text-[#173F35]'
+                            }`}
+                          />
+                          <span className="truncate">{eq.label}</span>
+                        </span>
+                        <span
+                          className={`px-1.5 py-0.5 rounded-md font-mono text-[10px] font-extrabold ${
+                            isCurrentEq
+                              ? 'bg-[#18C978] text-[#091510]'
+                              : 'bg-white text-[#657565] border border-[#D2D9C5]'
+                          }`}
+                        >
+                          {compatibleCount}
+                        </span>
                       </button>
                     );
                   })}
                 </div>
-              ) : (
-                <div className="rounded-xl bg-[#F1F2E8] border border-[#D2D9C5] p-3 text-xs text-[#657565]">
-                  No exercises in <strong>{activeCategoryName}</strong> can be performed with{' '}
-                  <strong>{getEquipmentDisplayLabel(studioEquipmentSlug)}</strong>. Choose another machine in Step 1.
+              </div>
+
+              <div className="pt-2.5 border-t border-[#D2D9C5]/80 flex items-center justify-between gap-2 text-[11px]">
+                <span className="text-[#657565] font-medium">Selected Gear:</span>
+                <span className="font-extrabold text-[#173F35] truncate">
+                  {getEquipmentDisplayLabel(studioEquipmentSlug)}
+                </span>
+              </div>
+            </div>
+
+            {/* Step 2: Select Exercise for Active Equipment */}
+            <div className="lg:col-span-5 bg-white border border-[#D2D9C5] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-sm">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-lg bg-[#173F35] text-[#18C978] font-mono text-xs font-extrabold flex items-center justify-center">
+                      02
+                    </span>
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#173F35]">
+                      {getEquipmentDisplayLabel(studioEquipmentSlug)} Workouts
+                    </span>
+                  </div>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#E5E8CE] border border-[#D2D9C5] text-[10px] font-extrabold text-[#173F35]">
+                    {studioCompatibleExercises.length} Available
+                  </span>
+                </div>
+
+                {studioCompatibleExercises.length > 0 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-44 overflow-y-auto pr-1">
+                    {studioCompatibleExercises.map((ex) => {
+                      const isActive = activeStudioExercise?.slug === ex.slug;
+                      const portion =
+                        ex.targetMusclePart ||
+                        (ex.category === 'Chest' ? getChestSubRegionLabel(ex) : ex.category);
+                      return (
+                        <button
+                          key={ex.slug}
+                          type="button"
+                          onClick={() => handleSelectStudioExercise(ex)}
+                          className={`group flex flex-col justify-between px-3 py-2 rounded-xl border text-left transition-all cursor-pointer ${
+                            isActive
+                              ? 'bg-[#173F35] text-white border-[#173F35] ring-2 ring-[#18C978]/40 shadow-sm'
+                              : 'bg-[#F1F2E8] text-[#263B2D] border-[#D2D9C5] hover:bg-[#E5E8CE] hover:border-[#789575]'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-1.5">
+                            <span className="text-xs font-extrabold leading-snug line-clamp-1">
+                              {ex.name}
+                            </span>
+                            <span
+                              className={`w-2 h-2 rounded-full shrink-0 ${
+                                isActive ? 'bg-[#18C978]' : 'bg-[#D2D9C5]'
+                              }`}
+                            />
+                          </div>
+                          <span
+                            className={`text-[10px] font-semibold truncate mt-0.5 ${
+                              isActive ? 'text-[#76CBB3]' : 'text-[#657565]'
+                            }`}
+                          >
+                            {portion}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="rounded-xl bg-[#F1F2E8] border border-[#D2D9C5] p-3.5 text-xs text-[#657565]">
+                    No exercises in <strong>{activeCategoryName}</strong> use{' '}
+                    <strong>{getEquipmentDisplayLabel(studioEquipmentSlug)}</strong>. Pick another equipment in Step 01.
+                  </div>
+                )}
+              </div>
+
+              {activeStudioExercise && (
+                <div className="pt-2.5 border-t border-[#D2D9C5]/80 flex items-center justify-between gap-2 text-[11px]">
+                  <span className="text-[#657565] font-medium">Active Exercise:</span>
+                  <span className="font-extrabold text-[#173F35] truncate">
+                    {activeStudioExercise.name}
+                  </span>
                 </div>
               )}
             </div>
 
-            {/* Step 3: Body Parts Hit Readout (shown only when a compatible exercise exists) */}
-            <div className="lg:col-span-3 bg-white border border-[#D2D9C5] rounded-2xl p-4 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#DC2626]">
-                  Step 3 • Target Hit Zone
-                </span>
-                <Target className="w-4 h-4 text-[#DC2626]" />
+            {/* Step 3: Target Muscle Hit Zone & Quick Video / Guide Actions */}
+            <div className="lg:col-span-3 bg-white border border-[#D2D9C5] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-sm">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-lg bg-[#173F35] text-[#18C978] font-mono text-xs font-extrabold flex items-center justify-center">
+                      03
+                    </span>
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-[#173F35]">
+                      Target Hit Zone
+                    </span>
+                  </div>
+                  <Target className="w-4 h-4 text-[#18C978]" />
+                </div>
+
+                {activeStudioExercise ? (
+                  <>
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#173F35]/10 border border-[#173F35]/20 text-[11px] font-extrabold text-[#173F35]">
+                      <span className="w-2 h-2 rounded-full bg-[#18C978]" />
+                      <span>
+                        Focus:{' '}
+                        {activeStudioExercise.targetMusclePart ||
+                          (activeStudioExercise.category === 'Chest'
+                            ? getChestSubRegionLabel(activeStudioExercise)
+                            : activeStudioExercise.category)}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      {studioHitHeads.slice(0, 2).map((head, idx) => (
+                        <div
+                          key={head.id}
+                          className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#F1F2E8] border border-[#D2D9C5] text-[11px] font-bold text-[#263B2D]"
+                        >
+                          <span
+                            className={`w-2.5 h-2.5 rounded-sm shrink-0 ${
+                              idx === 0 ? 'bg-[#18C978]' : 'bg-[#76CBB3]'
+                            }`}
+                          />
+                          <span className="truncate">{head.name}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <p className="text-[11px] text-[#657565]">
+                    Select an available equipment type to inspect target muscles.
+                  </p>
+                )}
               </div>
 
-              {activeStudioExercise ? (
-                <>
-                  {activeStudioExercise.category === 'Chest' && (
-                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#DC2626]/10 border border-[#DC2626]/30 text-[11px] font-extrabold text-[#DC2626]">
-                      Focus: {getChestSubRegionLabel(activeStudioExercise)}
-                    </span>
-                  )}
+              {activeStudioExercise && (
+                <div className="pt-2.5 border-t border-[#D2D9C5]/80 flex items-center gap-2">
+                  <a
+                    href={
+                      activeStudioExercise.youtubeUrl ||
+                      `https://www.youtube.com/results?search_query=${encodeURIComponent(
+                        `${activeStudioExercise.name} exercise tutorial`
+                      )}`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-extrabold shadow-sm transition-colors"
+                  >
+                    <Video className="w-3.5 h-3.5" />
+                    <span>See Video</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
 
-                  <div className="space-y-1.5">
-                    {studioHitHeads.slice(0, 3).map((head) => (
-                      <div
-                        key={head.id}
-                        className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F1F2E8] border border-[#D2D9C5] text-[11px] font-bold text-[#263B2D]"
-                      >
-                        <span className="w-2 h-2 rounded-full bg-[#DC2626] shrink-0" />
-                        <span className="truncate">{head.name}</span>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              ) : (
-                <p className="text-[11px] text-[#657565]">
-                  Select an available equipment type to inspect target muscles.
-                </p>
+                  <Link
+                    to={`/exercises/${activeStudioExercise.slug}`}
+                    className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-[#173F35] hover:bg-[#789575] text-white text-xs font-bold transition-colors"
+                  >
+                    <span>Full Guide</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
               )}
             </div>
           </div>
 
-          {/* Step 4: Live Perform Workout Video & Model Form Simulator (ONLY rendered when compatible exercise matches selected equipment) */}
+          {/* SINGLE UPLOADED EXERCISE IMAGE SHOWCASE */}
           {activeStudioExercise && (
-            <ExerciseWorkoutSimulator
-              exercise={activeStudioExercise}
-              selectedEquipmentSlug={studioEquipmentSlug}
-              performTrigger={studioPerformTrigger}
-              autoPlayOnSelect={true}
-            />
+            <div className="space-y-2">
+              {(() => {
+                const primarySingleUrl = `/images/exercises/${activeStudioExercise.slug}/four-step-grid.webp?v=53`;
+                const fallbackSingleUrl = `/images/exercises/${activeStudioExercise.slug}/step-01-starting.webp?v=53`;
+                const displayImgUrl =
+                  singleImageFallbackSlug === activeStudioExercise.slug
+                    ? fallbackSingleUrl
+                    : primarySingleUrl;
+
+                return (
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setEnlargedImageUrl(displayImgUrl)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setEnlargedImageUrl(displayImgUrl);
+                      }
+                    }}
+                    className="group relative rounded-2xl overflow-hidden border-2 border-[#789575]/60 hover:border-[#18C978] bg-[#121820] cursor-pointer transition-all shadow-md"
+                  >
+                    <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 border border-white/20 text-xs font-bold text-[#E5E8CE] opacity-90 group-hover:opacity-100">
+                      <Maximize2 className="w-3.5 h-3.5 text-[#18C978]" />
+                      <span>Click to Enlarge</span>
+                    </span>
+                    <img
+                      key={activeStudioExercise.slug}
+                      src={displayImgUrl}
+                      alt={`${activeStudioExercise.name} Visual Guide`}
+                      onError={() => {
+                        if (singleImageFallbackSlug !== activeStudioExercise.slug) {
+                          setSingleImageFallbackSlug(activeStudioExercise.slug);
+                        }
+                      }}
+                      className="w-full h-auto max-h-[640px] object-contain mx-auto block select-none"
+                    />
+                  </div>
+                );
+              })()}
+            </div>
           )}
         </section>
+      )}
+
+      {/* Fullscreen Lightbox for Single Uploaded Image */}
+      {enlargedImageUrl && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setEnlargedImageUrl(null)}
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-6xl w-full bg-[#121820] border border-[#789575] rounded-2xl overflow-hidden shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setEnlargedImageUrl(null)}
+              className="absolute top-3 right-3 z-20 p-2 rounded-xl bg-black/70 hover:bg-black text-white cursor-pointer"
+              aria-label="Close enlarged image"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <img
+              src={enlargedImageUrl}
+              alt="Enlarged exercise visual guide"
+              className="w-full h-auto max-h-[88vh] object-contain block mx-auto"
+            />
+          </div>
+        </div>
       )}
 
       {/* Smart Unified Toolbar: Equipment Checkboxes + Search + Sort for Full Library Grid */}
