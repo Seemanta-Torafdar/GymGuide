@@ -149,11 +149,10 @@ export default function ExerciseDetailPage() {
           <button
             type="button"
             onClick={() => toggleSavedExercise(exercise.slug)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-bold transition-all ${
-              isSaved
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-bold transition-all ${isSaved
                 ? 'bg-[#789575] text-white border-[#789575]'
                 : 'bg-[#F1F2E8] text-[#263B2D] border-[#D2D9C5] hover:bg-[#789575] hover:text-white'
-            }`}
+              }`}
           >
             <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}`} />
             <span>{isSaved ? 'Saved' : 'Save Exercise'}</span>
@@ -162,11 +161,10 @@ export default function ExerciseDetailPage() {
           <button
             type="button"
             onClick={() => toggleWorkoutExercise(exercise)}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
-              inWorkout
+            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all ${inWorkout
                 ? 'bg-[#789575] text-white'
                 : 'bg-[#173F35] hover:bg-[#789575] text-white'
-            }`}
+              }`}
           >
             {inWorkout ? (
               <>
@@ -253,8 +251,8 @@ export default function ExerciseDetailPage() {
               key={exercise.slug}
               src={
                 useStepOneFallback
-                  ? `/images/exercises/${exercise.slug}/step-01-starting.webp?v=53`
-                  : `/images/exercises/${exercise.slug}/four-step-grid.webp?v=53`
+                  ? `/images/exercises/${exercise.slug}/step-01-starting.webp?v=74`
+                  : `/images/exercises/${exercise.slug}/four-step-grid.webp?v=74`
               }
               alt={`${exercise.name} Visual Guide`}
               onError={() => {
@@ -375,13 +373,13 @@ export default function ExerciseDetailPage() {
             {(exercise.equipment && exercise.equipment.length > 0
               ? exercise.equipment
               : [
-                  {
-                    slug: 'bodyweight',
-                    name: 'Bodyweight',
-                    category: 'No Machine Required',
-                    description: 'Uses natural bodyweight resistance and spatial balance.',
-                  },
-                ]
+                {
+                  slug: 'bodyweight',
+                  name: 'Bodyweight',
+                  category: 'No Machine Required',
+                  description: 'Uses natural bodyweight resistance and spatial balance.',
+                },
+              ]
             ).map((eq) => (
               <div
                 key={eq.slug || eq.name}

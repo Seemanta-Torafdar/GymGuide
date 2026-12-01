@@ -10,7 +10,6 @@ const ExerciseDetailPage = lazy(() => import('./pages/ExerciseDetailPage'));
 const WorkoutPlansPage = lazy(() => import('./pages/WorkoutPlansPage'));
 const WorkoutPlanDetailPage = lazy(() => import('./pages/WorkoutPlanDetailPage'));
 const ExerciseComparePage = lazy(() => import('./pages/ExerciseComparePage'));
-const AdminVideoManagerPage = lazy(() => import('./pages/AdminVideoManagerPage'));
 
 function PageLoader() {
   return (
@@ -40,9 +39,8 @@ export default function App() {
           {/* Beginner Workout Plans */}
           <Route path="/workout-plans" element={<WorkoutPlansPage />} />
           <Route path="/workout-plans/:id" element={<WorkoutPlanDetailPage />} />
-          {/* Exercise Comparison & Admin Videos */}
+          {/* Exercise Comparison */}
           <Route path="/compare" element={<ExerciseComparePage />} />
-          <Route path="/admin" element={<AdminVideoManagerPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

@@ -126,13 +126,13 @@ export default function ExerciseLibraryPage() {
         category: urlCat
           ? urlCat.charAt(0).toUpperCase() + urlCat.slice(1)
           : urlMuscle
-          ? urlMuscle.charAt(0).toUpperCase() + urlMuscle.slice(1)
-          : prev.category,
+            ? urlMuscle.charAt(0).toUpperCase() + urlMuscle.slice(1)
+            : prev.category,
         equipment: urlEq
           ? urlEq.split(',').filter(Boolean)
           : prev.equipment.length > 0
-          ? prev.equipment
-          : DEFAULT_PRESELECTED_EQUIPMENT,
+            ? prev.equipment
+            : DEFAULT_PRESELECTED_EQUIPMENT,
         searchQuery: urlQ !== null ? urlQ : prev.searchQuery,
         savedOnly: urlSaved === 'true' ? true : prev.savedOnly,
       }));
@@ -168,7 +168,7 @@ export default function ExerciseLibraryPage() {
             setStudioExerciseSlug('');
           }
         }
-      } catch (_) {}
+      } catch (_) { }
     }
     loadCategoryPool();
     return () => {
@@ -295,13 +295,13 @@ export default function ExerciseLibraryPage() {
   const activeStudioExercise =
     studioFullDetail && studioFullDetail.slug === studioExerciseBase?.slug
       ? {
-          ...studioExerciseBase,
-          ...studioFullDetail,
-          primaryMuscles:
-            studioExerciseBase?.primaryMuscles || studioFullDetail.primaryMuscles,
-          secondaryMuscles:
-            studioExerciseBase?.secondaryMuscles || studioFullDetail.secondaryMuscles,
-        }
+        ...studioExerciseBase,
+        ...studioFullDetail,
+        primaryMuscles:
+          studioExerciseBase?.primaryMuscles || studioFullDetail.primaryMuscles,
+        secondaryMuscles:
+          studioExerciseBase?.secondaryMuscles || studioFullDetail.secondaryMuscles,
+      }
       : studioExerciseBase;
 
   const studioHitHeads = useMemo(() => {
@@ -427,11 +427,10 @@ export default function ExerciseLibraryPage() {
                   subRegion: 'ALL',
                 }))
               }
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold border shrink-0 transition-all ${
-                isCurrent
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold border shrink-0 transition-all ${isCurrent
                   ? 'bg-[#173F35] text-white border-[#173F35] shadow-sm'
                   : 'bg-[#F1F2E8] text-[#263B2D] border-[#D2D9C5] hover:bg-[#789575] hover:text-white'
-              }`}
+                }`}
             >
               {cat.name}
             </button>
@@ -492,28 +491,25 @@ export default function ExerciseLibraryPage() {
                         key={eq.slug}
                         type="button"
                         onClick={() => handleSelectStudioMachine(eq.slug)}
-                        className={`group flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                          isCurrentEq
+                        className={`group flex items-center justify-between gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${isCurrentEq
                             ? 'bg-[#173F35] text-white border-[#173F35] ring-2 ring-[#18C978]/40 shadow-sm'
                             : compatibleCount > 0
-                            ? 'bg-[#F1F2E8] text-[#263B2D] border-[#D2D9C5] hover:bg-[#E5E8CE] hover:border-[#789575]'
-                            : 'bg-[#F1F2E8]/50 text-[#657565]/60 border-[#D2D9C5]/70'
-                        }`}
+                              ? 'bg-[#F1F2E8] text-[#263B2D] border-[#D2D9C5] hover:bg-[#E5E8CE] hover:border-[#789575]'
+                              : 'bg-[#F1F2E8]/50 text-[#657565]/60 border-[#D2D9C5]/70'
+                          }`}
                       >
                         <span className="inline-flex items-center gap-1.5 truncate">
                           <Dumbbell
-                            className={`w-3.5 h-3.5 shrink-0 ${
-                              isCurrentEq ? 'text-[#18C978]' : 'text-[#173F35]'
-                            }`}
+                            className={`w-3.5 h-3.5 shrink-0 ${isCurrentEq ? 'text-[#18C978]' : 'text-[#173F35]'
+                              }`}
                           />
                           <span className="truncate">{eq.label}</span>
                         </span>
                         <span
-                          className={`px-1.5 py-0.5 rounded-md font-mono text-[10px] font-extrabold ${
-                            isCurrentEq
+                          className={`px-1.5 py-0.5 rounded-md font-mono text-[10px] font-extrabold ${isCurrentEq
                               ? 'bg-[#18C978] text-[#091510]'
                               : 'bg-white text-[#657565] border border-[#D2D9C5]'
-                          }`}
+                            }`}
                         >
                           {compatibleCount}
                         </span>
@@ -560,26 +556,23 @@ export default function ExerciseLibraryPage() {
                           key={ex.slug}
                           type="button"
                           onClick={() => handleSelectStudioExercise(ex)}
-                          className={`group flex flex-col justify-between px-3 py-2 rounded-xl border text-left transition-all cursor-pointer ${
-                            isActive
+                          className={`group flex flex-col justify-between px-3 py-2 rounded-xl border text-left transition-all cursor-pointer ${isActive
                               ? 'bg-[#173F35] text-white border-[#173F35] ring-2 ring-[#18C978]/40 shadow-sm'
                               : 'bg-[#F1F2E8] text-[#263B2D] border-[#D2D9C5] hover:bg-[#E5E8CE] hover:border-[#789575]'
-                          }`}
+                            }`}
                         >
                           <div className="flex items-center justify-between gap-1.5">
                             <span className="text-xs font-extrabold leading-snug line-clamp-1">
                               {ex.name}
                             </span>
                             <span
-                              className={`w-2 h-2 rounded-full shrink-0 ${
-                                isActive ? 'bg-[#18C978]' : 'bg-[#D2D9C5]'
-                              }`}
+                              className={`w-2 h-2 rounded-full shrink-0 ${isActive ? 'bg-[#18C978]' : 'bg-[#D2D9C5]'
+                                }`}
                             />
                           </div>
                           <span
-                            className={`text-[10px] font-semibold truncate mt-0.5 ${
-                              isActive ? 'text-[#76CBB3]' : 'text-[#657565]'
-                            }`}
+                            className={`text-[10px] font-semibold truncate mt-0.5 ${isActive ? 'text-[#76CBB3]' : 'text-[#657565]'
+                              }`}
                           >
                             {portion}
                           </span>
@@ -640,9 +633,8 @@ export default function ExerciseLibraryPage() {
                           className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-[#F1F2E8] border border-[#D2D9C5] text-[11px] font-bold text-[#263B2D]"
                         >
                           <span
-                            className={`w-2.5 h-2.5 rounded-sm shrink-0 ${
-                              idx === 0 ? 'bg-[#18C978]' : 'bg-[#76CBB3]'
-                            }`}
+                            className={`w-2.5 h-2.5 rounded-sm shrink-0 ${idx === 0 ? 'bg-[#18C978]' : 'bg-[#76CBB3]'
+                              }`}
                           />
                           <span className="truncate">{head.name}</span>
                         </div>
@@ -690,8 +682,8 @@ export default function ExerciseLibraryPage() {
           {activeStudioExercise && (
             <div className="space-y-2">
               {(() => {
-                const primarySingleUrl = `/images/exercises/${activeStudioExercise.slug}/four-step-grid.webp?v=53`;
-                const fallbackSingleUrl = `/images/exercises/${activeStudioExercise.slug}/step-01-starting.webp?v=53`;
+                const primarySingleUrl = `/images/exercises/${activeStudioExercise.slug}/four-step-grid.webp?v=74`;
+                const fallbackSingleUrl = `/images/exercises/${activeStudioExercise.slug}/step-01-starting.webp?v=74`;
                 const displayImgUrl =
                   singleImageFallbackSlug === activeStudioExercise.slug
                     ? fallbackSingleUrl
@@ -778,18 +770,16 @@ export default function ExerciseLibraryPage() {
                   role="checkbox"
                   aria-checked={isSelected}
                   onClick={() => handleToggleEquipment(eq.slug)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border text-xs font-bold shrink-0 transition-all ${
-                    isSelected
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border text-xs font-bold shrink-0 transition-all ${isSelected
                       ? 'bg-[#173F35] text-white border-[#173F35]'
                       : 'bg-[#E5E8CE]/60 text-[#657565] border-[#D2D9C5] hover:bg-[#789575] hover:text-white'
-                  }`}
+                    }`}
                 >
                   <span
-                    className={`w-3.5 h-3.5 rounded flex items-center justify-center border ${
-                      isSelected
+                    className={`w-3.5 h-3.5 rounded flex items-center justify-center border ${isSelected
                         ? 'bg-[#789575] border-[#789575] text-white'
                         : 'bg-white border-[#D2D9C5]'
-                    }`}
+                      }`}
                   >
                     {isSelected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                   </span>
@@ -804,11 +794,10 @@ export default function ExerciseLibraryPage() {
               type="button"
               onClick={handleSelectAllEquipment}
               disabled={allFiveEquipmentSelected}
-              className={`px-2 py-1 rounded font-bold ${
-                allFiveEquipmentSelected
+              className={`px-2 py-1 rounded font-bold ${allFiveEquipmentSelected
                   ? 'text-[#657565]/40 cursor-default'
                   : 'text-[#173F35] hover:text-[#789575]'
-              }`}
+                }`}
             >
               Select All
             </button>
@@ -817,11 +806,10 @@ export default function ExerciseLibraryPage() {
               type="button"
               onClick={handleClearAllEquipment}
               disabled={discoveryFilters.equipment.length === 0}
-              className={`px-2 py-1 rounded font-bold ${
-                discoveryFilters.equipment.length === 0
+              className={`px-2 py-1 rounded font-bold ${discoveryFilters.equipment.length === 0
                   ? 'text-[#657565]/40 cursor-default'
                   : 'text-[#657565] hover:text-[#263B2D]'
-              }`}
+                }`}
             >
               Clear All
             </button>

@@ -49,9 +49,6 @@ export function Footer() {
             <Link to="/compare" className="hover:text-white transition-colors">
               Compare
             </Link>
-            <Link to="/admin" className="hover:text-white transition-colors">
-              Admin Videos
-            </Link>
           </div>
         </div>
       </div>

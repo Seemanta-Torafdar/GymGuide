@@ -432,12 +432,6 @@ export function ExerciseWorkoutSimulator({
                       <span>{videoAngle === 'DUAL' ? 'Single View' : 'Dual Angle'}</span>
                     </button>
                   )}
-                  <Link
-                    to={`/admin?exercise=${exercise.slug}`}
-                    className="px-2.5 py-1 rounded-lg bg-[#173F35] hover:bg-[#789575] text-white text-[11px] font-bold transition-colors"
-                  >
-                    {hasCustomVideo ? 'Edit Video' : '+ Upload Video'}
-                  </Link>
                 </div>
               </div>
 
@@ -488,12 +482,6 @@ export function ExerciseWorkoutSimulator({
                   </div>
                   <div className="w-full flex items-center justify-between gap-2 text-[11px] text-[#657565]">
                     <span>Your 3D model highlights hit muscles red with each rep.</span>
-                    <Link
-                      to={`/admin?exercise=${exercise.slug}`}
-                      className="px-2.5 py-1 rounded-lg bg-[#E5E8CE] border border-[#D2D9C5] text-[#173F35] font-bold hover:bg-[#789575] hover:text-white transition-colors shrink-0"
-                    >
-                      + Custom MP4
-                    </Link>
                   </div>
                 </div>
               )}

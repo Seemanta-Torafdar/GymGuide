@@ -10,7 +10,6 @@ import {
   Calendar,
   Bookmark,
   GitCompare,
-  Video,
 } from 'lucide-react';
 import { useGymGuide } from '../context/GymGuideContext';
 
@@ -20,7 +19,6 @@ const MENU_LINKS = [
   { to: '/explorer', label: 'Muscle Map', icon: Activity },
   { to: '/workout-plans', label: 'Workouts', icon: Calendar },
   { to: '/compare', label: 'Compare', icon: GitCompare },
-  { to: '/admin', label: 'Admin Videos', icon: Video },
 ];
 
 function DumbbellBrandLogo() {

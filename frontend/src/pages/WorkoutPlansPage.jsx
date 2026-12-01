@@ -48,9 +48,6 @@ export default function WorkoutPlansPage() {
           <h1 className="text-2xl sm:text-3xl font-extrabold font-display text-[#263B2D] mt-0.5">
             Beginner Workout Plans
           </h1>
-          <p className="text-xs sm:text-sm text-[#657565] mt-0.5">
-            Choose a routine that fits your weekly schedule and click any exercise to learn the form.
-          </p>
         </div>
 
         <div className="flex items-center gap-1 bg-[#F1F2E8] p-1 rounded-xl border border-[#D2D9C5] self-start sm:self-auto">

@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   AlertCircle,
   ArrowRight,
-  Sparkles,
 } from 'lucide-react';
 import { MiniMuscleDiagram } from '../components/anatomy/MiniMuscleDiagram';
 import { ExerciseVisualDemo } from '../components/exercises/ExerciseVisualDemo';
@@ -15,29 +14,6 @@ import {
   getDifficultyBadgeClasses,
   formatExerciseType,
 } from '../utils/formatters';
-
-const POPULAR_COMPARISON_PAIRS = [
-  {
-    label: 'Barbell vs. Dumbbell Bench Press',
-    first: 'barbell-bench-press',
-    second: 'dumbbell-bench-press',
-  },
-  {
-    label: 'Back Squat vs. Leg Press',
-    first: 'barbell-back-squat',
-    second: '45-degree-leg-press',
-  },
-  {
-    label: 'Pull-Up vs. Lat Pulldown',
-    first: 'pull-up',
-    second: 'lat-pulldown',
-  },
-  {
-    label: 'Deadlift vs. Romanian Deadlift',
-    first: 'conventional-deadlift',
-    second: 'romanian-deadlift',
-  },
-];
 
 export default function ExerciseComparePage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -101,7 +77,6 @@ export default function ExerciseComparePage() {
 
   const firstEx = comparison?.first;
   const secondEx = comparison?.second;
-  const summary = comparison?.comparisonSummary;
 
   const renderExerciseColumn = (ex, badgeLabel) => {
     if (!ex) return null;
@@ -227,28 +202,8 @@ export default function ExerciseComparePage() {
       </div>
 
       {/* Compact Selector Bar */}
-      <div className="bg-[#F1F2E8] border border-[#D2D9C5] rounded-2xl p-4 space-y-3.5 shadow-sm">
-        <div className="flex flex-wrap gap-1.5">
-          {POPULAR_COMPARISON_PAIRS.map((pair) => {
-            const isCurrent = firstSlug === pair.first && secondSlug === pair.second;
-            return (
-              <button
-                key={pair.label}
-                type="button"
-                onClick={() => handleSelectPair(pair.first, pair.second)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
-                  isCurrent
-                    ? 'bg-[#173F35] text-[#F1F2E8] border-[#173F35]'
-                    : 'bg-[#E5E8CE] text-[#657565] hover:text-[#263B2D] border-[#D2D9C5]'
-                }`}
-              >
-                {pair.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-[#D2D9C5]">
+      <div className="bg-[#F1F2E8] border border-[#D2D9C5] rounded-2xl p-4 shadow-sm">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           <select
             aria-label="Exercise A"
             value={firstSlug}
@@ -276,17 +231,6 @@ export default function ExerciseComparePage() {
           </select>
         </div>
       </div>
-
-      {summary && (
-        <div className="p-4 rounded-2xl bg-[#F1F2E8] border border-[#D2D9C5] flex flex-wrap items-center justify-between gap-3 text-xs shadow-sm">
-          <span className="inline-flex items-center gap-1.5 text-[#263B2D] font-medium">
-            <Sparkles className="w-4 h-4 text-[#173F35] shrink-0" />
-            <span>
-              {summary.mechanicsComparison} {summary.difficultyComparison}
-            </span>
-          </span>
-        </div>
-      )}
 
       {loading ? (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
