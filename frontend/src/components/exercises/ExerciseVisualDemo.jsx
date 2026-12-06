@@ -4,6 +4,10 @@ import { getEquipmentDisplayLabel, getChestSubRegionLabel } from '../../utils/fo
 import { parseVideoSource } from '../../utils/movementKinematics';
 import { AnatomicalPerformerCanvas } from './AnatomicalPerformerCanvas';
 import { SecureRangeVideoPlayer } from '../common/SecureMediaComponents';
+import {
+  YouTubePlayerModal,
+  extractYouTubeVideoId,
+} from './YouTubePlayerModal';
 
 /**
  * Exercise Visual Demo
@@ -120,6 +124,7 @@ export function ExerciseVisualDemo({
     frontVideo && sideVideo && isHero ? 'DUAL' : frontVideo ? 'FRONT' : 'SIDE'
   );
   const [videoError, setVideoError] = useState(false);
+  const [isYouTubeOpen, setIsYouTubeOpen] = useState(false);
 
   const category = (exercise.category || 'Chest').toLowerCase();
   const equipmentLabel = getEquipmentDisplayLabel(
@@ -304,18 +309,42 @@ export function ExerciseVisualDemo({
 
       {isHero && exercise.youtubeUrl && (
         <div className="absolute bottom-3 right-3 z-20 flex flex-wrap items-center gap-2">
-          <a
-            href={exercise.youtubeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-xs font-bold text-white shadow-sm transition-colors"
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-            <span>Watch on YouTube</span>
-          </a>
+          {extractYouTubeVideoId(exercise.youtubeUrl) ? (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setIsYouTubeOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-xs font-bold text-white shadow-sm transition-colors cursor-pointer"
+            >
+              <Video className="w-3.5 h-3.5" />
+              <span>Watch Video</span>
+            </button>
+          ) : (
+            <a
+              href={exercise.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-xs font-bold text-white shadow-sm transition-colors"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span>Watch on YouTube</span>
+            </a>
+          )}
         </div>
       )}
+
+      <YouTubePlayerModal
+        isOpen={isYouTubeOpen}
+        onClose={() => setIsYouTubeOpen(false)}
+        exercise={exercise}
+        subRegionLabel={subRegionLabel}
+        equipmentLabel={equipmentLabel}
+        showDetailLink={true}
+      />
     </div>
   );
 }

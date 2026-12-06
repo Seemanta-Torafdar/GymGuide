@@ -17,9 +17,12 @@ import { SelectedMuscleCard } from '../components/anatomy/SelectedMuscleCard';
 import { ExerciseCard } from '../components/exercises/ExerciseCard';
 import { ExerciseDetailModal } from '../components/exercises/ExerciseDetailModal';
 import {
+  YouTubePlayerModal,
+  extractYouTubeVideoId,
+} from '../components/exercises/YouTubePlayerModal';
+import {
   SUB_MUSCLE_CATALOG,
   deriveActiveSubMuscleIdsForExercise,
-  matchesSubMuscleKeywords,
 } from '../data/characterHitRegions';
 import { useDebounce } from '../hooks/useDebounce';
 import { gymGuideApi } from '../services/api.service';
@@ -105,17 +108,17 @@ export default function ExerciseLibraryPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Interactive guided workflow state (Chest + High-to-Low Cable Fly first by default)
-  const [studioExerciseSlug, setStudioExerciseSlug] = useState('high-to-low-cable-fly');
+  // Interactive guided workflow state (hidden initially until user clicks Select on a card)
+  const [isStudioOpen, setIsStudioOpen] = useState(false);
+  const [studioExerciseSlug, setStudioExerciseSlug] = useState('');
   const [studioEquipmentSlug, setStudioEquipmentSlug] = useState('cable-machine');
   const [studioFullDetail, setStudioFullDetail] = useState(null);
   const [studioPerformTrigger, setStudioPerformTrigger] = useState(0);
   const [enlargedImageUrl, setEnlargedImageUrl] = useState(null);
   const [singleImageFallbackSlug, setSingleImageFallbackSlug] = useState(null);
+  const [studioMediaMode, setStudioMediaMode] = useState('VIDEO');
+  const [isStudioYouTubeOpen, setIsStudioYouTubeOpen] = useState(false);
   const simulatorSectionRef = useRef(null);
-
-  const urlMuscleParam = searchParams.get('muscle');
-  const urlSubMuscleParam = searchParams.get('subMuscle');
 
   // Default to Chest first on /exercises unless URL explicitly overrides
   useEffect(() => {
@@ -153,7 +156,7 @@ export default function ExerciseLibraryPage() {
   const activeCategoryName = discoveryFilters.category || 'Chest';
   const debouncedSearch = useDebounce(discoveryFilters.searchQuery, 200);
 
-  // Load ALL exercises in active category so Step 1 (Exercise) & Step 2 (Machine) always work smoothly
+  // Load ALL exercises in active category so Step 1 (Equipment) & Step 2 (Exercise) work once Select is clicked
   useEffect(() => {
     let active = true;
     async function loadCategoryPool() {
@@ -166,58 +169,20 @@ export default function ExerciseLibraryPage() {
         if (!active) return;
         const list = res.exercises || [];
         setAllCategoryExercises(list);
-        if (list.length > 0) {
-          // Prioritize exact sub-muscle or muscle match if navigated from 3D Muscle Map
-          let targetExercise = null;
-          if (urlSubMuscleParam) {
-            targetExercise = list.find((ex) => matchesSubMuscleKeywords(ex, urlSubMuscleParam));
-          }
-          if (!targetExercise && urlMuscleParam) {
-            targetExercise = list.find((ex) =>
-              (ex.primaryMuscles || []).some((pm) => pm.slug === urlMuscleParam)
-            );
-          }
-
-          if (targetExercise) {
-            const matchedFilter = DISCOVERY_EQUIPMENT_FILTERS.find((f) =>
-              exerciseMatchesEquipment(targetExercise, f.slug)
-            );
-            if (matchedFilter) {
-              setStudioEquipmentSlug(matchedFilter.slug);
-            }
-            setStudioExerciseSlug(targetExercise.slug);
-            return;
-          }
-
-          const matchingForEq = list.filter((e) =>
-            exerciseMatchesEquipment(e, studioEquipmentSlug)
-          );
-          if (matchingForEq.length > 0) {
-            const stillInEq = matchingForEq.find((e) => e.slug === studioExerciseSlug);
-            setStudioExerciseSlug((stillInEq || matchingForEq[0]).slug);
-          } else {
-            // Auto-switch to an equipment that actually has exercises in this category
-            const firstAvailableEq = DISCOVERY_EQUIPMENT_FILTERS.find((f) =>
-              list.some((e) => exerciseMatchesEquipment(e, f.slug))
-            );
-            if (firstAvailableEq) {
-              setStudioEquipmentSlug(firstAvailableEq.slug);
-              const firstForEq = list.find((e) =>
-                exerciseMatchesEquipment(e, firstAvailableEq.slug)
-              );
-              setStudioExerciseSlug(firstForEq ? firstForEq.slug : list[0].slug);
-            } else {
-              setStudioExerciseSlug(list[0].slug);
-            }
-          }
-        }
       } catch (_) { }
     }
     loadCategoryPool();
     return () => {
       active = false;
     };
-  }, [activeCategoryName, urlMuscleParam, urlSubMuscleParam]);
+  }, [activeCategoryName]);
+
+  // Reset studio showcase whenever switching categories so no initial studio card appears unrequested
+  useEffect(() => {
+    setIsStudioOpen(false);
+    setStudioExerciseSlug('');
+    setStudioFullDetail(null);
+  }, [activeCategoryName]);
 
   // Filtered library grid request
   useEffect(() => {
@@ -305,14 +270,14 @@ export default function ExerciseLibraryPage() {
     });
   }, [allCategoryExercises, studioEquipmentSlug, discoveryFilters.subRegion]);
 
-  // Keep studioExerciseSlug strictly valid for selected equipment, or null if 0 exercises match
+  // Keep studioExerciseSlug strictly valid only when studio is explicitly opened via Select
   const studioExerciseBase = useMemo(() => {
-    if (studioCompatibleExercises.length === 0) return null;
+    if (!isStudioOpen || studioCompatibleExercises.length === 0) return null;
     return (
       studioCompatibleExercises.find((e) => e.slug === studioExerciseSlug) ||
       studioCompatibleExercises[0]
     );
-  }, [studioCompatibleExercises, studioExerciseSlug]);
+  }, [isStudioOpen, studioCompatibleExercises, studioExerciseSlug]);
 
   // Fetch full details + attached custom videos for active studio exercise
   useEffect(() => {
@@ -346,6 +311,14 @@ export default function ExerciseLibraryPage() {
           studioExerciseBase?.secondaryMuscles || studioFullDetail.secondaryMuscles,
       }
       : studioExerciseBase;
+
+  const activeStudioVideoSrc =
+    activeStudioExercise?.videoUrl || activeStudioExercise?.mediaUrl || '';
+  const activeStudioHasDirectMp4 = /\.(mp4|webm|mov)(\?.*)?$/i.test(activeStudioVideoSrc);
+
+  useEffect(() => {
+    setStudioMediaMode(activeStudioHasDirectMp4 ? 'VIDEO' : 'IMAGE');
+  }, [activeStudioExercise?.slug, activeStudioHasDirectMp4]);
 
   const studioHitHeads = useMemo(() => {
     if (!activeStudioExercise) return [];
@@ -388,8 +361,11 @@ export default function ExerciseLibraryPage() {
     } else if (ex.equipment?.[0]?.slug) {
       setStudioEquipmentSlug(ex.equipment[0].slug);
     }
+    setIsStudioOpen(true);
     handleSelectStudioExercise(ex);
-    simulatorSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    requestAnimationFrame(() => {
+      simulatorSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   };
 
   const handleToggleEquipment = (eqSlug) => {
@@ -417,6 +393,8 @@ export default function ExerciseLibraryPage() {
   };
 
   const handleResetAllFilters = () => {
+    setIsStudioOpen(false);
+    setStudioExerciseSlug('');
     setDiscoveryFilters({
       category: 'Chest',
       muscleSlug: 'chest',
@@ -499,13 +477,30 @@ export default function ExerciseLibraryPage() {
         }
       />
 
-      {/* GUIDED 3-STEP MACHINE/EQUIPMENT FIRST -> COMPATIBLE EXERCISE -> PERFORM STUDIO */}
-      {allCategoryExercises.length > 0 && (
+      {/* GUIDED 3-STEP MACHINE/EQUIPMENT FIRST -> COMPATIBLE EXERCISE -> PERFORM STUDIO (Shown only after clicking Select) */}
+      {isStudioOpen && allCategoryExercises.length > 0 && (
         <section
           ref={simulatorSectionRef}
           aria-label="Guided Machine, Exercise & Perform Workout Studio"
           className="bg-[#F1F2E8] border-2 border-[#789575]/45 rounded-3xl p-4 sm:p-6 space-y-5 shadow-sm"
         >
+          <div className="flex items-center justify-between gap-2 pb-1 border-b border-[#D2D9C5]/80">
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#173F35]">
+              Interactive Exercise Studio {activeStudioExercise ? `• ${activeStudioExercise.name}` : ''}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setIsStudioOpen(false);
+                setStudioExerciseSlug('');
+              }}
+              aria-label="Close studio preview"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white hover:bg-[#173F35] text-[#263B2D] hover:text-white border border-[#D2D9C5] text-[11px] font-bold transition-colors cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" />
+              <span>Close</span>
+            </button>
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
             {/* Step 1: Select Machine / Equipment */}
             <div className="lg:col-span-4 bg-white border border-[#D2D9C5] rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-sm">
@@ -694,21 +689,32 @@ export default function ExerciseLibraryPage() {
 
               {activeStudioExercise && (
                 <div className="pt-2.5 border-t border-[#D2D9C5]/80 flex items-center gap-2">
-                  <a
-                    href={
-                      activeStudioExercise.youtubeUrl ||
-                      `https://www.youtube.com/results?search_query=${encodeURIComponent(
-                        `${activeStudioExercise.name} exercise tutorial`
-                      )}`
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-extrabold shadow-sm transition-colors"
-                  >
-                    <Video className="w-3.5 h-3.5" />
-                    <span>See Video</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+                  {extractYouTubeVideoId(activeStudioExercise.youtubeUrl) ? (
+                    <button
+                      type="button"
+                      onClick={() => setIsStudioYouTubeOpen(true)}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-extrabold shadow-sm transition-colors cursor-pointer"
+                    >
+                      <Video className="w-3.5 h-3.5" />
+                      <span>See Video</span>
+                    </button>
+                  ) : (
+                    <a
+                      href={
+                        activeStudioExercise.youtubeUrl ||
+                        `https://www.youtube.com/results?search_query=${encodeURIComponent(
+                          `${activeStudioExercise.name} exercise tutorial`
+                        )}`
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-extrabold shadow-sm transition-colors"
+                    >
+                      <Video className="w-3.5 h-3.5" />
+                      <span>See Video</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  )}
 
                   <Link
                     to={`/exercises/${activeStudioExercise.slug}`}
@@ -722,10 +728,13 @@ export default function ExerciseLibraryPage() {
             </div>
           </div>
 
-          {/* SINGLE UPLOADED EXERCISE IMAGE SHOWCASE */}
+          {/* SINGLE UPLOADED EXERCISE VIDEO (FIRST) OR VISUAL GUIDE IMAGE */}
           {activeStudioExercise && (
             <div className="space-y-2">
               {(() => {
+                const directVideoSrc =
+                  activeStudioExercise.videoUrl || activeStudioExercise.mediaUrl || '';
+                const hasDirectMp4 = /\.(mp4|webm|mov)(\?.*)?$/i.test(directVideoSrc);
                 const primarySingleUrl = `/images/exercises/${activeStudioExercise.slug}/four-step-grid.webp?v=74`;
                 const fallbackSingleUrl = `/images/exercises/${activeStudioExercise.slug}/step-01-starting.webp?v=74`;
                 const displayImgUrl =
@@ -734,33 +743,81 @@ export default function ExerciseLibraryPage() {
                     : primarySingleUrl;
 
                 return (
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => setEnlargedImageUrl(displayImgUrl)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        setEnlargedImageUrl(displayImgUrl);
-                      }
-                    }}
-                    className="group relative rounded-2xl overflow-hidden border-2 border-[#789575]/60 hover:border-[#18C978] bg-[#121820] cursor-pointer transition-all shadow-md"
-                  >
-                    <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 border border-white/20 text-xs font-bold text-[#E5E8CE] opacity-90 group-hover:opacity-100">
-                      <Maximize2 className="w-3.5 h-3.5 text-[#18C978]" />
-                      <span>Click to Enlarge</span>
-                    </span>
-                    <img
-                      key={activeStudioExercise.slug}
-                      src={displayImgUrl}
-                      alt={`${activeStudioExercise.name} Visual Guide`}
-                      onError={() => {
-                        if (singleImageFallbackSlug !== activeStudioExercise.slug) {
-                          setSingleImageFallbackSlug(activeStudioExercise.slug);
-                        }
-                      }}
-                      className="w-full h-auto max-h-[640px] object-contain mx-auto block select-none"
-                    />
+                  <div className="space-y-2">
+                    {hasDirectMp4 && (
+                      <div className="flex items-center justify-end">
+                        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/10 border border-white/15">
+                          <button
+                            type="button"
+                            onClick={() => setStudioMediaMode('VIDEO')}
+                            className={`px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                              studioMediaMode === 'VIDEO'
+                                ? 'bg-[#18C978] text-[#072015]'
+                                : 'text-[#D2D9C5] hover:text-white'
+                            }`}
+                          >
+                            Demo Video
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setStudioMediaMode('IMAGE')}
+                            className={`px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                              studioMediaMode === 'IMAGE'
+                                ? 'bg-[#18C978] text-[#072015]'
+                                : 'text-[#D2D9C5] hover:text-white'
+                            }`}
+                          >
+                            Visual Guide
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {hasDirectMp4 && studioMediaMode === 'VIDEO' ? (
+                      <div className="relative rounded-2xl overflow-hidden border-2 border-[#18C978]/80 bg-[#0D1318] shadow-md">
+                        <video
+                          key={directVideoSrc}
+                          src={directVideoSrc}
+                          poster={displayImgUrl}
+                          controls
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          onError={() => setStudioMediaMode('IMAGE')}
+                          className="w-full h-auto max-h-[640px] object-contain mx-auto block"
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => setEnlargedImageUrl(displayImgUrl)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setEnlargedImageUrl(displayImgUrl);
+                          }
+                        }}
+                        className="group relative rounded-2xl overflow-hidden border-2 border-[#789575]/60 hover:border-[#18C978] bg-[#121820] cursor-pointer transition-all shadow-md"
+                      >
+                        <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/75 border border-white/20 text-xs font-bold text-[#E5E8CE] opacity-90 group-hover:opacity-100">
+                          <Maximize2 className="w-3.5 h-3.5 text-[#18C978]" />
+                          <span>Click to Enlarge</span>
+                        </span>
+                        <img
+                          key={activeStudioExercise.slug}
+                          src={displayImgUrl}
+                          alt={`${activeStudioExercise.name} Visual Guide`}
+                          onError={() => {
+                            if (singleImageFallbackSlug !== activeStudioExercise.slug) {
+                              setSingleImageFallbackSlug(activeStudioExercise.slug);
+                            }
+                          }}
+                          className="w-full h-auto max-h-[640px] object-contain mx-auto block select-none"
+                        />
+                      </div>
+                    )}
                   </div>
                 );
               })()}
@@ -975,6 +1032,7 @@ export default function ExerciseLibraryPage() {
               exercise={exercise}
               onQuickPreview={(ex) => setQuickPreviewExercise(ex)}
               onPerformInStudio={handlePerformFromCard}
+              isActiveInStudio={isStudioOpen && activeStudioExercise?.slug === exercise.slug}
             />
           ))}
         </div>
@@ -1004,6 +1062,14 @@ export default function ExerciseLibraryPage() {
           onClose={() => setQuickPreviewExercise(null)}
         />
       )}
+
+      <YouTubePlayerModal
+        isOpen={isStudioYouTubeOpen}
+        onClose={() => setIsStudioYouTubeOpen(false)}
+        exercise={activeStudioExercise}
+        equipmentLabel={getEquipmentDisplayLabel(studioEquipmentSlug)}
+        showDetailLink={true}
+      />
     </div>
   );
 }

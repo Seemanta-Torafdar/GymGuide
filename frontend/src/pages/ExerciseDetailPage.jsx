@@ -26,6 +26,10 @@ import { ExerciseWorkoutSimulator } from '../components/exercises/ExerciseWorkou
 import { MiniMuscleDiagram } from '../components/anatomy/MiniMuscleDiagram';
 import { ExerciseCard } from '../components/exercises/ExerciseCard';
 import {
+  YouTubePlayerModal,
+  extractYouTubeVideoId,
+} from '../components/exercises/YouTubePlayerModal';
+import {
   SecureInstructionImage,
   STEP_ROLE_LABELS,
 } from '../components/common/SecureMediaComponents';
@@ -56,9 +60,11 @@ export default function ExerciseDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [useStepOneFallback, setUseStepOneFallback] = useState(false);
+  const [isYouTubeOpen, setIsYouTubeOpen] = useState(false);
 
   useEffect(() => {
     setUseStepOneFallback(false);
+    setIsYouTubeOpen(false);
   }, [id]);
 
   useEffect(() => {
@@ -221,7 +227,7 @@ export default function ExerciseDetailPage() {
           </p>
         </div>
 
-        {/* SINGLE EXERCISE IMAGE + "SEE VIDEO" BUTTON (OPENS YOUTUBE) */}
+        {/* SINGLE EXERCISE IMAGE + "SEE VIDEO" BUTTON (PLAYS YOUTUBE INLINE IN WEBSITE) */}
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#173F35]">
@@ -229,21 +235,32 @@ export default function ExerciseDetailPage() {
               <span>Visual Exercise Guide • {exercise.name}</span>
             </span>
 
-            <a
-              href={
-                exercise.youtubeUrl ||
-                `https://www.youtube.com/results?search_query=${encodeURIComponent(
-                  `${exercise.name} exercise tutorial`
-                )}`
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors"
-            >
-              <Video className="w-4 h-4" />
-              <span>See Video</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            {extractYouTubeVideoId(exercise.youtubeUrl) ? (
+              <button
+                type="button"
+                onClick={() => setIsYouTubeOpen(true)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors cursor-pointer"
+              >
+                <Video className="w-4 h-4" />
+                <span>See Video</span>
+              </button>
+            ) : (
+              <a
+                href={
+                  exercise.youtubeUrl ||
+                  `https://www.youtube.com/results?search_query=${encodeURIComponent(
+                    `${exercise.name} exercise tutorial`
+                  )}`
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs sm:text-sm font-extrabold shadow-sm transition-colors"
+              >
+                <Video className="w-4 h-4" />
+                <span>See Video</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
           </div>
 
           <div className="rounded-2xl overflow-hidden border-2 border-[#789575]/60 bg-[#121820]">
@@ -624,6 +641,14 @@ export default function ExerciseDetailPage() {
           </div>
         </section>
       )}
+      <YouTubePlayerModal
+        isOpen={isYouTubeOpen}
+        onClose={() => setIsYouTubeOpen(false)}
+        exercise={exercise}
+        subRegionLabel={subRegionLabel}
+        equipmentLabel={equipmentLabel}
+        showDetailLink={false}
+      />
     </div>
   );
 }
