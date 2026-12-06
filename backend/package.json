@@ -41,7 +41,7 @@
     "@babel/plugin-transform-class-properties": "^7.25.9",
     "@babel/preset-env": "^7.26.0",
     "@babel/register": "^7.25.9",
-    "prisma": "^5.22.0"
+    "prisma": "^7.10.1"
   },
   "allowScripts": {
     "@prisma/client@5.22.0": true,
