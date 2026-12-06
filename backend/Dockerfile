@@ -5,7 +5,7 @@
 # ============================================================================
 
 # --- STAGE 1: BUILDER ---
-FROM node:20-alpine AS builder
+FROM node:25-alpine AS builder
 
 WORKDIR /app
 
@@ -23,7 +23,7 @@ COPY src ./src/
 RUN npm run build
 
 # --- STAGE 2: PRODUCTION RUNTIME ---
-FROM node:20-alpine AS production
+FROM node:25-alpine AS production
 
 WORKDIR /app
 
