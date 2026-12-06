@@ -17,6 +17,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Chest — Upper (Clavicular Head)',
     shortName: 'Upper Chest',
     side: 'FRONT',
+    movementCue: 'Incline Press · Low-to-High Fly',
     keywords: ['incline dumbbell', 'incline barbell', 'incline chest', 'incline fly', 'decline push-up', 'decline pushup', 'low-to-high', 'landmine', 'clavicular', 'upper chest'],
   },
   'chest-lower': {
@@ -26,6 +27,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Chest — Mid & Lower (Sternal Head)',
     shortName: 'Mid & Lower Chest',
     side: 'FRONT',
+    movementCue: 'Bench Press · High-to-Low Fly · Dips',
     keywords: ['flat', 'barbell bench', 'dumbbell bench', 'chest press', 'decline dumbbell', 'decline barbell', 'high-to-low', 'incline push-up', 'incline pushup', 'dip', 'crossover', 'fly', 'push-up', 'wide push-up', 'pec deck'],
   },
 
@@ -37,6 +39,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Deltoids — Front (Anterior Delt)',
     shortName: 'Front Delt',
     side: 'FRONT',
+    movementCue: 'Overhead Press · Front Raise · Arnold Press',
     keywords: ['front raise', 'overhead press', 'shoulder press', 'arnold', 'military'],
   },
   'delts-lateral': {
@@ -46,6 +49,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Deltoids — Side (Lateral Delt)',
     shortName: 'Side Delt',
     side: 'FRONT',
+    movementCue: 'Lateral Raise · Arnold Press',
     keywords: ['lateral raise', 'upright row', 'side raise', 'cable lateral', 'arnold'],
   },
   'delts-posterior': {
@@ -55,6 +59,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Deltoids — Rear (Posterior Delt)',
     shortName: 'Rear Delt',
     side: 'BACK',
+    movementCue: 'Reverse Pec Deck · Face Pull',
     keywords: ['face pull', 'reverse', 'rear delt', 'bent-over', 'row'],
   },
 
@@ -66,6 +71,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Biceps — Long Head (Outer Peak)',
     shortName: 'Long Head',
     side: 'FRONT',
+    movementCue: 'Incline Curl · Hammer Curl',
     keywords: ['hammer', 'incline', 'drag', 'narrow', 'rope', 'reverse curl', 'brachialis'],
   },
   'biceps-short-head': {
@@ -75,6 +81,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Biceps — Short Head (Inner Belly)',
     shortName: 'Short Head',
     side: 'FRONT',
+    movementCue: 'Preacher Curl · Barbell Curl · Cable Curl',
     keywords: ['preacher', 'concentration', 'spider', 'wide', 'barbell curl', 'ez-bar', 'chin'],
   },
 
@@ -86,6 +93,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Triceps — Long Head',
     shortName: 'Long Head',
     side: 'BACK',
+    movementCue: 'Overhead Extension · Skull Crusher',
     keywords: ['overhead', 'skull', 'french', 'incline', 'kickback', 'jm press', 'long head'],
   },
   'triceps-lateral-head': {
@@ -95,6 +103,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Triceps — Lateral Head',
     shortName: 'Lateral Head',
     side: 'BACK',
+    movementCue: 'Rope Pushdown · Close-Grip Press · Dips',
     keywords: ['pushdown', 'rope', 'v-bar', 'close-grip', 'diamond', 'dip', 'lateral head'],
   },
   'triceps-medial-head': {
@@ -104,6 +113,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Triceps — Medial Head',
     shortName: 'Medial Head',
     side: 'BACK',
+    movementCue: 'Pushdowns · Parallel Bar Dips',
     keywords: ['reverse-grip', 'single-arm', 'pushdown', 'dip', 'kickback', 'medial'],
   },
 
@@ -115,6 +125,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Forearms — Brachioradialis (Outer)',
     shortName: 'Brachioradialis',
     side: 'FRONT',
+    movementCue: 'Reverse EZ-Bar Curl · Hammer Curl',
     keywords: ['hammer', 'reverse', 'zottman', 'farmer', 'brachioradialis'],
   },
   'forearms-flexors': {
@@ -124,6 +135,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Forearms — Wrist Flexors (Inner)',
     shortName: 'Flexors',
     side: 'FRONT',
+    movementCue: 'Seated Wrist Curl · Reverse Wrist Curl',
     keywords: ['wrist curl', 'hang', 'farmer', 'plate pinch', 'flexor'],
   },
 
@@ -135,6 +147,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Trapezius — Upper Traps',
     shortName: 'Upper Traps',
     side: 'BACK',
+    movementCue: 'Deadlift · Shrugs · Barbell Row',
     keywords: ['shrug', 'upright row', 'farmer', 'deadlift', 'high pull'],
   },
   'traps-mid-lower': {
@@ -144,6 +157,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Trapezius — Mid & Lower Traps',
     shortName: 'Mid/Lower Traps',
     side: 'BACK',
+    movementCue: 'Seated Cable Row · Bent-Over Row',
     keywords: ['face pull', 't-bar', 'seated row', 'y-raise', 'bent-over', 'kelso'],
   },
   'lats-upper': {
@@ -153,6 +167,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Lats — Upper Lats & Teres Major',
     shortName: 'Upper Lats',
     side: 'BACK',
+    movementCue: 'Lat Pulldown · Pull-Up',
     keywords: ['wide-grip', 'pulldown', 'pull-up', 'chin-up', 'lat pulldown', 'teres'],
   },
   'lats-lower': {
@@ -162,6 +177,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Lats — Lower Lats (Lower Wing)',
     shortName: 'Lower Lats',
     side: 'BACK',
+    movementCue: 'Single-Arm Row · Seated Cable Row',
     keywords: ['row', 'close-grip', 'pullover', 'straight-arm', 'single-arm', 'seal row', 'neutral', 'underhand', 'reverse-grip'],
   },
   'lower-back-erectors': {
@@ -171,6 +187,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Lower Back — Erector Spinae',
     shortName: 'Lower Back',
     side: 'BACK',
+    movementCue: 'Conventional Deadlift · Romanian Deadlift',
     keywords: ['deadlift', 'back extension', 'hyperextension', 'good morning', 'superman', 'romanian'],
   },
 
@@ -182,6 +199,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Abs — Upper Rectus Abdominis',
     shortName: 'Upper Abs',
     side: 'FRONT',
+    movementCue: 'Cable Crunch · Ab Wheel · Plank',
     keywords: ['crunch', 'cable crunch', 'sit-up', 'ab wheel', 'plank', 'hollow'],
   },
   'abs-lower': {
@@ -191,6 +209,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Abs — Lower Rectus Abdominis',
     shortName: 'Lower Abs',
     side: 'FRONT',
+    movementCue: 'Hanging Leg Raise · Bicycle Crunch',
     keywords: ['leg raise', 'hanging', 'reverse crunch', 'dragon', 'flutter', 'knee raise'],
   },
   'serratus-anterior': {
@@ -200,6 +219,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Serratus Anterior (Upper Ribs)',
     shortName: 'Serratus',
     side: 'FRONT',
+    movementCue: 'Ab Wheel Rollout · Push-Ups · Plank',
     keywords: ['push-up', 'ab wheel', 'punch', 'pullover', 'plank', 'overhead'],
   },
   'obliques-external': {
@@ -209,6 +229,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Obliques — External Obliques',
     shortName: 'Obliques',
     side: 'FRONT',
+    movementCue: 'Russian Twist · Bicycle Crunch',
     keywords: ['twist', 'woodchop', 'side plank', 'bicycle', 'windshield', 'pallof'],
   },
 
@@ -220,7 +241,8 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Glutes — Gluteus Medius (Upper Shelf)',
     shortName: 'Gluteus Medius',
     side: 'BACK',
-    keywords: ['abduction', 'clamshell', 'band walk', 'single-leg', 'step-up', 'bulgarian'],
+    movementCue: 'Cable Glute Kickback · Split Squat',
+    keywords: ['abduction', 'clamshell', 'band walk', 'single-leg', 'step-up', 'bulgarian', 'kickback'],
   },
   'glutes-maximus': {
     id: 'glutes-maximus',
@@ -229,7 +251,8 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Glutes — Gluteus Maximus',
     shortName: 'Gluteus Maximus',
     side: 'BACK',
-    keywords: ['hip thrust', 'glute bridge', 'romanian', 'squat', 'kickback', 'pull-through'],
+    movementCue: 'Barbell Hip Thrust · Glute Bridge · Sumo Deadlift',
+    keywords: ['hip thrust', 'glute bridge', 'romanian', 'squat', 'kickback', 'pull-through', 'sumo'],
   },
 
   // QUADRICEPS (3 HEADS)
@@ -240,6 +263,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Quads — Rectus Femoris (Center)',
     shortName: 'Rectus Femoris',
     side: 'FRONT',
+    movementCue: 'Leg Extension · Walking Lunge · Split Squat',
     keywords: ['leg extension', 'sissy', 'lunge', 'split squat', 'front squat'],
   },
   'quads-vastus-lateralis': {
@@ -249,6 +273,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Quads — Vastus Lateralis (Outer Sweep)',
     shortName: 'Vastus Lateralis',
     side: 'FRONT',
+    movementCue: 'Barbell Back Squat · 45° Leg Press',
     keywords: ['squat', 'hack squat', 'leg press', 'narrow', 'goblet'],
   },
   'quads-vastus-medialis': {
@@ -258,6 +283,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Quads — Vastus Medialis (VMO Teardrop)',
     shortName: 'Vastus Medialis (VMO)',
     side: 'FRONT',
+    movementCue: 'Leg Extension · Bulgarian Split Squat',
     keywords: ['step-up', 'spanish', 'cyclist', 'heels elevated', 'leg extension', 'bulgarian'],
   },
 
@@ -269,6 +295,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Hamstrings — Biceps Femoris (Outer)',
     shortName: 'Biceps Femoris',
     side: 'BACK',
+    movementCue: 'Lying Leg Curl · Romanian Deadlift',
     keywords: ['lying leg curl', 'rdl', 'romanian', 'stiff-leg', 'nordic', 'deadlift'],
   },
   'hams-semitendinosus': {
@@ -278,7 +305,8 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Hamstrings — Semitendinosus (Inner)',
     shortName: 'Inner Hamstring',
     side: 'BACK',
-    keywords: ['seated leg curl', 'good morning', 'kettlebell swing', 'glute-ham'],
+    movementCue: 'Romanian Deadlift · Lying Leg Curl',
+    keywords: ['seated leg curl', 'lying leg curl', 'romanian', 'good morning', 'kettlebell swing', 'glute-ham'],
   },
 
   // CALVES
@@ -289,6 +317,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Calves — Medial Gastrocnemius',
     shortName: 'Medial Calf',
     side: 'BACK',
+    movementCue: 'Standing Calf Raise · Leg Press Calf Press',
     keywords: ['standing', 'donkey', 'leg press calf', 'jump', 'raise'],
   },
   'calves-gastrocnemius-lateral': {
@@ -298,6 +327,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Calves — Lateral Gastrocnemius',
     shortName: 'Lateral Calf',
     side: 'BACK',
+    movementCue: 'Single-Leg Calf Raise · Standing Calf Raise',
     keywords: ['standing', 'donkey', 'single-leg calf', 'jump'],
   },
   'calves-soleus': {
@@ -307,6 +337,7 @@ export const SUB_MUSCLE_CATALOG = {
     name: 'Calves — Soleus (Lower Calf)',
     shortName: 'Soleus',
     side: 'BACK',
+    movementCue: 'Seated Calf Raise',
     keywords: ['seated calf', 'bent-knee', 'soleus', 'walk'],
   },
 };
@@ -392,8 +423,8 @@ const buildRegion = (id, paths) => ({
 // FRONT (316 x 675) — pixel-verified against exact alpha silhouette & muscle striations
 export const FRONT_CHARACTER_REGIONS = [
   buildRegion('traps-upper', [
-    'M 136 98 C 128 108, 114 118, 94 126 L 136 123 C 140 114, 140 105, 136 98 Z',
-    'M 184 98 C 192 108, 206 118, 226 126 L 184 123 C 180 114, 180 105, 184 98 Z',
+    'M 136 94 C 127 106, 112 117, 92 127 L 138 125 C 142 114, 141 102, 136 94 Z',
+    'M 184 94 C 193 106, 208 117, 228 127 L 182 125 C 178 114, 179 102, 184 94 Z',
   ]),
   buildRegion('chest-upper', [
     'M 102 127 C 118 122, 145 123, 159 132 L 159 149 C 134 149, 110 148, 93 147 C 95 138, 98 131, 102 127 Z',
@@ -428,12 +459,12 @@ export const FRONT_CHARACTER_REGIONS = [
     'M 252 184 C 258 202, 262 222, 266 242 L 254 244 C 243 228, 234 206, 230 184 L 250 184 Z',
   ]),
   buildRegion('forearms-brachioradialis', [
-    'M 42 238 C 31 258, 24 284, 20 314 L 29 315 C 37 288, 45 264, 54 242 Z',
-    'M 277 238 C 287 258, 294 284, 298 314 L 291 315 C 283 288, 275 264, 266 242 Z',
+    'M 42 238 C 30 258, 22 288, 17 328 L 28 329 C 36 296, 45 266, 54 242 Z',
+    'M 277 238 C 288 258, 296 288, 301 328 L 290 329 C 282 296, 275 266, 266 242 Z',
   ]),
   buildRegion('forearms-flexors', [
-    'M 54 242 C 45 264, 37 288, 29 315 L 40 315 C 53 292, 64 268, 66 244 Z',
-    'M 266 242 C 275 264, 283 288, 291 315 L 280 315 C 267 292, 256 268, 254 244 Z',
+    'M 54 242 C 45 266, 36 296, 28 329 L 40 328 C 53 298, 64 270, 66 244 Z',
+    'M 266 242 C 275 266, 282 296, 290 329 L 278 328 C 266 298, 256 270, 254 244 Z',
   ]),
   buildRegion('abs-upper', [
     'M 131 182 C 145 180, 175 180, 189 182 L 190 244 L 130 244 Z',
@@ -450,24 +481,24 @@ export const FRONT_CHARACTER_REGIONS = [
     'M 212 216 C 206 218, 198 222, 190 226 L 190 244 C 186 262, 181 276, 175 286 L 209 278 C 210 258, 210 236, 212 216 Z',
   ]),
   buildRegion('quads-vastus-lateralis', [
-    'M 96 328 L 105 332 C 99 366, 98 410, 103 440 L 91 440 C 82 418, 79 382, 85 352 Z',
-    'M 226 328 L 213 332 C 219 366, 220 410, 215 440 L 227 440 C 237 418, 243 382, 237 352 Z',
+    'M 96 312 L 106 318 C 99 358, 98 408, 103 442 L 90 442 C 81 416, 77 376, 84 342 Z',
+    'M 224 312 L 212 318 C 219 358, 220 408, 215 442 L 228 442 C 238 416, 243 376, 236 342 Z',
   ]),
   buildRegion('quads-rectus-femoris', [
-    'M 105 320 C 114 326, 122 338, 127 354 C 122 384, 117 414, 110 436 L 103 440 C 98 410, 99 366, 105 320 Z',
-    'M 213 320 C 204 326, 196 338, 191 354 C 196 384, 201 414, 208 436 L 215 440 C 220 410, 219 366, 213 320 Z',
+    'M 106 312 C 118 318, 128 332, 134 352 C 127 382, 119 412, 111 438 L 103 442 C 98 408, 99 358, 106 312 Z',
+    'M 212 312 C 200 318, 190 332, 184 352 C 191 382, 199 412, 207 438 L 215 442 C 220 408, 219 358, 212 312 Z',
   ]),
   buildRegion('quads-vastus-medialis', [
-    'M 127 378 C 139 394, 138 418, 134 436 C 128 446, 118 448, 110 440 C 112 420, 118 398, 127 378 Z',
-    'M 191 378 C 179 394, 180 418, 184 436 C 190 446, 200 448, 208 440 C 206 420, 200 398, 191 378 Z',
+    'M 134 344 C 145 362, 146 408, 135 438 C 128 448, 118 450, 110 442 C 113 416, 122 382, 134 344 Z',
+    'M 184 344 C 173 362, 172 408, 183 438 C 190 448, 200 450, 208 442 C 205 416, 196 382, 184 344 Z',
   ]),
   buildRegion('calves-gastrocnemius-medial', [
-    'M 98 494 C 109 490, 122 496, 128 514 C 130 534, 121 554, 108 564 L 96 564 C 95 540, 96 516, 98 494 Z',
-    'M 220 494 C 209 490, 196 496, 190 514 C 188 534, 197 554, 210 564 L 222 564 C 223 540, 222 516, 220 494 Z',
+    'M 98 472 C 110 472, 124 488, 129 514 C 131 536, 122 556, 108 568 L 96 568 C 95 540, 96 506, 98 472 Z',
+    'M 220 472 C 208 472, 194 488, 189 514 C 187 536, 196 556, 210 568 L 222 568 C 223 540, 222 506, 220 472 Z',
   ]),
   buildRegion('calves-soleus', [
-    'M 77 492 L 98 494 C 96 516, 95 540, 96 564 L 106 586 L 80 586 C 72 558, 68 522, 77 492 Z',
-    'M 241 492 L 220 494 C 222 516, 223 540, 222 564 L 212 586 L 238 586 C 246 558, 250 522, 241 492 Z',
+    'M 78 472 L 98 472 C 96 506, 95 540, 96 568 L 106 588 L 79 588 C 71 558, 68 514, 78 472 Z',
+    'M 240 472 L 220 472 C 222 506, 223 540, 222 568 L 212 588 L 239 588 C 247 558, 250 514, 240 472 Z',
   ]),
 ];
 
@@ -571,7 +602,10 @@ export const SIDE_CHARACTER_REGIONS = [
     'M 24 130 L 35 129 C 28 144, 27 160, 32 180 L 29 200 L 31 214 L 26 214 C 19 198, 14 180, 12 166 C 12 150, 15 140, 24 130 Z',
   ]),
   buildRegion('lats-lower', [
-    'M 26 214 L 31 214 L 38 232 L 46 246 L 52 258 L 54 270 L 46 270 L 47 254 C 41 240, 33 226, 26 214 Z',
+    'M 26 214 L 36 214 L 46 238 L 54 258 L 54 270 L 42 270 L 38 252 C 33 238, 29 226, 26 214 Z',
+  ]),
+  buildRegion('lower-back-erectors', [
+    'M 22 214 L 26 214 C 31 232, 37 250, 42 270 L 30 272 C 26 254, 21 234, 22 214 Z',
   ]),
   buildRegion('triceps-long-head', [
     'M 31 180 L 45 180 C 46 202, 48 218, 52 228 L 38 232 C 30 214, 28 196, 31 180 Z',
@@ -616,7 +650,7 @@ export const SIDE_CHARACTER_REGIONS = [
     'M 60 346 L 94 346 C 98 378, 100 408, 94 438 L 49 438 C 52 414, 56 384, 60 346 Z',
   ]),
   buildRegion('quads-rectus-femoris', [
-    'M 94 364 C 110 376, 117 396, 112 420 C 107 432, 100 436, 94 438 C 99 412, 99 386, 94 364 Z',
+    'M 94 338 C 110 356, 118 390, 112 422 C 107 434, 100 438, 94 440 C 99 412, 99 374, 94 338 Z',
   ]),
   buildRegion('calves-gastrocnemius-lateral', [
     'M 33 466 L 54 470 L 60 490 L 48 526 L 36 548 L 16 544 C 7 522, 10 496, 33 466 Z',

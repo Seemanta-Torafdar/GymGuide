@@ -31,8 +31,11 @@ class AllExceptionsFilter {
         }
       }
     } else if (process.env.NODE_ENV !== 'production' && exception && exception.message) {
-      // Mask any connection strings if present in error messages
-      message = exception.message.replace(/postgresql:\/\/[^\s]+/gi, 'postgresql://[REDACTED]');
+      // Mask connection strings, bearer tokens, and JWTs if present in non-production error messages
+      message = exception.message
+        .replace(/postgresql:\/\/[^\s]+/gi, 'postgresql://[REDACTED]')
+        .replace(/Bearer\s+[A-Za-z0-9\-._~+/]+=*/gi, 'Bearer [REDACTED]')
+        .replace(/eyJ[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+/g, '[JWT_REDACTED]');
     }
 
     const safePayload = {

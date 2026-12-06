@@ -38,7 +38,9 @@ class JwtAuthGuard {
     }
 
     try {
-      const payload = jwt.verify(token, APP_CONFIG.JWT_ACCESS_SECRET);
+      const payload = jwt.verify(token, APP_CONFIG.JWT_ACCESS_SECRET, {
+        algorithms: ['HS256'],
+      });
       request.user = {
         id: payload.sub,
         email: payload.email,
@@ -66,9 +68,33 @@ class AdminRoleGuard {
   }
 }
 
+@Injectable()
+class RolesGuard {
+  canActivate(context) {
+    const handler = context.getHandler();
+    const cls = context.getClass();
+    const requiredRoles =
+      Reflect.getMetadata(ROLES_KEY, handler) ||
+      Reflect.getMetadata(ROLES_KEY, cls) ||
+      [];
+    if (!requiredRoles || requiredRoles.length === 0) {
+      return true;
+    }
+    const request = context.switchToHttp().getRequest();
+    if (!request.user) {
+      throw new UnauthorizedException('Authentication required.');
+    }
+    if (!requiredRoles.includes(request.user.role)) {
+      throw new ForbiddenException('Insufficient permissions for this resource.');
+    }
+    return true;
+  }
+}
+
 module.exports = {
   JwtAuthGuard,
   AdminRoleGuard,
+  RolesGuard,
   Roles,
   ROLES_KEY,
 };

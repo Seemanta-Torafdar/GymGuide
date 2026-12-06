@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Dumbbell,
   Filter,
@@ -15,14 +15,23 @@ import {
   matchesSubMuscleKeywords,
 } from '../../data/characterHitRegions';
 import { gymGuideApi } from '../../services/api.service';
-import { useGymGuide } from '../../context/GymGuideContext';
+import {
+  useGymGuide,
+  DEFAULT_PRESELECTED_EQUIPMENT,
+} from '../../context/GymGuideContext';
 import {
   formatDifficultyLabel,
   getDifficultyBadgeClasses,
   getEquipmentDisplayLabel,
+  getCategoryNameForMuscleSlug,
 } from '../../utils/formatters';
 
-export function MuscleExplorerSection({ showFullExerciseGrid = true }) {
+export function MuscleExplorerSection({
+  showFullExerciseGrid = true,
+  modelOnly = false,
+  navigateOnSelect = false,
+}) {
+  const navigate = useNavigate();
   const {
     muscles,
     selectedMuscleSlug,
@@ -32,6 +41,7 @@ export function MuscleExplorerSection({ showFullExerciseGrid = true }) {
     clearMuscleSelection,
     bodyView,
     setBodyView,
+    setDiscoveryFilters,
     isExerciseSaved,
     toggleSavedExercise,
   } = useGymGuide();
@@ -208,6 +218,26 @@ export function MuscleExplorerSection({ showFullExerciseGrid = true }) {
     ? displayedExercises
     : displayedExercises.slice(0, 6);
 
+  const navigateToMuscleExercises = (slug, subId = null) => {
+    const categoryName = getCategoryNameForMuscleSlug(slug);
+    setDiscoveryFilters((prev) => ({
+      ...prev,
+      category: categoryName,
+      muscleSlug: slug,
+      subRegion: 'ALL',
+      equipment:
+        prev.equipment && prev.equipment.length > 0
+          ? prev.equipment
+          : DEFAULT_PRESELECTED_EQUIPMENT,
+      savedOnly: false,
+    }));
+    const params = new URLSearchParams();
+    params.set('category', categoryName);
+    if (slug) params.set('muscle', slug);
+    if (subId) params.set('subMuscle', subId);
+    navigate(`/exercises?${params.toString()}`);
+  };
+
   return (
     <div className="w-full space-y-6">
       {/* STEP 1: Interactive 3D Character Anatomy Map */}
@@ -217,11 +247,25 @@ export function MuscleExplorerSection({ showFullExerciseGrid = true }) {
         hasActiveSelection={hasActiveSelection}
         onClearSelection={clearMuscleSelection}
         onSelectMuscle={(slug, side, category, subId) => {
-          selectMuscle(slug, side, category, subId);
+          const isSameAlreadySelected =
+            hasActiveSelection &&
+            selectedMuscleSlug === slug &&
+            (selectedSubMuscleId || null) === (subId || null);
+
+          const resolvedCategory = category || getCategoryNameForMuscleSlug(slug);
+          selectMuscle(slug, side, resolvedCategory, subId);
+
+          if (navigateOnSelect || isSameAlreadySelected) {
+            navigateToMuscleExercises(slug, subId);
+          }
         }}
         viewMode={bodyView}
         onChangeViewMode={setBodyView}
         muscleStatsMap={muscleStatsMap}
+        onMuscleChosenJump={() =>
+          navigateToMuscleExercises(selectedMuscleSlug, selectedSubMuscleId)
+        }
+        modelOnly={modelOnly}
       />
     </div>
   );

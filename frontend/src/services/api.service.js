@@ -10,7 +10,6 @@ export const STATIC_STORAGE_KEYS = {
   MEDIA_OVERRIDES: 'gymguide_static_media_overrides_v1',
   CUSTOM_EXERCISES: 'gymguide_static_custom_exercises_v1',
   RECENTLY_VIEWED: 'gymguide_recently_viewed_v1',
-  ADMIN_AUTH: 'gymguide_static_admin_auth_v1',
 };
 
 // In-memory session map for large binary ObjectURLs (e.g. local video file previews)
@@ -821,40 +820,12 @@ export const gymGuideApi = {
     return this.getExerciseById(ex.slug, true, false);
   },
 
-  // --- STATIC LOCAL AUTHENTICATION (No Backend Server Required) ---
-  async login(email) {
-    const user = {
-      id: 'static-local-admin',
-      email: email || 'studio@gymguide.local',
-      displayName: 'Local Browser Studio Admin',
-      role: 'ADMIN',
-      isStaticMode: true,
-    };
-    writeLocalJson(STATIC_STORAGE_KEYS.ADMIN_AUTH, user);
-    return { user };
-  },
-
+  // --- READ-ONLY STATIC MODE (No privileged admin state stored in localStorage) ---
   async getMe() {
-    const saved = readLocalJson(STATIC_STORAGE_KEYS.ADMIN_AUTH, null);
-    const defaultStaticAdmin = saved || {
-      id: 'static-local-admin',
-      email: 'studio@gymguide.local',
-      displayName: 'Local Browser Studio (localStorage)',
-      role: 'ADMIN',
-      isStaticMode: true,
-    };
-    return { user: defaultStaticAdmin };
+    return { user: null };
   },
 
   async logout() {
-    const guest = {
-      id: 'static-local-admin',
-      email: 'studio@gymguide.local',
-      displayName: 'Local Browser Studio (localStorage)',
-      role: 'ADMIN',
-      isStaticMode: true,
-    };
-    writeLocalJson(STATIC_STORAGE_KEYS.ADMIN_AUTH, guest);
     return { loggedOut: true };
   },
 

@@ -33,10 +33,8 @@ class RateLimitGuard {
     const res = context.switchToHttp().getResponse();
     if (!req) return true;
 
+    // Rely on Express req.ip (respects app.set('trust proxy', 1)) rather than untrusted raw X-Forwarded-For
     const ip =
-      (req.headers && req.headers['x-forwarded-for']
-        ? String(req.headers['x-forwarded-for']).split(',')[0].trim()
-        : null) ||
       req.ip ||
       (req.socket && req.socket.remoteAddress) ||
       'unknown';

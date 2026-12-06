@@ -52,7 +52,9 @@ class MediaController {
   }
 
   @Get('overview')
-  @ApiOperation({ summary: 'Get 69-exercise media coverage matrix (video + 4 instructional steps)' })
+  @UseGuards(JwtAuthGuard, AdminRoleGuard)
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Admin: Get 69-exercise media coverage matrix (video + 4 instructional steps)' })
   async getOverview() {
     return this.mediaService.getAdminMediaOverview();
   }

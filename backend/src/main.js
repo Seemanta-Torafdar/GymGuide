@@ -23,6 +23,24 @@ async function bootstrap() {
 
   const httpAdapter = app.getHttpAdapter().getInstance();
   httpAdapter.disable('x-powered-by');
+  httpAdapter.set('trust proxy', 1);
+
+  // Restrict unsafe HTTP methods (TRACE / TRACK) & attach Permissions-Policy header
+  httpAdapter.use((req, res, next) => {
+    if (req.method === 'TRACE' || req.method === 'TRACK') {
+      return res.status(405).json({
+        success: false,
+        statusCode: 405,
+        error: 'METHOD_NOT_ALLOWED',
+        message: 'HTTP method not allowed.',
+      });
+    }
+    res.setHeader(
+      'Permissions-Policy',
+      'camera=(), microphone=(), geolocation=(), payment=(), usb=()'
+    );
+    return next();
+  });
 
   // Support both /api/media/* and /api/v1/media/* seamlessly without breaking v1 routes
   const apiPrefixNormalized = `/${String(APP_CONFIG.API_PREFIX || 'api/v1').replace(/^\/+|\/+$/g, '')}`;
@@ -41,9 +59,12 @@ async function bootstrap() {
   app.use(
     '/uploads',
     express.static(uploadsPath, {
+      index: false,
+      dotfiles: 'deny',
       maxAge: '7d',
       setHeaders: (res) => {
         res.setHeader('Accept-Ranges', 'bytes');
+        res.setHeader('X-Content-Type-Options', 'nosniff');
         res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
       },
     })
@@ -68,15 +89,28 @@ async function bootstrap() {
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
-          scriptSrc: ["'self'", "'unsafe-inline'"],
+          scriptSrc: ["'self'"],
           styleSrc: ["'self'", "'unsafe-inline'"],
           imgSrc: ["'self'", 'data:', 'blob:', 'https:', ...extraMediaOrigins],
-          mediaSrc: ["'self'", 'data:', 'blob:', 'https:', 'http:', ...extraMediaOrigins],
-          frameSrc: ["'self'", 'https://www.youtube.com', 'https://www.youtube-nocookie.com', 'https://player.vimeo.com'],
+          mediaSrc: ["'self'", 'data:', 'blob:', 'https:', ...extraMediaOrigins],
+          frameSrc: [
+            "'self'",
+            'https://www.youtube.com',
+            'https://www.youtube-nocookie.com',
+            'https://player.vimeo.com',
+          ],
           connectSrc: ["'self'", ...extraMediaOrigins],
+          objectSrc: ["'none'"],
+          baseUri: ["'self'"],
+          formAction: ["'self'"],
           frameAncestors: ["'none'"],
         },
       },
+      frameguard: { action: 'deny' },
+      hsts:
+        APP_CONFIG.NODE_ENV === 'production'
+          ? { maxAge: 31536000, includeSubDomains: true, preload: true }
+          : false,
       crossOriginEmbedderPolicy: false,
       crossOriginResourcePolicy: { policy: 'cross-origin' },
       referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
@@ -135,26 +169,33 @@ async function bootstrap() {
     }
   }
 
-  const swaggerConfig = new DocumentBuilder()
-    .setTitle('GymGuide REST API')
-    .setDescription(
-      'Interactive Muscle Explorer, Exercise Video Studio & Workout Learning Platform API.'
-    )
-    .setVersion('1.0.0')
-    .addCookieAuth('gymguide_access_token')
-    .addBearerAuth()
-    .build();
+  // 5. OpenAPI / Swagger Documentation (disabled in production to avoid exposing API surface)
+  const swaggerEnabled =
+    APP_CONFIG.NODE_ENV !== 'production' || process.env.ENABLE_SWAGGER === 'true';
+  if (swaggerEnabled) {
+    const swaggerConfig = new DocumentBuilder()
+      .setTitle('GymGuide REST API')
+      .setDescription(
+        'Interactive Muscle Explorer, Exercise Video Studio & Workout Learning Platform API.'
+      )
+      .setVersion('1.0.0')
+      .addCookieAuth('gymguide_access_token')
+      .addBearerAuth()
+      .build();
 
-  const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api/docs', app, document);
+    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup('api/docs', app, document);
+  }
 
   await app.listen(APP_CONFIG.PORT, '0.0.0.0');
   console.log(
     `🚀 GymGuide NestJS API running on http://localhost:${APP_CONFIG.PORT}/${APP_CONFIG.API_PREFIX}`
   );
-  console.log(
-    `📘 Swagger OpenAPI Docs available at http://localhost:${APP_CONFIG.PORT}/api/docs`
-  );
+  if (swaggerEnabled) {
+    console.log(
+      `📘 Swagger OpenAPI Docs available at http://localhost:${APP_CONFIG.PORT}/api/docs`
+    );
+  }
   return app;
 }
 

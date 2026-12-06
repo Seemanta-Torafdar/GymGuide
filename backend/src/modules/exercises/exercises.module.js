@@ -20,18 +20,20 @@ const {
   Param,
   Query,
   Body,
+  UseGuards,
   Bind,
   Dependencies,
   NotFoundException,
   BadRequestException,
   Module,
 } = require('@nestjs/common');
-const { ApiTags, ApiOperation } = require('@nestjs/swagger');
+const { ApiTags, ApiOperation, ApiBearerAuth } = require('@nestjs/swagger');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { PrismaService } = require('../../database/prisma.service');
 const { APP_CONFIG } = require('../../config/env.validation');
+const { JwtAuthGuard, AdminRoleGuard } = require('../../guards/jwt-auth.guard');
 const {
   sanitizeString,
   sanitizeSlugOrId,
@@ -506,8 +508,8 @@ class ExercisesService {
     const buffer = Buffer.from(base64Data, 'base64');
 
     // Enforce 40 MB max file size
-    if (buffer.length > 40 * 1024 * 1024) {
-      throw new BadRequestException('Video file exceeds 40MB maximum limit.');
+    if (buffer.length < 12 || buffer.length > 40 * 1024 * 1024) {
+      throw new BadRequestException('Video file must be valid and under 40MB.');
     }
 
     const extMap = {
@@ -517,22 +519,58 @@ class ExercisesService {
       'video/ogg': '.ogv',
       'image/gif': '.gif',
     };
-    const ext = extMap[mimeType] || path.extname(fileName || '.mp4') || '.mp4';
+    const ext = extMap[mimeType];
+    if (!ext) {
+      throw new BadRequestException('Unsupported video MIME type.');
+    }
+
+    // Binary magic-byte validation to block spoofed/executable uploads
+    const isMp4OrMov = buffer.subarray(4, 8).toString('ascii') === 'ftyp';
+    const isWebm =
+      buffer[0] === 0x1a && buffer[1] === 0x45 && buffer[2] === 0xdf && buffer[3] === 0xa3;
+    const isOgg = buffer.subarray(0, 4).toString('ascii') === 'OggS';
+    const isGif =
+      buffer.subarray(0, 6).toString('ascii') === 'GIF87a' ||
+      buffer.subarray(0, 6).toString('ascii') === 'GIF89a';
+
+    const validSignature =
+      ((ext === '.mp4' || ext === '.mov') && isMp4OrMov) ||
+      (ext === '.webm' && isWebm) ||
+      (ext === '.ogv' && isOgg) ||
+      (ext === '.gif' && isGif);
+    if (!validSignature) {
+      throw new BadRequestException(
+        `Uploaded file failed binary signature verification for ${ext}.`
+      );
+    }
+
     const cleanAngle = angle === 'side' ? 'side' : 'front';
+    const uploadsBaseRoot = path.resolve(process.cwd(), 'uploads');
+    const safeSlug = sanitizeSlugOrId(exercise.slug, 90) || 'exercise';
+    const randSuffix = crypto.randomBytes(8).toString('hex');
 
     ensureStorageDirs();
     let publicUrl;
     if (organizedByCategory) {
       const catFolder = sanitizeSlugOrId(exercise.category || 'general') || 'general';
-      const targetDir = path.resolve(process.cwd(), 'uploads', 'exercise-videos', catFolder);
+      const targetDir = path.resolve(uploadsBaseRoot, 'exercise-videos', catFolder);
+      if (!targetDir.startsWith(uploadsBaseRoot + path.sep)) {
+        throw new BadRequestException('Invalid storage path.');
+      }
       if (!fs.existsSync(targetDir)) fs.mkdirSync(targetDir, { recursive: true });
-      const fileSlugName = `${exercise.slug}${ext}`;
-      const fullPath = path.join(targetDir, fileSlugName);
+      const fileSlugName = `${safeSlug}-${randSuffix}${ext}`;
+      const fullPath = path.resolve(targetDir, fileSlugName);
+      if (!fullPath.startsWith(targetDir + path.sep)) {
+        throw new BadRequestException('Invalid file destination.');
+      }
       fs.writeFileSync(fullPath, buffer);
       publicUrl = `/uploads/exercise-videos/${catFolder}/${fileSlugName}`;
     } else {
-      const safeFileName = `${exercise.slug}-${cleanAngle}-${Date.now()}${ext}`;
-      const fullPath = path.join(UPLOADS_DIR, safeFileName);
+      const safeFileName = `${safeSlug}-${cleanAngle}-${randSuffix}${ext}`;
+      const fullPath = path.resolve(UPLOADS_DIR, safeFileName);
+      if (!fullPath.startsWith(UPLOADS_DIR + path.sep)) {
+        throw new BadRequestException('Invalid file destination.');
+      }
       fs.writeFileSync(fullPath, buffer);
       publicUrl = `/uploads/videos/${safeFileName}`;
     }
@@ -611,7 +649,9 @@ class ExercisesController {
   }
 
   @Put(':id/video')
+  @UseGuards(JwtAuthGuard, AdminRoleGuard)
   @Bind(Param('id'), Body())
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Admin: Assign or update Front Angle and Side Angle demonstration video URLs for an exercise',
   })
@@ -620,7 +660,9 @@ class ExercisesController {
   }
 
   @Post(':id/video-file')
+  @UseGuards(JwtAuthGuard, AdminRoleGuard)
   @Bind(Param('id'), Body())
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Admin: Upload an MP4/WebM/GIF demonstration video file for a specific exercise',
   })
@@ -629,7 +671,9 @@ class ExercisesController {
   }
 
   @Delete(':id/video')
+  @UseGuards(JwtAuthGuard, AdminRoleGuard)
   @Bind(Param('id'))
+  @ApiBearerAuth()
   @ApiOperation({
     summary: 'Admin: Remove custom demonstration video from an exercise',
   })

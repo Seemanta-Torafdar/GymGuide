@@ -1,10 +1,11 @@
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   RotateCcw,
   ZoomIn,
   Crosshair,
   ArrowDown,
+  ArrowRight,
 } from 'lucide-react';
 import {
   FRONT_MUSCLE_REGIONS,
@@ -97,15 +98,37 @@ export function InteractiveMuscleMap({
   onChangeViewMode,
   muscleStatsMap = {},
   onMuscleChosenJump,
+  modelOnly = false,
 }) {
   const [gender, setGender] = useState('MALE');
   const [characterPose, setCharacterPose] = useState(
-    viewMode === 'BACK' ? 'BACK' : 'ALL'
+    modelOnly ? 'FRONT' : viewMode === 'BACK' ? 'BACK' : 'FRONT'
   );
   const [zoomLevel, setZoomLevel] = useState(1);
   const [hoveredRegion, setHoveredRegion] = useState(null);
-  const [pointerPos, setPointerPos] = useState({ x: 0, y: 0 });
+  const [pointerPos, setPointerPos] = useState({ x: 0, y: 0, stageW: 780, stageH: 520 });
+  const [touchPreviewRegion, setTouchPreviewRegion] = useState(null);
   const stageRef = useRef(null);
+  const svgRef = useRef(null);
+  const alphaMaskRef = useRef({ src: null, w: 0, h: 0, data: null });
+  const hitCtxRef = useRef(null);
+
+  // Pre-compile Path2D geometry once for microsecond-accurate point-in-path hit testing
+  const compiledRegions = useMemo(() => {
+    if (typeof window === 'undefined' || typeof window.Path2D === 'undefined') {
+      return { front: [], back: [], side: [] };
+    }
+    const compile = (list) =>
+      list.map((reg) => ({
+        reg,
+        path2ds: reg.paths.map((d) => new window.Path2D(d)),
+      }));
+    return {
+      front: compile(FRONT_CHARACTER_REGIONS),
+      back: compile(BACK_CHARACTER_REGIONS),
+      side: compile(SIDE_CHARACTER_REGIONS),
+    };
+  }, []);
 
   const handleSelectMuscle = (slug, side = 'FRONT', subMuscleId = null) => {
     if (onSelectMuscle) {
@@ -117,8 +140,10 @@ export function InteractiveMuscleMap({
   };
 
   const handleRotatePose = () => {
-    const order = ['ALL', 'FRONT', 'SIDE_RIGHT', 'BACK', 'SIDE_LEFT'];
+    const order = ['FRONT', 'SIDE_RIGHT', 'BACK', 'SIDE_LEFT', 'ALL'];
     const nextIdx = (order.indexOf(characterPose) + 1) % order.length;
+    setHoveredRegion(null);
+    setTouchPreviewRegion(null);
     setCharacterPose(order[nextIdx]);
   };
 
@@ -127,9 +152,10 @@ export function InteractiveMuscleMap({
   };
 
   const handleResetView = () => {
-    setCharacterPose('ALL');
+    setCharacterPose('FRONT');
     setZoomLevel(1);
     setHoveredRegion(null);
+    setTouchPreviewRegion(null);
     if (onClearSelection) {
       onClearSelection();
     }
@@ -141,6 +167,8 @@ export function InteractiveMuscleMap({
     setPointerPos({
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
+      stageW: rect.width,
+      stageH: rect.height,
     });
   };
 
@@ -220,6 +248,192 @@ export function InteractiveMuscleMap({
       ? { src: '/images/character/character-side-left-cutout.png?v=9', w: 154, h: 675 }
       : { src: '/images/character/character-quad-cutout.png?v=9', w: 950, h: 675 };
 
+  // Load exact PNG alpha silhouette into offscreen canvas so empty air never triggers ghost muscle hits
+  useEffect(() => {
+    if (typeof window === 'undefined') return undefined;
+    if (alphaMaskRef.current.src === poseMeta.src && alphaMaskRef.current.data) {
+      return undefined;
+    }
+
+    let cancelled = false;
+    const img = new window.Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      if (cancelled) return;
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = poseMeta.w;
+        canvas.height = poseMeta.h;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0, poseMeta.w, poseMeta.h);
+        const imgData = ctx.getImageData(0, 0, poseMeta.w, poseMeta.h);
+        alphaMaskRef.current = {
+          src: poseMeta.src,
+          w: poseMeta.w,
+          h: poseMeta.h,
+          data: imgData.data,
+        };
+      } catch (_) {
+        alphaMaskRef.current = { src: poseMeta.src, w: poseMeta.w, h: poseMeta.h, data: null };
+      }
+    };
+    img.src = poseMeta.src;
+
+    return () => {
+      cancelled = true;
+    };
+  }, [poseMeta.src, poseMeta.w, poseMeta.h]);
+
+  // Pixel-accurate cursor -> SVG -> silhouette-gated -> Path2D + smart seam-snap resolver
+  const resolveRegionAtClientPoint = useCallback(
+    (clientX, clientY) => {
+      const svg = svgRef.current;
+      if (!svg) return null;
+
+      let svgX = 0;
+      let svgY = 0;
+      try {
+        const ctm = svg.getScreenCTM();
+        if (!ctm) return null;
+        const pt = svg.createSVGPoint();
+        pt.x = clientX;
+        pt.y = clientY;
+        const svgPt = pt.matrixTransform(ctm.inverse());
+        svgX = svgPt.x;
+        svgY = svgPt.y;
+      } catch (_) {
+        return null;
+      }
+
+      if (svgX < 0 || svgY < 0 || svgX >= poseMeta.w || svgY >= poseMeta.h) {
+        return null;
+      }
+
+      // Gate strictly against actual body alpha mask so transparent air never triggers a muscle
+      const mask = alphaMaskRef.current;
+      if (mask.data && mask.src === poseMeta.src) {
+        const px = Math.min(mask.w - 1, Math.max(0, Math.round(svgX)));
+        const py = Math.min(mask.h - 1, Math.max(0, Math.round(svgY)));
+        const alpha = mask.data[(py * mask.w + px) * 4 + 3];
+        if (alpha <= 20) {
+          return null;
+        }
+      }
+
+      // Determine exact view panel & local coordinates
+      let list = compiledRegions.front;
+      let localX = svgX;
+      const localY = svgY;
+
+      if (characterPose === 'ALL') {
+        if (svgX < 317) {
+          list = compiledRegions.front;
+          localX = svgX;
+        } else if (svgX < 476) {
+          list = compiledRegions.side;
+          localX = svgX - 318;
+        } else if (svgX < 785) {
+          list = compiledRegions.back;
+          localX = svgX - 478;
+        } else {
+          list = compiledRegions.side;
+          localX = 154 - (svgX - 790);
+        }
+      } else if (characterPose === 'FRONT') {
+        list = compiledRegions.front;
+      } else if (characterPose === 'BACK') {
+        list = compiledRegions.back;
+      } else if (characterPose === 'SIDE_RIGHT') {
+        list = compiledRegions.side;
+      } else if (characterPose === 'SIDE_LEFT') {
+        list = compiledRegions.side;
+        localX = 154 - svgX;
+      }
+
+      if (!hitCtxRef.current && typeof document !== 'undefined') {
+        hitCtxRef.current = document.createElement('canvas').getContext('2d');
+      }
+      const ctx = hitCtxRef.current;
+      if (!ctx || !list.length) return null;
+
+      const hitTest = (x, y) => {
+        for (let i = list.length - 1; i >= 0; i -= 1) {
+          const item = list[i];
+          for (let j = 0; j < item.path2ds.length; j += 1) {
+            if (ctx.isPointInPath(item.path2ds[j], x, y)) {
+              return item.reg;
+            }
+          }
+        }
+        return null;
+      };
+
+      // 1. Exact Path2D hit
+      const direct = hitTest(localX, localY);
+      if (direct) return direct;
+
+      // 2. Smart Seam Snap: only on torso/limb skin (excluding head/hands/feet) within <= 12px
+      if (localY >= 86 && localY <= 592) {
+        const dirs = [
+          [1, 0],
+          [-1, 0],
+          [0, 1],
+          [0, -1],
+          [0.707, 0.707],
+          [-0.707, 0.707],
+          [0.707, -0.707],
+          [-0.707, -0.707],
+        ];
+        for (const radius of [4, 8, 12]) {
+          for (let d = 0; d < dirs.length; d += 1) {
+            const snapped = hitTest(
+              localX + dirs[d][0] * radius,
+              localY + dirs[d][1] * radius
+            );
+            if (snapped) return snapped;
+          }
+        }
+      }
+
+      return null;
+    },
+    [characterPose, compiledRegions, poseMeta.h, poseMeta.src, poseMeta.w]
+  );
+
+  const handleSvgPointerMove = (e) => {
+    if (e.pointerType === 'touch') return;
+    handleStageMouseMove(e);
+    const resolved = resolveRegionAtClientPoint(e.clientX, e.clientY);
+    setHoveredRegion((prev) => (prev?.id === resolved?.id ? prev : resolved));
+  };
+
+  const handleSvgPointerLeave = () => {
+    setHoveredRegion(null);
+  };
+
+  const handleSvgPointerUp = (e) => {
+    const resolved = resolveRegionAtClientPoint(e.clientX, e.clientY);
+    if (!resolved) {
+      setTouchPreviewRegion(null);
+      return;
+    }
+
+    // On touch devices in modelOnly mode, first tap previews & highlights cleanly; second tap navigates
+    if (e.pointerType === 'touch' && modelOnly) {
+      if (touchPreviewRegion?.id === resolved.id) {
+        setTouchPreviewRegion(null);
+        handleSelectMuscle(resolved.slug, resolved.side, resolved.id);
+      } else {
+        setTouchPreviewRegion(resolved);
+      }
+      return;
+    }
+
+    setTouchPreviewRegion(null);
+    handleSelectMuscle(resolved.slug, resolved.side, resolved.id);
+  };
+
   const isBackGroupSelected = ['latissimus-dorsi', 'trapezius', 'lower-back'].includes(
     selectedMuscleSlug
   );
@@ -227,33 +441,49 @@ export function InteractiveMuscleMap({
   // Clean icon switch inside CHARACTER_MUSCLE_GROUPS list
   const getGroupIconId = (id) => (id === 'lower-back' ? 'back' : id);
 
-  const isRegionActive = (reg) => {
-    if (hoveredRegion) {
-      return reg.id === hoveredRegion.id;
+  // Two-tier smart anatomical highlight: 'primary' (crimson) vs 'companion' (soft amber group context)
+  const getRegionHighlightRole = (reg) => {
+    const focusReg = hoveredRegion || touchPreviewRegion;
+    if (focusReg) {
+      if (reg.id === focusReg.id) return 'primary';
+      if (reg.slug === focusReg.slug || reg.parentName === focusReg.parentName) {
+        return 'companion';
+      }
+      return null;
     }
     if (!hasActiveSelection) {
-      return false;
+      return null;
     }
     if (selectedSubMuscleId) {
-      return reg.id === selectedSubMuscleId;
+      if (reg.id === selectedSubMuscleId) return 'primary';
+      const activeMeta = SUB_MUSCLE_CATALOG[selectedSubMuscleId];
+      if (
+        activeMeta &&
+        (reg.slug === activeMeta.slug || reg.parentName === activeMeta.parentName)
+      ) {
+        return 'companion';
+      }
+      return null;
     }
-    return reg.slug === selectedMuscleSlug;
+    return reg.slug === selectedMuscleSlug ? 'primary' : null;
   };
 
-  // Layer B1: Pure Anatomical Hue-Shift Dye
+  // Layer B1: Pure Anatomical Hue-Shift Dye (Primary Crimson + Companion Amber Group Context)
   const renderColorDyeLayer = (regions, transform = '') => (
     <g transform={transform}>
       {regions.map((reg, idx) => {
-        if (!isRegionActive(reg)) return null;
-        const isHovered = hoveredRegion?.id === reg.id;
+        const role = getRegionHighlightRole(reg);
+        if (!role) return null;
+        const isPrimary = role === 'primary';
+        const isHovered = hoveredRegion?.id === reg.id || touchPreviewRegion?.id === reg.id;
         return (
           <g key={`dye-${reg.side}-${reg.id}-${idx}`}>
             {reg.paths.map((d, pIdx) => (
               <path
                 key={pIdx}
                 d={d}
-                fill="#DC1414"
-                fillOpacity={isHovered ? 0.96 : 0.92}
+                fill={isPrimary ? '#DC1414' : '#F59E0B'}
+                fillOpacity={isPrimary ? (isHovered ? 0.96 : 0.92) : 0.44}
                 filter={`url(#muscle-feather-${characterPose})`}
               />
             ))}
@@ -263,20 +493,25 @@ export function InteractiveMuscleMap({
     </g>
   );
 
-  // Layer B2: Rich Anatomical Multiply Belly Depth
+  // Layer B2: Rich Anatomical Multiply Belly Depth + Crisp Primary Contour Glow
   const renderMultiplyDepthLayer = (regions, transform = '') => (
     <g transform={transform}>
       {regions.map((reg, idx) => {
-        if (!isRegionActive(reg)) return null;
-        const isHovered = hoveredRegion?.id === reg.id;
+        const role = getRegionHighlightRole(reg);
+        if (!role) return null;
+        const isPrimary = role === 'primary';
+        const isHovered = hoveredRegion?.id === reg.id || touchPreviewRegion?.id === reg.id;
         return (
           <g key={`mul-${reg.side}-${reg.id}-${idx}`}>
             {reg.paths.map((d, pIdx) => (
               <path
                 key={pIdx}
                 d={d}
-                fill="#E11D48"
-                fillOpacity={isHovered ? 0.36 : 0.28}
+                fill={isPrimary ? '#E11D48' : '#EA580C'}
+                fillOpacity={isPrimary ? (isHovered ? 0.38 : 0.28) : 0.14}
+                stroke={isPrimary ? '#B91C1C' : 'none'}
+                strokeWidth={isPrimary ? 1.15 : 0}
+                strokeOpacity={isPrimary ? 0.45 : 0}
                 filter={`url(#muscle-feather-${characterPose})`}
               />
             ))}
@@ -290,14 +525,15 @@ export function InteractiveMuscleMap({
   const renderGluteTintLayer = (regions, transform = '') => (
     <g transform={transform}>
       {regions.map((reg, idx) => {
-        if (reg.slug !== 'glutes' || !isRegionActive(reg)) return null;
+        const role = getRegionHighlightRole(reg);
+        if (reg.slug !== 'glutes' || !role) return null;
         return (
           <g key={`glute-glow-${reg.side}-${reg.id}-${idx}`}>
             {reg.paths.map((d, pIdx) => (
               <path
                 key={pIdx}
                 d={d}
-                fill="rgba(239, 68, 68, 0.36)"
+                fill={role === 'primary' ? 'rgba(239, 68, 68, 0.38)' : 'rgba(245, 158, 11, 0.22)'}
                 filter={`url(#muscle-feather-${characterPose})`}
               />
             ))}
@@ -307,25 +543,24 @@ export function InteractiveMuscleMap({
     </g>
   );
 
-  // Layer C: Pure Unmasked Transparent Hit Surface (instant crisp hover/click with zero box outline)
+  // Layer C: Accessible Keyboard Hit Layer (pointer hit testing is handled pixel-accurately by the SVG canvas alpha mask + Path2D engine)
   const renderInteractiveLayer = (regions, transform = '') => (
-    <g transform={transform}>
+    <g transform={transform} className="pointer-events-none">
       {regions.map((reg, idx) => (
         <g
           key={`hit-${reg.side}-${reg.id}-${idx}`}
-          onClick={() => handleSelectMuscle(reg.slug, reg.side, reg.id)}
-          onMouseEnter={() => setHoveredRegion(reg)}
-          onMouseLeave={() => setHoveredRegion(null)}
           role="button"
           tabIndex={0}
           aria-label={`Select ${reg.name}`}
+          onFocus={() => setHoveredRegion(reg)}
+          onBlur={() => setHoveredRegion(null)}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
               handleSelectMuscle(reg.slug, reg.side, reg.id);
             }
           }}
-          className="cursor-pointer focus:outline-none"
+          className="focus:outline-none"
         >
           {reg.paths.map((d, pIdx) => (
             <path key={pIdx} d={d} fill="transparent" stroke="none" />
@@ -334,6 +569,314 @@ export function InteractiveMuscleMap({
       ))}
     </g>
   );
+
+  const renderSmartHoverCallout = () => {
+    if (!hoveredRegion) return null;
+    const stats = muscleStatsMap[hoveredRegion.slug];
+    const stageW = pointerPos.stageW || 780;
+    const flipLeft = pointerPos.x > stageW - 265;
+    const clampedLeft = flipLeft
+      ? Math.max(8, pointerPos.x - 248)
+      : Math.min(Math.max(8, pointerPos.x + 16), Math.max(8, stageW - 252));
+    const clampedTop = Math.max(6, pointerPos.y - 54);
+
+    return (
+      <div
+        style={{
+          left: clampedLeft,
+          top: clampedTop,
+        }}
+        className="hidden sm:flex pointer-events-none absolute z-30 w-[238px] flex-col gap-1 px-3 py-2 rounded-2xl bg-[#F1F2E8]/95 border border-[#DC2626]/35 shadow-xl backdrop-blur-md transition-[left,top] duration-75"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#DC2626]">
+            <span className="w-2 h-2 rounded-full bg-[#DC2626] animate-pulse shrink-0" />
+            <span className="truncate">{hoveredRegion.parentName || 'Target Muscle'}</span>
+          </span>
+          {stats?.primaryExerciseCount > 0 && (
+            <span className="px-1.5 py-0.5 rounded-full bg-[#173F35] text-[#F1F2E8] text-[9px] font-bold shrink-0">
+              {stats.primaryExerciseCount} Exercises
+            </span>
+          )}
+        </div>
+
+        <span className="text-xs font-extrabold text-[#263B2D] leading-snug">
+          {hoveredRegion.name}
+        </span>
+
+        {hoveredRegion.movementCue && (
+          <span className="text-[10px] font-semibold text-[#657565] leading-tight">
+            Best for: <strong className="text-[#173F35]">{hoveredRegion.movementCue}</strong>
+          </span>
+        )}
+
+        <div className="pt-1 mt-0.5 border-t border-[#D2D9C5]/80 flex items-center justify-between text-[10px] font-bold text-[#173F35]">
+          <span>{modelOnly ? 'Click to view exercise videos' : 'Click to isolate muscle'}</span>
+          <ArrowRight className="w-3 h-3 shrink-0" />
+        </div>
+      </div>
+    );
+  };
+
+  const renderCharacterSvg = (sizeClassName) => (
+    <svg
+      ref={svgRef}
+      viewBox={`0 0 ${poseMeta.w} ${poseMeta.h}`}
+      preserveAspectRatio="xMidYMid meet"
+      onPointerMove={handleSvgPointerMove}
+      onPointerLeave={handleSvgPointerLeave}
+      onPointerUp={handleSvgPointerUp}
+      className={`block select-none overflow-visible drop-shadow-[0_12px_22px_rgba(23,63,53,0.18)] ${
+        hoveredRegion ? 'cursor-pointer' : 'cursor-default'
+      } ${sizeClassName}`}
+      style={{ isolation: 'isolate', touchAction: 'manipulation' }}
+      role="img"
+      aria-label={`Interactive 3D anatomical character (${characterPose} View) - click or hover any muscle`}
+    >
+      <defs>
+        <filter id={`alpha-mask-filter-${characterPose}`}>
+          <feColorMatrix
+            type="matrix"
+            values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"
+          />
+        </filter>
+        <mask id={`body-silhouette-mask-${characterPose}`}>
+          <image
+            href={poseMeta.src}
+            x="0"
+            y="0"
+            width={poseMeta.w}
+            height={poseMeta.h}
+            filter={`url(#alpha-mask-filter-${characterPose})`}
+          />
+        </mask>
+        <filter
+          id={`muscle-feather-${characterPose}`}
+          x="-30%"
+          y="-30%"
+          width="160%"
+          height="160%"
+        >
+          <feGaussianBlur stdDeviation="1.1" />
+        </filter>
+      </defs>
+
+      <image
+        href={poseMeta.src}
+        x="0"
+        y="0"
+        width={poseMeta.w}
+        height={poseMeta.h}
+        className="pointer-events-none"
+        style={
+          gender === 'FEMALE'
+            ? { filter: 'hue-rotate(8deg) brightness(1.05)' }
+            : undefined
+        }
+      />
+
+      {/* Layer 1: Anatomical Hue Shift into Crimson Red */}
+      <g
+        mask={`url(#body-silhouette-mask-${characterPose})`}
+        style={{ mixBlendMode: 'color' }}
+        className="pointer-events-none"
+        aria-hidden="true"
+      >
+        {characterPose === 'ALL' && (
+          <>
+            {renderColorDyeLayer(FRONT_CHARACTER_REGIONS, 'translate(0, 0)')}
+            {renderColorDyeLayer(SIDE_CHARACTER_REGIONS, 'translate(318, 0)')}
+            {renderColorDyeLayer(BACK_CHARACTER_REGIONS, 'translate(478, 0)')}
+            {renderColorDyeLayer(
+              SIDE_CHARACTER_REGIONS,
+              'translate(790, 0) translate(154, 0) scale(-1, 1)'
+            )}
+          </>
+        )}
+        {characterPose === 'FRONT' && renderColorDyeLayer(FRONT_CHARACTER_REGIONS)}
+        {characterPose === 'BACK' && renderColorDyeLayer(BACK_CHARACTER_REGIONS)}
+        {characterPose === 'SIDE_RIGHT' && renderColorDyeLayer(SIDE_CHARACTER_REGIONS)}
+        {characterPose === 'SIDE_LEFT' &&
+          renderColorDyeLayer(
+            SIDE_CHARACTER_REGIONS,
+            'translate(154, 0) scale(-1, 1)'
+          )}
+      </g>
+
+      {/* Layer 2: Muscle Fiber Richness via Soft Feathered Multiply */}
+      <g
+        mask={`url(#body-silhouette-mask-${characterPose})`}
+        style={{ mixBlendMode: 'multiply' }}
+        className="pointer-events-none"
+        aria-hidden="true"
+      >
+        {characterPose === 'ALL' && (
+          <>
+            {renderMultiplyDepthLayer(FRONT_CHARACTER_REGIONS, 'translate(0, 0)')}
+            {renderMultiplyDepthLayer(SIDE_CHARACTER_REGIONS, 'translate(318, 0)')}
+            {renderMultiplyDepthLayer(BACK_CHARACTER_REGIONS, 'translate(478, 0)')}
+            {renderMultiplyDepthLayer(
+              SIDE_CHARACTER_REGIONS,
+              'translate(790, 0) translate(154, 0) scale(-1, 1)'
+            )}
+          </>
+        )}
+        {characterPose === 'FRONT' &&
+          renderMultiplyDepthLayer(FRONT_CHARACTER_REGIONS)}
+        {characterPose === 'BACK' && renderMultiplyDepthLayer(BACK_CHARACTER_REGIONS)}
+        {characterPose === 'SIDE_RIGHT' &&
+          renderMultiplyDepthLayer(SIDE_CHARACTER_REGIONS)}
+        {characterPose === 'SIDE_LEFT' &&
+          renderMultiplyDepthLayer(
+            SIDE_CHARACTER_REGIONS,
+            'translate(154, 0) scale(-1, 1)'
+          )}
+      </g>
+
+      {/* Masked Glutes Fabric Glow Over Compression Trunks */}
+      <g
+        mask={`url(#body-silhouette-mask-${characterPose})`}
+        className="pointer-events-none"
+        aria-hidden="true"
+      >
+        {characterPose === 'ALL' && (
+          <>
+            {renderGluteTintLayer(FRONT_CHARACTER_REGIONS, 'translate(0, 0)')}
+            {renderGluteTintLayer(SIDE_CHARACTER_REGIONS, 'translate(318, 0)')}
+            {renderGluteTintLayer(BACK_CHARACTER_REGIONS, 'translate(478, 0)')}
+            {renderGluteTintLayer(
+              SIDE_CHARACTER_REGIONS,
+              'translate(790, 0) translate(154, 0) scale(-1, 1)'
+            )}
+          </>
+        )}
+        {characterPose === 'BACK' && renderGluteTintLayer(BACK_CHARACTER_REGIONS)}
+        {characterPose === 'SIDE_RIGHT' && renderGluteTintLayer(SIDE_CHARACTER_REGIONS)}
+        {characterPose === 'SIDE_LEFT' &&
+          renderGluteTintLayer(
+            SIDE_CHARACTER_REGIONS,
+            'translate(154, 0) scale(-1, 1)'
+          )}
+      </g>
+
+      {/* Layer 3: Precision Hit Regions (Unmasked Transparent Target for Instant Hover/Click) */}
+      <g>
+        {characterPose === 'ALL' && (
+          <>
+            {renderInteractiveLayer(FRONT_CHARACTER_REGIONS, 'translate(0, 0)')}
+            {renderInteractiveLayer(SIDE_CHARACTER_REGIONS, 'translate(318, 0)')}
+            {renderInteractiveLayer(BACK_CHARACTER_REGIONS, 'translate(478, 0)')}
+            {renderInteractiveLayer(
+              SIDE_CHARACTER_REGIONS,
+              'translate(790, 0) translate(154, 0) scale(-1, 1)'
+            )}
+          </>
+        )}
+        {characterPose === 'FRONT' &&
+          renderInteractiveLayer(FRONT_CHARACTER_REGIONS)}
+        {characterPose === 'BACK' && renderInteractiveLayer(BACK_CHARACTER_REGIONS)}
+        {characterPose === 'SIDE_RIGHT' &&
+          renderInteractiveLayer(SIDE_CHARACTER_REGIONS)}
+        {characterPose === 'SIDE_LEFT' &&
+          renderInteractiveLayer(
+            SIDE_CHARACTER_REGIONS,
+            'translate(154, 0) scale(-1, 1)'
+          )}
+      </g>
+    </svg>
+  );
+
+  const VIEW_TABS = [
+    { id: 'FRONT', label: 'Front' },
+    { id: 'SIDE_RIGHT', label: 'Side Right' },
+    { id: 'BACK', label: 'Back' },
+    { id: 'SIDE_LEFT', label: 'Side Left' },
+    { id: 'ALL', label: 'All Views' },
+  ];
+
+  const handleSwitchPose = (poseId) => {
+    setHoveredRegion(null);
+    setTouchPreviewRegion(null);
+    setCharacterPose(poseId);
+  };
+
+  if (modelOnly) {
+    const activePreview = touchPreviewRegion || hoveredRegion;
+    return (
+      <div
+        ref={stageRef}
+        className="relative flex flex-col items-center justify-center w-full py-2"
+      >
+        {renderSmartHoverCallout()}
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={characterPose}
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.97 }}
+            transition={{ duration: 0.18 }}
+            className="relative flex items-center justify-center w-full"
+          >
+            {renderCharacterSvg(
+              characterPose === 'ALL'
+                ? 'w-full max-w-[780px] h-auto'
+                : 'h-[430px] sm:h-[520px] w-auto max-w-full'
+            )}
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Mobile / Touch Precision Confirmation Pill (appears on tap without any outer card) */}
+        {touchPreviewRegion && (
+          <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F1F2E8] border border-[#DC2626]/40 text-xs font-extrabold text-[#263B2D] shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
+              <span>{touchPreviewRegion.name}</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                const target = touchPreviewRegion;
+                setTouchPreviewRegion(null);
+                handleSelectMuscle(target.slug, target.side, target.id);
+              }}
+              className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full bg-[#173F35] hover:bg-[#789575] text-white text-xs font-bold shadow-sm transition-colors"
+            >
+              <span>View Exercise Videos</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
+        {!touchPreviewRegion && activePreview && (
+          <div className="sm:hidden mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F1F2E8] border border-[#D2D9C5] text-[11px] font-bold text-[#263B2D]">
+            <span className="w-2 h-2 rounded-full bg-[#DC2626]" />
+            <span>{activePreview.name}</span>
+          </div>
+        )}
+
+        {/* Clean View Switcher: Front · Side Right · Back · Side Left · All Views */}
+        <div className="mt-4 flex justify-center">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1 bg-[#F1F2E8] p-1 rounded-full border border-[#D2D9C5] shadow-sm">
+            {VIEW_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => handleSwitchPose(tab.id)}
+                className={`px-3 sm:px-3.5 py-1 rounded-full text-xs font-bold transition-all ${
+                  characterPose === tab.id
+                    ? 'bg-[#173F35] text-white shadow-sm'
+                    : 'text-[#657565] hover:text-[#263B2D]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="relative flex flex-col w-full bg-[#F1F2E8] border border-[#D2D9C5] rounded-3xl p-4 sm:p-5 shadow-sm overflow-hidden">
@@ -441,29 +984,10 @@ export function InteractiveMuscleMap({
           {/* Center 3D Character Image + Direct Anatomical Surface Staining */}
           <div
             ref={stageRef}
-            onMouseMove={handleStageMouseMove}
             className="col-span-10 sm:col-span-8 relative flex flex-col items-center justify-center min-h-[340px] sm:min-h-[420px] overflow-hidden"
           >
             {/* Floating Mouse-Tracking Specific Muscle Callout Card */}
-            {hoveredRegion && (
-              <div
-                style={{
-                  left: Math.max(12, Math.min(pointerPos.x + 14, 480)),
-                  top: Math.max(8, pointerPos.y - 44),
-                }}
-                className="hidden sm:flex pointer-events-none absolute z-30 items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 border border-[#EF4444]/40 shadow-lg backdrop-blur-sm transition-transform duration-75"
-              >
-                <span className="w-2.5 h-2.5 rounded-full bg-[#DC2626] shrink-0" />
-                <div>
-                  <span className="block text-[9px] font-bold uppercase tracking-wider text-[#657565]">
-                    {hoveredRegion.parentName || 'Target Muscle'}
-                  </span>
-                  <span className="block text-xs font-extrabold text-[#263B2D] whitespace-nowrap">
-                    {hoveredRegion.name}
-                  </span>
-                </div>
-              </div>
-            )}
+            {renderSmartHoverCallout()}
 
             <AnimatePresence mode="wait">
               <motion.div
@@ -474,169 +998,11 @@ export function InteractiveMuscleMap({
                 transition={{ duration: 0.2 }}
                 className="relative flex items-center justify-center w-full"
               >
-                <svg
-                  viewBox={`0 0 ${poseMeta.w} ${poseMeta.h}`}
-                  preserveAspectRatio="xMidYMid meet"
-                  className={`block select-none overflow-visible drop-shadow-[0_12px_22px_rgba(23,63,53,0.18)] ${
-                    characterPose === 'ALL'
-                      ? 'w-full max-w-[560px] h-auto'
-                      : 'h-[350px] sm:h-[430px] w-auto max-w-full'
-                  }`}
-                  style={{ isolation: 'isolate' }}
-                  role="img"
-                  aria-label={`Interactive 3D anatomical character (${characterPose} View) - click or hover any muscle`}
-                >
-                  <defs>
-                    <filter id={`alpha-mask-filter-${characterPose}`}>
-                      <feColorMatrix
-                        type="matrix"
-                        values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"
-                      />
-                    </filter>
-                    <mask id={`body-silhouette-mask-${characterPose}`}>
-                      <image
-                        href={poseMeta.src}
-                        x="0"
-                        y="0"
-                        width={poseMeta.w}
-                        height={poseMeta.h}
-                        filter={`url(#alpha-mask-filter-${characterPose})`}
-                      />
-                    </mask>
-                    <filter
-                      id={`muscle-feather-${characterPose}`}
-                      x="-30%"
-                      y="-30%"
-                      width="160%"
-                      height="160%"
-                    >
-                      <feGaussianBlur stdDeviation="1.1" />
-                    </filter>
-                  </defs>
-
-                  <image
-                    href={poseMeta.src}
-                    x="0"
-                    y="0"
-                    width={poseMeta.w}
-                    height={poseMeta.h}
-                    className="pointer-events-none"
-                    style={
-                      gender === 'FEMALE'
-                        ? { filter: 'hue-rotate(8deg) brightness(1.05)' }
-                        : undefined
-                    }
-                  />
-
-                  {/* Layer 1: Anatomical Hue Shift into Crimson Red */}
-                  <g
-                    mask={`url(#body-silhouette-mask-${characterPose})`}
-                    style={{ mixBlendMode: 'color' }}
-                    className="pointer-events-none"
-                    aria-hidden="true"
-                  >
-                    {characterPose === 'ALL' && (
-                      <>
-                        {renderColorDyeLayer(FRONT_CHARACTER_REGIONS, 'translate(0, 0)')}
-                        {renderColorDyeLayer(SIDE_CHARACTER_REGIONS, 'translate(318, 0)')}
-                        {renderColorDyeLayer(BACK_CHARACTER_REGIONS, 'translate(478, 0)')}
-                        {renderColorDyeLayer(
-                          SIDE_CHARACTER_REGIONS,
-                          'translate(790, 0) translate(154, 0) scale(-1, 1)'
-                        )}
-                      </>
-                    )}
-                    {characterPose === 'FRONT' && renderColorDyeLayer(FRONT_CHARACTER_REGIONS)}
-                    {characterPose === 'BACK' && renderColorDyeLayer(BACK_CHARACTER_REGIONS)}
-                    {characterPose === 'SIDE_RIGHT' && renderColorDyeLayer(SIDE_CHARACTER_REGIONS)}
-                    {characterPose === 'SIDE_LEFT' &&
-                      renderColorDyeLayer(
-                        SIDE_CHARACTER_REGIONS,
-                        'translate(154, 0) scale(-1, 1)'
-                      )}
-                  </g>
-
-                  {/* Layer 2: Muscle Fiber Richness via Soft Feathered Multiply */}
-                  <g
-                    mask={`url(#body-silhouette-mask-${characterPose})`}
-                    style={{ mixBlendMode: 'multiply' }}
-                    className="pointer-events-none"
-                    aria-hidden="true"
-                  >
-                    {characterPose === 'ALL' && (
-                      <>
-                        {renderMultiplyDepthLayer(FRONT_CHARACTER_REGIONS, 'translate(0, 0)')}
-                        {renderMultiplyDepthLayer(SIDE_CHARACTER_REGIONS, 'translate(318, 0)')}
-                        {renderMultiplyDepthLayer(BACK_CHARACTER_REGIONS, 'translate(478, 0)')}
-                        {renderMultiplyDepthLayer(
-                          SIDE_CHARACTER_REGIONS,
-                          'translate(790, 0) translate(154, 0) scale(-1, 1)'
-                        )}
-                      </>
-                    )}
-                    {characterPose === 'FRONT' &&
-                      renderMultiplyDepthLayer(FRONT_CHARACTER_REGIONS)}
-                    {characterPose === 'BACK' && renderMultiplyDepthLayer(BACK_CHARACTER_REGIONS)}
-                    {characterPose === 'SIDE_RIGHT' &&
-                      renderMultiplyDepthLayer(SIDE_CHARACTER_REGIONS)}
-                    {characterPose === 'SIDE_LEFT' &&
-                      renderMultiplyDepthLayer(
-                        SIDE_CHARACTER_REGIONS,
-                        'translate(154, 0) scale(-1, 1)'
-                      )}
-                  </g>
-
-                  {/* Masked Glutes Fabric Glow Over Compression Trunks */}
-                  <g
-                    mask={`url(#body-silhouette-mask-${characterPose})`}
-                    className="pointer-events-none"
-                    aria-hidden="true"
-                  >
-                    {characterPose === 'ALL' && (
-                      <>
-                        {renderGluteTintLayer(FRONT_CHARACTER_REGIONS, 'translate(0, 0)')}
-                        {renderGluteTintLayer(SIDE_CHARACTER_REGIONS, 'translate(318, 0)')}
-                        {renderGluteTintLayer(BACK_CHARACTER_REGIONS, 'translate(478, 0)')}
-                        {renderGluteTintLayer(
-                          SIDE_CHARACTER_REGIONS,
-                          'translate(790, 0) translate(154, 0) scale(-1, 1)'
-                        )}
-                      </>
-                    )}
-                    {characterPose === 'BACK' && renderGluteTintLayer(BACK_CHARACTER_REGIONS)}
-                    {characterPose === 'SIDE_RIGHT' && renderGluteTintLayer(SIDE_CHARACTER_REGIONS)}
-                    {characterPose === 'SIDE_LEFT' &&
-                      renderGluteTintLayer(
-                        SIDE_CHARACTER_REGIONS,
-                        'translate(154, 0) scale(-1, 1)'
-                      )}
-                  </g>
-
-                  {/* Layer 3: Precision Hit Regions (Unmasked Transparent Target for Instant Hover/Click) */}
-                  <g>
-                    {characterPose === 'ALL' && (
-                      <>
-                        {renderInteractiveLayer(FRONT_CHARACTER_REGIONS, 'translate(0, 0)')}
-                        {renderInteractiveLayer(SIDE_CHARACTER_REGIONS, 'translate(318, 0)')}
-                        {renderInteractiveLayer(BACK_CHARACTER_REGIONS, 'translate(478, 0)')}
-                        {renderInteractiveLayer(
-                          SIDE_CHARACTER_REGIONS,
-                          'translate(790, 0) translate(154, 0) scale(-1, 1)'
-                        )}
-                      </>
-                    )}
-                    {characterPose === 'FRONT' &&
-                      renderInteractiveLayer(FRONT_CHARACTER_REGIONS)}
-                    {characterPose === 'BACK' && renderInteractiveLayer(BACK_CHARACTER_REGIONS)}
-                    {characterPose === 'SIDE_RIGHT' &&
-                      renderInteractiveLayer(SIDE_CHARACTER_REGIONS)}
-                    {characterPose === 'SIDE_LEFT' &&
-                      renderInteractiveLayer(
-                        SIDE_CHARACTER_REGIONS,
-                        'translate(154, 0) scale(-1, 1)'
-                      )}
-                  </g>
-                </svg>
+                {renderCharacterSvg(
+                  characterPose === 'ALL'
+                    ? 'w-full max-w-[560px] h-auto'
+                    : 'h-[350px] sm:h-[430px] w-auto max-w-full'
+                )}
               </motion.div>
             </AnimatePresence>
 
@@ -835,20 +1201,14 @@ export function InteractiveMuscleMap({
           </div>
         </div>
 
-        {/* Bottom Center View Switcher Pill: Front · Side Right · Back · Side Left */}
+        {/* Bottom Center View Switcher Pill: Front · Side Right · Back · Side Left · All Views */}
         <div className="mt-3 flex justify-center">
           <div className="inline-flex flex-wrap items-center justify-center gap-1 bg-[#F1F2E8] p-1 rounded-full border border-[#D2D9C5] shadow-sm">
-            {[
-              { id: 'ALL', label: 'All 4 Views' },
-              { id: 'FRONT', label: 'Front' },
-              { id: 'SIDE_RIGHT', label: 'Side Right' },
-              { id: 'BACK', label: 'Back' },
-              { id: 'SIDE_LEFT', label: 'Side Left' },
-            ].map((tab) => (
+            {VIEW_TABS.map((tab) => (
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setCharacterPose(tab.id)}
+                onClick={() => handleSwitchPose(tab.id)}
                 className={`px-3 sm:px-3.5 py-1 rounded-full text-xs font-bold transition-all ${
                   characterPose === tab.id
                     ? 'bg-[#173F35] text-white shadow-sm'

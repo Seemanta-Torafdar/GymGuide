@@ -592,7 +592,7 @@ export default function ExerciseDetailPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {exercise.similarExercises.map((sim) => (
               <ExerciseCard key={sim.id} exercise={sim} />
             ))}
@@ -614,10 +614,10 @@ export default function ExerciseDetailPage() {
               Saved in this browser (localStorage)
             </span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {recentlyViewedExercises
               .filter((r) => r.slug !== exercise.slug)
-              .slice(0, 4)
+              .slice(0, 3)
               .map((rec) => (
                 <ExerciseCard key={`recent-${rec.id}`} exercise={rec} />
               ))}

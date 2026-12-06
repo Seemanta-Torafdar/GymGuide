@@ -771,8 +771,17 @@ class MediaService {
 
       // Local uploaded file check (/uploads/videos/... or /uploads/exercise-videos/...)
       if (candidateVideoUrl.startsWith('/uploads/')) {
+        const uploadsRoot = path.resolve(process.cwd(), 'uploads');
         const relPath = candidateVideoUrl.replace(/^\/+/, '');
         const absFilePath = path.resolve(process.cwd(), relPath);
+        if (!absFilePath.startsWith(uploadsRoot + path.sep)) {
+          report.missingMedia.push({
+            exerciseSlug: ex.slug,
+            reference: candidateVideoUrl,
+            reason: 'Rejected path traversal outside uploads directory.',
+          });
+          continue;
+        }
         if (!fs.existsSync(absFilePath)) {
           report.missingMedia.push({
             exerciseSlug: ex.slug,

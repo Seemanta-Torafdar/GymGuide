@@ -19,6 +19,7 @@ import { ExerciseDetailModal } from '../components/exercises/ExerciseDetailModal
 import {
   SUB_MUSCLE_CATALOG,
   deriveActiveSubMuscleIdsForExercise,
+  matchesSubMuscleKeywords,
 } from '../data/characterHitRegions';
 import { useDebounce } from '../hooks/useDebounce';
 import { gymGuideApi } from '../services/api.service';
@@ -31,6 +32,7 @@ import {
   EXERCISE_CATEGORIES,
   getEquipmentDisplayLabel,
   getChestSubRegionLabel,
+  getCategoryNameForMuscleSlug,
 } from '../utils/formatters';
 
 function getMovementFamilyKey(ex) {
@@ -112,6 +114,9 @@ export default function ExerciseLibraryPage() {
   const [singleImageFallbackSlug, setSingleImageFallbackSlug] = useState(null);
   const simulatorSectionRef = useRef(null);
 
+  const urlMuscleParam = searchParams.get('muscle');
+  const urlSubMuscleParam = searchParams.get('subMuscle');
+
   // Default to Chest first on /exercises unless URL explicitly overrides
   useEffect(() => {
     const urlCat = searchParams.get('category');
@@ -121,13 +126,17 @@ export default function ExerciseLibraryPage() {
     const urlSaved = searchParams.get('saved');
 
     if (urlCat || urlMuscle || urlEq || urlQ || urlSaved) {
+      const resolvedCategory = urlCat
+        ? getCategoryNameForMuscleSlug(urlCat)
+        : urlMuscle
+          ? getCategoryNameForMuscleSlug(urlMuscle)
+          : null;
+
       setDiscoveryFilters((prev) => ({
         ...prev,
-        category: urlCat
-          ? urlCat.charAt(0).toUpperCase() + urlCat.slice(1)
-          : urlMuscle
-            ? urlMuscle.charAt(0).toUpperCase() + urlMuscle.slice(1)
-            : prev.category,
+        category: resolvedCategory || prev.category,
+        muscleSlug: urlMuscle || prev.muscleSlug,
+        subRegion: resolvedCategory && resolvedCategory !== prev.category ? 'ALL' : prev.subRegion,
         equipment: urlEq
           ? urlEq.split(',').filter(Boolean)
           : prev.equipment.length > 0
@@ -158,6 +167,28 @@ export default function ExerciseLibraryPage() {
         const list = res.exercises || [];
         setAllCategoryExercises(list);
         if (list.length > 0) {
+          // Prioritize exact sub-muscle or muscle match if navigated from 3D Muscle Map
+          let targetExercise = null;
+          if (urlSubMuscleParam) {
+            targetExercise = list.find((ex) => matchesSubMuscleKeywords(ex, urlSubMuscleParam));
+          }
+          if (!targetExercise && urlMuscleParam) {
+            targetExercise = list.find((ex) =>
+              (ex.primaryMuscles || []).some((pm) => pm.slug === urlMuscleParam)
+            );
+          }
+
+          if (targetExercise) {
+            const matchedFilter = DISCOVERY_EQUIPMENT_FILTERS.find((f) =>
+              exerciseMatchesEquipment(targetExercise, f.slug)
+            );
+            if (matchedFilter) {
+              setStudioEquipmentSlug(matchedFilter.slug);
+            }
+            setStudioExerciseSlug(targetExercise.slug);
+            return;
+          }
+
           const matchingForEq = list.filter((e) =>
             exerciseMatchesEquipment(e, studioEquipmentSlug)
           );
@@ -165,7 +196,19 @@ export default function ExerciseLibraryPage() {
             const stillInEq = matchingForEq.find((e) => e.slug === studioExerciseSlug);
             setStudioExerciseSlug((stillInEq || matchingForEq[0]).slug);
           } else {
-            setStudioExerciseSlug('');
+            // Auto-switch to an equipment that actually has exercises in this category
+            const firstAvailableEq = DISCOVERY_EQUIPMENT_FILTERS.find((f) =>
+              list.some((e) => exerciseMatchesEquipment(e, f.slug))
+            );
+            if (firstAvailableEq) {
+              setStudioEquipmentSlug(firstAvailableEq.slug);
+              const firstForEq = list.find((e) =>
+                exerciseMatchesEquipment(e, firstAvailableEq.slug)
+              );
+              setStudioExerciseSlug(firstForEq ? firstForEq.slug : list[0].slug);
+            } else {
+              setStudioExerciseSlug(list[0].slug);
+            }
           }
         }
       } catch (_) { }
@@ -174,7 +217,7 @@ export default function ExerciseLibraryPage() {
     return () => {
       active = false;
     };
-  }, [activeCategoryName]);
+  }, [activeCategoryName, urlMuscleParam, urlSubMuscleParam]);
 
   // Filtered library grid request
   useEffect(() => {
@@ -419,14 +462,15 @@ export default function ExerciseLibraryPage() {
             <button
               key={cat.slug}
               type="button"
-              onClick={() =>
+              onClick={() => {
                 setDiscoveryFilters((prev) => ({
                   ...prev,
                   category: cat.name,
                   muscleSlug: cat.muscleSlug,
                   subRegion: 'ALL',
-                }))
-              }
+                }));
+                setSearchParams({ category: cat.name });
+              }}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold border shrink-0 transition-all ${isCurrent
                   ? 'bg-[#173F35] text-white border-[#173F35] shadow-sm'
                   : 'bg-[#F1F2E8] text-[#263B2D] border-[#D2D9C5] hover:bg-[#789575] hover:text-white'
@@ -901,13 +945,13 @@ export default function ExerciseLibraryPage() {
         </div>
       </section>
 
-      {/* Responsive 3–4 Column Exercise Card Grid */}
+      {/* Responsive 3-Column Exercise Card Grid (Exact 16:9 Infographic Proportions) */}
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {[1, 2, 3, 4, 5, 6].map((n) => (
             <div
               key={n}
-              className="h-72 rounded-2xl bg-[#F1F2E8] border border-[#D2D9C5] animate-pulse"
+              className="h-80 rounded-2xl bg-[#F1F2E8] border border-[#D2D9C5] animate-pulse"
             />
           ))}
         </div>
@@ -924,7 +968,7 @@ export default function ExerciseLibraryPage() {
           </button>
         </div>
       ) : visibleExercises.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {visibleExercises.map((exercise) => (
             <ExerciseCard
               key={exercise.id}

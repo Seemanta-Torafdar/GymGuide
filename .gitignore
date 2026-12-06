@@ -7,15 +7,18 @@ backend/node_modules/
 frontend/dist/
 backend/dist/
 
-# Environment variables (never commit real secrets)
+# Environment variables & private keys (never commit real secrets)
 .env
-.env.local
-.env.development
-.env.production
+.env.*
+!.env.example
 frontend/.env
-frontend/.env.local
+frontend/.env.*
 backend/.env
-backend/.env.local
+backend/.env.*
+*.pem
+*.key
+*.p12
+*.crt
 
 # Logs
 logs/

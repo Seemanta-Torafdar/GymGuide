@@ -9,10 +9,11 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 
-COPY package.json ./
-RUN npm install
+COPY package.json package-lock.json ./
+RUN npm ci
 
 COPY index.html vite.config.js tailwind.config.js postcss.config.js ./
+COPY public ./public/
 COPY src ./src/
 
 ARG VITE_API_BASE_URL=/api/v1

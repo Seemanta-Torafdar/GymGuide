@@ -148,7 +148,16 @@ async function runTests() {
     assert.strictEqual(massAssignRes.status, 400, 'Should reject mass-assigned role field with 400');
     console.log('  ✔ Anti-mass-assignment security protection verified');
 
-    // 11. Auth flow with HttpOnly Cookies
+    // 10b. Security: Weak password policy rejection on POST /api/v1/auth/register
+    const weakPassRes = await requestJson(port, 'POST', '/api/v1/auth/register', {
+      email: 'weakpass@example.com',
+      password: 'password',
+      displayName: 'Weak User',
+    });
+    assert.strictEqual(weakPassRes.status, 400, 'Should reject weak password without uppercase/number');
+    console.log('  ✔ Password complexity policy enforcement verified');
+
+    // 11. Auth flow with HttpOnly Cookies, Refresh Rotation & Replay Detection
     const regRes = await requestJson(port, 'POST', '/api/v1/auth/register', {
       email: 'tester@gymguide.local',
       password: 'SecurePassword2026!',
@@ -160,9 +169,105 @@ async function runTests() {
       setCookies.some((c) => c.includes('gymguide_access_token') && c.includes('HttpOnly')),
       'Access token must be delivered in an HttpOnly cookie'
     );
-    console.log('  ✔ Auth registration & HttpOnly cookie issuance verified');
+    const initialUserCookie = setCookies.map((c) => c.split(';')[0]).join('; ');
 
-    // 12. Admin Exercise Video assignment (PUT /api/v1/exercises/:id/video)
+    // Rotate refresh token
+    const refreshRes = await requestJson(port, 'POST', '/api/v1/auth/refresh', null, {
+      Cookie: initialUserCookie,
+    });
+    assert.ok(refreshRes.status === 200 || refreshRes.status === 201, 'Valid refresh token must rotate');
+    const rotatedCookies = refreshRes.headers['set-cookie'] || [];
+    const rotatedUserCookie = rotatedCookies.map((c) => c.split(';')[0]).join('; ');
+
+    // Replay of the old refresh token MUST fail (verifying SHA-256 pre-hash fixes bcrypt 72-byte truncation)
+    const replayRes = await requestJson(port, 'POST', '/api/v1/auth/refresh', null, {
+      Cookie: initialUserCookie,
+    });
+    assert.strictEqual(replayRes.status, 401, 'Replayed refresh token must be rejected with 401');
+
+    // Re-login to get a fresh session and verify logout truly revokes refresh token in DB
+    const reLoginRes = await requestJson(port, 'POST', '/api/v1/auth/login', {
+      email: 'tester@gymguide.local',
+      password: 'SecurePassword2026!',
+    });
+    assert.ok(reLoginRes.status === 200 || reLoginRes.status === 201);
+    const userCookie = (reLoginRes.headers['set-cookie'] || []).map((c) => c.split(';')[0]).join('; ');
+
+    // Test logout revocation on a second throwaway user so userCookie stays active for RBAC checks below
+    const logoutRegRes = await requestJson(port, 'POST', '/api/v1/auth/register', {
+      email: 'logout-test@gymguide.local',
+      password: 'SecurePassword2026!',
+      displayName: 'Logout Tester',
+    });
+    assert.strictEqual(logoutRegRes.status, 201);
+    const logoutCookie = (logoutRegRes.headers['set-cookie'] || []).map((c) => c.split(';')[0]).join('; ');
+    const logoutRes = await requestJson(port, 'POST', '/api/v1/auth/logout', null, {
+      Cookie: logoutCookie,
+    });
+    assert.ok(logoutRes.status === 200 || logoutRes.status === 201);
+    const postLogoutRefresh = await requestJson(port, 'POST', '/api/v1/auth/refresh', null, {
+      Cookie: logoutCookie,
+    });
+    assert.strictEqual(postLogoutRefresh.status, 401, 'Refresh token must be invalidated after logout');
+    console.log('  ✔ Auth registration, HttpOnly cookies, refresh replay defense & logout revocation verified');
+
+    // 12. Authorization enforcement on protected Exercise Admin & Media endpoints (401 Unauthenticated & 403 USER)
+    const unauthExPut = await requestJson(port, 'PUT', '/api/v1/exercises/cable-chest-fly/video', {
+      videoUrl: 'https://example.com/test.mp4',
+    });
+    assert.strictEqual(unauthExPut.status, 401, 'Unauthenticated exercise video PUT must return 401');
+
+    const unauthExDel = await requestJson(port, 'DELETE', '/api/v1/exercises/cable-chest-fly/video');
+    assert.strictEqual(unauthExDel.status, 401, 'Unauthenticated exercise video DELETE must return 401');
+
+    const unauthOverview = await requestJson(port, 'GET', '/api/v1/media/overview');
+    assert.strictEqual(unauthOverview.status, 401, 'Unauthenticated media overview must return 401');
+
+    const userExPut = await requestJson(
+      port,
+      'PUT',
+      '/api/v1/exercises/cable-chest-fly/video',
+      { videoUrl: 'https://example.com/test.mp4' },
+      { Cookie: userCookie }
+    );
+    assert.strictEqual(userExPut.status, 403, 'Standard USER role exercise video PUT must return 403');
+
+    const userOverview = await requestJson(port, 'GET', '/api/v1/media/overview', null, {
+      Cookie: userCookie,
+    });
+    assert.strictEqual(userOverview.status, 403, 'Standard USER role media overview must return 403');
+
+    const unauthUploadRes = await requestJson(port, 'POST', '/api/v1/media/upload', {});
+    assert.strictEqual(unauthUploadRes.status, 401, 'Unauthenticated upload must return 401');
+
+    const unauthDeleteRes = await requestJson(port, 'DELETE', '/api/v1/media/fake-id');
+    assert.strictEqual(unauthDeleteRes.status, 401, 'Unauthenticated delete must return 401');
+
+    const userUploadRes = await requestJson(port, 'POST', '/api/v1/media/upload', {}, { Cookie: userCookie });
+    assert.strictEqual(userUploadRes.status, 403, 'Standard USER role upload must return 403 Forbidden');
+
+    const userMigrateRes = await requestJson(port, 'POST', '/api/v1/media/migrate', {}, { Cookie: userCookie });
+    assert.strictEqual(userMigrateRes.status, 403, 'Standard USER role migrate must return 403 Forbidden');
+    console.log('  ✔ RBAC Authorization (401 unauthenticated / 403 USER) verified across all admin endpoints');
+
+    // 13. Seeded Admin login + Admin-only Exercise Video & Media Overview verification
+    assert.strictEqual(healthRes.body.data.storage.engine, 'minio');
+    process.env.SEED_ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL || 'admin@gymguide.local';
+    process.env.SEED_ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD || 'GymGuideAdmin#2026';
+    const { PrismaService } = require('../src/database/prisma.service');
+    const prismaSvc = app.get(PrismaService);
+    await prismaSvc._seedFallbackUsers();
+
+    const adminLoginRes = await requestJson(port, 'POST', '/api/v1/auth/login', {
+      email: process.env.SEED_ADMIN_EMAIL,
+      password: process.env.SEED_ADMIN_PASSWORD,
+    });
+    assert.ok(
+      adminLoginRes.status === 200 || adminLoginRes.status === 201,
+      `Seeded admin login should succeed (got ${adminLoginRes.status})`
+    );
+    const adminCookie = (adminLoginRes.headers['set-cookie'] || []).map((c) => c.split(';')[0]).join('; ');
+
     const videoUpdateRes = await requestJson(
       port,
       'PUT',
@@ -171,34 +276,19 @@ async function runTests() {
         videoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-man-working-out-on-a-bench-press-40241-large.mp4',
         sideVideoUrl: 'https://assets.mixkit.co/videos/preview/mixkit-man-lifting-dumbbells-at-the-gym-40244-large.mp4',
         videoNotes: 'Keep slight bend in elbows throughout horizontal adduction arc.',
-      }
+      },
+      { Cookie: adminCookie }
     );
     assert.strictEqual(videoUpdateRes.status, 200);
     assert.strictEqual(videoUpdateRes.body.data.hasCustomVideo, true);
     assert.ok(videoUpdateRes.body.data.videoUrl.includes('.mp4'));
-    console.log('  ✔ PUT /api/v1/exercises/:id/video (Admin Video Manager) verified');
 
-    // 13. MinIO storage health status & 69-exercise overview (via both /api/v1/media and /api/media)
-    assert.strictEqual(healthRes.body.data.storage.engine, 'minio');
-    const overviewRes = await requestJson(port, 'GET', '/api/v1/media/overview');
+    const overviewRes = await requestJson(port, 'GET', '/api/v1/media/overview', null, {
+      Cookie: adminCookie,
+    });
     assert.strictEqual(overviewRes.status, 200);
     assert.strictEqual(overviewRes.body.data.totalExercises, 69, 'Should report all 69 seeded exercises');
-    console.log('  ✔ GET /api/v1/media/overview (69 exercises + MinIO health) verified');
-
-    // 14. Authorization enforcement on protected MinIO endpoints (401 Unauthenticated & 403 Non-Admin)
-    const unauthUploadRes = await requestJson(port, 'POST', '/api/v1/media/upload', {});
-    assert.strictEqual(unauthUploadRes.status, 401, 'Unauthenticated upload must return 401');
-
-    const unauthDeleteRes = await requestJson(port, 'DELETE', '/api/v1/media/fake-id');
-    assert.strictEqual(unauthDeleteRes.status, 401, 'Unauthenticated delete must return 401');
-
-    const userCookie = setCookies.map((c) => c.split(';')[0]).join('; ');
-    const userUploadRes = await requestJson(port, 'POST', '/api/v1/media/upload', {}, { Cookie: userCookie });
-    assert.strictEqual(userUploadRes.status, 403, 'Standard USER role upload must return 403 Forbidden');
-
-    const userMigrateRes = await requestJson(port, 'POST', '/api/v1/media/migrate', {}, { Cookie: userCookie });
-    assert.strictEqual(userMigrateRes.status, 403, 'Standard USER role migrate must return 403 Forbidden');
-    console.log('  ✔ RBAC Authorization (401 unauthenticated / 403 USER) verified');
+    console.log('  ✔ Admin-authenticated PUT /exercises/:id/video & GET /media/overview verified');
 
     // 15. MinioStorageService object-key normalization & path-traversal immunity
     const { MinioStorageService } = require('../src/modules/media/minio-storage.service');
@@ -238,22 +328,18 @@ async function runTests() {
     );
     console.log('  ✔ HMAC signed stream token verification & expiry checks verified');
 
-    // 17. Admin login & malicious/invalid multipart upload rejection (magic-byte defense)
-    process.env.SEED_ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL || 'admin@gymguide.local';
-    process.env.SEED_ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD || 'GymGuideAdmin#2026';
-    const { PrismaService } = require('../src/database/prisma.service');
-    const prismaSvc = app.get(PrismaService);
-    await prismaSvc._seedFallbackUsers();
-
-    const adminLoginRes = await requestJson(port, 'POST', '/api/v1/auth/login', {
-      email: process.env.SEED_ADMIN_EMAIL,
-      password: process.env.SEED_ADMIN_PASSWORD,
-    });
-    assert.ok(
-      adminLoginRes.status === 200 || adminLoginRes.status === 201,
-      `Seeded admin login should succeed (got ${adminLoginRes.status})`
+    // 17. Malicious/invalid multipart & base64 upload rejection (magic-byte defense)
+    const spoofedBase64Res = await requestJson(
+      port,
+      'POST',
+      '/api/v1/exercises/barbell-bench-press/video-file',
+      {
+        fileDataUrl: `data:video/mp4;base64,${Buffer.from('NOT_A_REAL_MP4_EXECUTABLE').toString('base64')}`,
+        fileName: 'evil.php.mp4',
+      },
+      { Cookie: adminCookie }
     );
-    const adminCookie = (adminLoginRes.headers['set-cookie'] || []).map((c) => c.split(';')[0]).join('; ');
+    assert.strictEqual(spoofedBase64Res.status, 400, 'Spoofed base64 MP4 must be rejected with 400');
 
     // Construct raw multipart payload with spoofed .mp4 text content
     const boundary = '----GymGuideTestBoundary123';
@@ -312,8 +398,15 @@ async function runTests() {
     assert.strictEqual(optimized.height, 720);
     console.log('  ✔ Sharp WebP aspect-preserving optimization (1600x900 -> 1280x720 WebP) verified');
 
-    // Clean up test video mutation on cable-chest-fly
-    await requestJson(port, 'DELETE', '/api/v1/exercises/cable-chest-fly/video');
+    // Clean up test video mutation on cable-chest-fly (authenticated as admin)
+    const delRes = await requestJson(
+      port,
+      'DELETE',
+      '/api/v1/exercises/cable-chest-fly/video',
+      null,
+      { Cookie: adminCookie }
+    );
+    assert.strictEqual(delRes.status, 200);
 
     // 19. Hybrid 4-Step Visual Sequence check across ALL 69 exercises
     const all69Res = await requestJson(port, 'GET', '/api/v1/exercises?limit=100');

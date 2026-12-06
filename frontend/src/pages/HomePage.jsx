@@ -9,16 +9,17 @@ import {
 } from 'lucide-react';
 import {
   HeroMuscularModel,
-  DualExplorerAnatomyBodies,
   MuscleCategoryThumbnail,
   FlexedBicepIcon,
 } from '../components/anatomy/HomepageVisualAssets';
+import { MuscleExplorerSection } from '../components/anatomy/MuscleExplorerSection';
 import { MuscleTorsoIcon } from '../layouts/MobileBottomNav';
 import { gymGuideApi } from '../services/api.service';
 import {
   useGymGuide,
   DEFAULT_PRESELECTED_EQUIPMENT,
 } from '../context/GymGuideContext';
+import { getCategoryNameForMuscleSlug } from '../utils/formatters';
 
 const QUICK_ACCESS_CARDS = [
   {
@@ -119,6 +120,7 @@ const FALLBACK_WORKOUT_PLANS = [
 export default function HomePage() {
   const navigate = useNavigate();
   const {
+    selectedMuscleSlug,
     selectMuscle,
     setDiscoveryFilters,
   } = useGymGuide();
@@ -273,41 +275,29 @@ export default function HomePage() {
       </section>
 
       {/* =====================================================================
-          3. MUSCLE EXPLORER FEATURE CARD (#F1F2E8 Cream Card)
+          3. INTERACTIVE 3D MUSCLE EXPLORER (Same Interactive Map as /explorer)
       ===================================================================== */}
-      <section aria-label="Interactive Muscle Explorer Feature">
-        <div className="relative overflow-hidden rounded-2xl bg-[#F1F2E8] border border-[#D2D9C5] p-5 sm:p-7 shadow-sm">
-          <div className="grid grid-cols-12 items-center gap-3 sm:gap-6 relative z-10">
-            <div className="col-span-6 space-y-2.5 sm:space-y-3">
-              <h2 className="text-xl sm:text-3xl font-extrabold font-display text-[#263B2D] tracking-tight">
-                Muscle Explorer
-              </h2>
-              <p className="text-xs sm:text-sm text-[#657565] leading-relaxed max-w-sm">
-                Tap any body part to discover exercises, target muscles, and
-                proper techniques.
-              </p>
-              <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={() => navigate('/explorer')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#173F35] hover:bg-[#789575] text-white text-xs sm:text-sm font-bold transition-all shadow-sm"
-                >
-                  <span>Explore Now</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-
-            <div className="col-span-6">
-              <DualExplorerAnatomyBodies
-                onSelectMuscle={(slug, side) => {
-                  selectMuscle(slug, side);
-                  navigate('/explorer');
-                }}
-              />
-            </div>
-          </div>
+      <section aria-label="Interactive Muscle Explorer Feature" className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-lg sm:text-xl font-extrabold font-display text-[#263B2D]">
+            Muscle Explorer
+          </h2>
+          <Link
+            to={`/exercises?category=${encodeURIComponent(
+              getCategoryNameForMuscleSlug(selectedMuscleSlug || 'chest')
+            )}&muscle=${encodeURIComponent(selectedMuscleSlug || 'chest')}`}
+            className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#173F35] hover:text-[#789575] transition-colors"
+          >
+            <span>Explore Exercises</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
+
+        <MuscleExplorerSection
+          showFullExerciseGrid={false}
+          modelOnly={true}
+          navigateOnSelect={true}
+        />
       </section>
 
       {/* =====================================================================

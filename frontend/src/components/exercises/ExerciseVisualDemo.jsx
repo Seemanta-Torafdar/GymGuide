@@ -10,7 +10,7 @@ import { SecureRangeVideoPlayer } from '../common/SecureMediaComponents';
  * - Uses the user's real ?v=7 3D character cutout model with accurate sub-muscle crimson red staining
  *   alongside interactive MP4/YouTube/GIF angles when attached.
  */
-const UPLOADED_SINGLE_IMAGE_EXERCISES = {
+export const UPLOADED_SINGLE_IMAGE_EXERCISES = {
   'high-to-low-cable-fly': '/images/exercises/high-to-low-cable-fly/four-step-grid.webp?v=74',
   'low-to-high-cable-fly': '/images/exercises/low-to-high-cable-fly/four-step-grid.webp?v=74',
   'cable-chest-fly': '/images/exercises/cable-chest-fly/four-step-grid.webp?v=74',
@@ -94,6 +94,10 @@ const UPLOADED_SINGLE_IMAGE_EXERCISES = {
   'incline-dumbbell-bench-press':
     '/images/exercises/incline-dumbbell-bench-press/four-step-grid.webp?v=74',
 };
+
+export function getExerciseCardImage(slug) {
+  return slug ? UPLOADED_SINGLE_IMAGE_EXERCISES[slug] || null : null;
+}
 
 export function ExerciseVisualDemo({
   exercise,

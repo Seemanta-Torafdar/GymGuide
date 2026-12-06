@@ -163,3 +163,37 @@ export const EXERCISE_CATEGORIES = [
     bodySide: 'BOTH',
   },
 ];
+
+export function getCategoryNameForMuscleSlug(slugOrCategory = 'chest') {
+  const clean = String(slugOrCategory || '').trim().toLowerCase();
+  if (!clean) return 'Chest';
+
+  const exactCategory = EXERCISE_CATEGORIES.find(
+    (c) => c.slug === clean || c.name.toLowerCase() === clean
+  );
+  if (exactCategory) return exactCategory.name;
+
+  const muscleToCategory = {
+    chest: 'Chest',
+    'front-deltoids': 'Shoulders',
+    'rear-deltoids': 'Shoulders',
+    deltoids: 'Shoulders',
+    'latissimus-dorsi': 'Back',
+    trapezius: 'Back',
+    'lower-back': 'Back',
+    lats: 'Back',
+    biceps: 'Biceps',
+    triceps: 'Triceps',
+    forearms: 'Forearms',
+    'rectus-abdominis': 'Abs',
+    obliques: 'Abs',
+    core: 'Abs',
+    quadriceps: 'Legs',
+    hamstrings: 'Legs',
+    quads: 'Legs',
+    glutes: 'Glutes',
+    calves: 'Calves',
+  };
+
+  return muscleToCategory[clean] || 'Chest';
+}

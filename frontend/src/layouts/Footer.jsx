@@ -1,68 +1,96 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Dumbbell, HeartPulse } from 'lucide-react';
+import { Dumbbell } from 'lucide-react';
+import { WordmarkRevealFooter } from '../components/ui/WordmarkRevealFooter';
 import { useGymGuide } from '../context/GymGuideContext';
 
 /**
- * Footer Component
- * - Footer main background: #173F35
- * - Footer bottom bar: #102E27
+ * GymGuide Wordmark Reveal Footer
+ * Uses WordmarkRevealFooter with real GymGuide routes, muscle group shortcuts,
+ * pulsing live platform indicator, and rising GYMGUIDE wordmark with glossy reflection.
  */
 export function Footer() {
   const { selectMuscle } = useGymGuide();
 
+  const columns = [
+    {
+      title: 'Platform',
+      links: [
+        { label: 'Home', href: '/' },
+        {
+          label: 'Exercises',
+          href: '/exercises',
+          onClick: () => selectMuscle('chest', 'FRONT', 'Chest'),
+        },
+        { label: 'Muscle Explorer', href: '/explorer' },
+        { label: 'Beginner Workouts', href: '/workout-plans' },
+        { label: 'Compare Exercises', href: '/compare' },
+      ],
+    },
+    {
+      title: 'Muscle Groups',
+      links: [
+        {
+          label: 'Chest',
+          href: '/exercises?category=Chest&muscle=chest',
+          onClick: () => selectMuscle('chest', 'FRONT', 'Chest'),
+        },
+        {
+          label: 'Back & Lats',
+          href: '/exercises?category=Back&muscle=latissimus-dorsi',
+          onClick: () => selectMuscle('latissimus-dorsi', 'BACK', 'Back'),
+        },
+        {
+          label: 'Shoulders',
+          href: '/exercises?category=Shoulders&muscle=front-deltoids',
+          onClick: () => selectMuscle('front-deltoids', 'FRONT', 'Shoulders'),
+        },
+        {
+          label: 'Legs & Glutes',
+          href: '/exercises?category=Legs&muscle=quadriceps',
+          onClick: () => selectMuscle('quadriceps', 'FRONT', 'Legs'),
+        },
+        {
+          label: 'Arms & Abs',
+          href: '/exercises?category=Biceps&muscle=biceps',
+          onClick: () => selectMuscle('biceps', 'FRONT', 'Biceps'),
+        },
+      ],
+    },
+    {
+      title: 'Training Tools',
+      links: [
+        { label: '3D Interactive Anatomy', href: '/explorer' },
+        { label: 'Workout Routines', href: '/workout-plans' },
+        { label: 'Exercise Comparison', href: '/compare' },
+        { label: 'Saved Favorites', href: '/exercises?saved=true' },
+      ],
+    },
+  ];
+
+  const highlights = [
+    { value: '10', label: 'Muscle Groups' },
+    { value: '4-Angle', label: '3D Muscle Map' },
+    { value: '65+', label: 'Visual Form Guides' },
+  ];
+
   return (
-    <footer className="bg-[#173F35] text-[#F1F2E8] mt-16">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-1.5">
-            <Link to="/" className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-xl bg-[#789575] flex items-center justify-center text-white">
-                <Dumbbell className="w-4 h-4 stroke-[2.4]" />
-              </div>
-              <span className="text-lg font-extrabold font-display tracking-tight text-white">
-                Gym<span className="text-[#E5E8CE]">Guide</span>
-              </span>
-            </Link>
-            <p className="text-xs text-[#D2D9C5]">
-              Train Smarter. Understand Every Muscle.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-5 text-xs font-semibold text-[#D2D9C5]">
-            <Link to="/" className="hover:text-white transition-colors">
-              Home
-            </Link>
-            <Link
-              to="/exercises"
-              onClick={() => selectMuscle('chest', 'FRONT', 'Chest')}
-              className="hover:text-white transition-colors"
-            >
-              Exercises
-            </Link>
-            <Link to="/explorer" className="hover:text-white transition-colors">
-              Muscle Explorer
-            </Link>
-            <Link to="/workout-plans" className="hover:text-white transition-colors">
-              Beginner Workouts
-            </Link>
-            <Link to="/compare" className="hover:text-white transition-colors">
-              Compare
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Footer Bottom Bar (#102E27) */}
-      <div className="bg-[#102E27] border-t border-white/10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#D2D9C5]">
-          <p>© {new Date().getFullYear()} GymGuide Platform.</p>
-          <p className="inline-flex items-center gap-1.5">
-            <HeartPulse className="w-3.5 h-3.5 text-[#789575]" />
-            <span>Prioritize controlled technique and full range of motion on every set.</span>
-          </p>
-        </div>
-      </div>
-    </footer>
+    <WordmarkRevealFooter
+      wordmark="GYMGUIDE"
+      brand={{
+        name: 'GymGuide',
+        mark: <Dumbbell className="w-4 h-4 stroke-[2.4]" />,
+        blurb:
+          'Train Smarter. Understand Every Muscle. Explore interactive 3D anatomy, step-by-step form guides, and beginner workout routines.',
+      }}
+      columns={columns}
+      status={{
+        label: 'Interactive 3D Muscle Map & Form Library Ready',
+        tone: 'ok',
+      }}
+      highlights={highlights}
+      showCopyright={false}
+      reflection={true}
+      reveal="inView"
+    />
   );
 }

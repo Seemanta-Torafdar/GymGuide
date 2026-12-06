@@ -46,6 +46,9 @@ const REGISTER_SCHEMA = {
     required: true,
     minLength: 8,
     maxLength: 72,
+    pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,72}$/,
+    patternMessage:
+      'Password must be 8-72 characters and include uppercase, lowercase, and a number.',
     skipHtmlStrip: true,
   },
   displayName: {
@@ -55,6 +58,16 @@ const REGISTER_SCHEMA = {
     maxLength: 60,
   },
 };
+
+// Constant-time dummy hash used when email is not found to prevent timing-based account enumeration
+const DUMMY_PASSWORD_HASH =
+  '$2a$12$C6UzMDM.H6dfI/f/IKxGhu5f2x6x9H7xL6a0p8k2B4v3Y8t9z7q1K';
+
+// Pre-hash JWT refresh tokens with SHA-256 (64 hex chars < 72 bytes) before bcrypt
+// to eliminate bcrypt's 72-byte silent truncation collision vulnerability.
+function digestRefreshToken(token) {
+  return crypto.createHash('sha256').update(String(token || '')).digest('hex');
+}
 
 const LOGIN_SCHEMA = {
   email: {
@@ -114,7 +127,7 @@ class AuthService {
         role: user.role,
       },
       APP_CONFIG.JWT_ACCESS_SECRET,
-      { expiresIn: APP_CONFIG.JWT_ACCESS_EXPIRES_IN }
+      { algorithm: 'HS256', expiresIn: APP_CONFIG.JWT_ACCESS_EXPIRES_IN }
     );
 
     const refreshToken = jwt.sign(
@@ -124,7 +137,7 @@ class AuthService {
         jti: crypto.randomUUID(),
       },
       APP_CONFIG.JWT_REFRESH_SECRET,
-      { expiresIn: APP_CONFIG.JWT_REFRESH_EXPIRES_IN }
+      { algorithm: 'HS256', expiresIn: APP_CONFIG.JWT_REFRESH_EXPIRES_IN }
     );
 
     return { accessToken, refreshToken };
@@ -150,8 +163,14 @@ class AuthService {
   }
 
   clearAuthCookies(res) {
-    res.clearCookie('gymguide_access_token', { path: '/' });
-    res.clearCookie('gymguide_refresh_token', { path: '/' });
+    const clearOpts = {
+      httpOnly: true,
+      secure: APP_CONFIG.COOKIE_SECURE,
+      sameSite: APP_CONFIG.COOKIE_SAME_SITE,
+      path: '/',
+    };
+    res.clearCookie('gymguide_access_token', clearOpts);
+    res.clearCookie('gymguide_refresh_token', clearOpts);
   }
 
   async register(dto) {
@@ -178,7 +197,7 @@ class AuthService {
     };
 
     const tokens = this._issueTokens(newUser);
-    newUser.refreshTokenHash = await bcrypt.hash(tokens.refreshToken, 10);
+    newUser.refreshTokenHash = await bcrypt.hash(digestRefreshToken(tokens.refreshToken), 10);
     await this._saveUser(newUser);
 
     return {
@@ -198,6 +217,7 @@ class AuthService {
     const user = await this._findUserByEmail(email);
 
     if (!user) {
+      await bcrypt.compare(payload.password, DUMMY_PASSWORD_HASH);
       throw new UnauthorizedException('Invalid email or password.');
     }
 
@@ -222,7 +242,7 @@ class AuthService {
     user.failedLoginCount = 0;
     user.lockedUntil = null;
     const tokens = this._issueTokens(user);
-    user.refreshTokenHash = await bcrypt.hash(tokens.refreshToken, 10);
+    user.refreshTokenHash = await bcrypt.hash(digestRefreshToken(tokens.refreshToken), 10);
     await this._saveUser(user);
 
     return {
@@ -241,13 +261,18 @@ class AuthService {
       throw new UnauthorizedException('No refresh token provided.');
     }
     try {
-      const decoded = jwt.verify(refreshToken, APP_CONFIG.JWT_REFRESH_SECRET);
+      const decoded = jwt.verify(refreshToken, APP_CONFIG.JWT_REFRESH_SECRET, {
+        algorithms: ['HS256'],
+      });
       const user = await this._findUserByEmail(decoded.email);
       if (!user || !user.refreshTokenHash) {
         throw new UnauthorizedException('Session revoked. Please sign in again.');
       }
 
-      const matches = await bcrypt.compare(refreshToken, user.refreshTokenHash);
+      const matches = await bcrypt.compare(
+        digestRefreshToken(refreshToken),
+        user.refreshTokenHash
+      );
       if (!matches) {
         // Rotating refresh token replay detection: invalidate session
         user.refreshTokenHash = null;
@@ -256,7 +281,7 @@ class AuthService {
       }
 
       const tokens = this._issueTokens(user);
-      user.refreshTokenHash = await bcrypt.hash(tokens.refreshToken, 10);
+      user.refreshTokenHash = await bcrypt.hash(digestRefreshToken(tokens.refreshToken), 10);
       await this._saveUser(user);
 
       return {
@@ -332,8 +357,37 @@ class AuthController {
   @Bind(Req(), Res({ passthrough: true }))
   @ApiOperation({ summary: 'Revoke refresh token and clear HttpOnly auth cookies' })
   async logout(req, res) {
-    if (req.user && req.user.email) {
-      await this.authService.logout(req.user.email);
+    let emailToRevoke = req.user && req.user.email ? req.user.email : null;
+    if (!emailToRevoke) {
+      const accessToken =
+        (req.cookies && req.cookies.gymguide_access_token) ||
+        (req.headers &&
+        req.headers.authorization &&
+        req.headers.authorization.startsWith('Bearer ')
+          ? req.headers.authorization.slice(7).trim()
+          : null);
+      const refreshToken = req.cookies ? req.cookies.gymguide_refresh_token : null;
+
+      if (accessToken) {
+        try {
+          const decoded = jwt.verify(accessToken, APP_CONFIG.JWT_ACCESS_SECRET, {
+            algorithms: ['HS256'],
+          });
+          emailToRevoke = decoded.email || null;
+        } catch (_) {}
+      }
+      if (!emailToRevoke && refreshToken) {
+        try {
+          const decoded = jwt.verify(refreshToken, APP_CONFIG.JWT_REFRESH_SECRET, {
+            algorithms: ['HS256'],
+          });
+          emailToRevoke = decoded.email || null;
+        } catch (_) {}
+      }
+    }
+
+    if (emailToRevoke) {
+      await this.authService.logout(emailToRevoke);
     }
     this.authService.clearAuthCookies(res);
     return {

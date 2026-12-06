@@ -85,10 +85,21 @@ function loadAndValidateEnv() {
 
   // Strict production secret checks
   if (config.NODE_ENV === 'production') {
-    const insecurePlaceholders = ['CHANGE_ME', '__INJECT_VIA_SECRET_MANAGER__', 'dev_local_'];
+    const insecurePlaceholders = [
+      'CHANGE_ME',
+      '__INJECT_VIA_SECRET_MANAGER__',
+      'dev_local_',
+      'dev_only_local_',
+      'GymGuideProdAccessSecret_',
+      'GymGuideProdRefreshSecret_',
+      'GymGuideMediaStreamSecret_',
+      'GymGuide_StrongDbPass_',
+      'GymGuide_MinioSecret_',
+    ];
     for (const key of [
       'JWT_ACCESS_SECRET',
       'JWT_REFRESH_SECRET',
+      'MEDIA_STREAM_SECRET',
       'DATABASE_URL',
       'MINIO_ACCESS_KEY',
       'MINIO_SECRET_KEY',
@@ -97,6 +108,13 @@ function loadAndValidateEnv() {
       if (!value || insecurePlaceholders.some((p) => value.includes(p))) {
         throw new Error(
           `[SECURITY FATAL] Production environment variable ${key} is missing or uses a default placeholder.`
+        );
+      }
+    }
+    for (const secretKey of ['JWT_ACCESS_SECRET', 'JWT_REFRESH_SECRET', 'MEDIA_STREAM_SECRET']) {
+      if ((config[secretKey] || '').length < 32) {
+        throw new Error(
+          `[SECURITY FATAL] Production secret ${secretKey} must be at least 32 characters.`
         );
       }
     }
