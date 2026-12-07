@@ -152,12 +152,14 @@ export function ExerciseVisualDemo({
             className="w-full h-full object-contain bg-[#102E27]"
           />
         )}
-        {parsedSource.type === 'gif' && (
+        {(parsedSource.type === 'gif' || parsedSource.type === 'image') && (
           <img
             src={parsedSource.src}
             alt={`${exercise.name} ${label} demonstration`}
             onError={() => setVideoError(true)}
-            className="w-full h-full object-cover"
+            className={`w-full h-full ${
+              parsedSource.type === 'image' ? 'object-contain bg-white' : 'object-cover'
+            }`}
           />
         )}
         {parsedSource.type === 'iframe' && (

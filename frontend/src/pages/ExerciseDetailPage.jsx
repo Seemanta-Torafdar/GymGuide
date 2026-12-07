@@ -45,6 +45,10 @@ import {
   getEquipmentDisplayLabel,
   getChestSubRegionLabel,
 } from '../utils/formatters';
+import {
+  isDirectVideoUrl,
+  isDirectImageUrl,
+} from '../utils/movementKinematics';
 
 export default function ExerciseDetailPage() {
   const { id } = useParams();
@@ -277,10 +281,24 @@ export default function ExerciseDetailPage() {
                 exercise.fourStepImagePaths.length > 0);
             const directVideoSrc = exercise.videoUrl || exercise.mediaUrl || '';
             const hasDirectMp4 =
-              !detailVideoFailed &&
-              typeof directVideoSrc === 'string' &&
-              /\.(mp4|webm|mov)(\?.*)?$/i.test(directVideoSrc);
+              !detailVideoFailed && isDirectVideoUrl(directVideoSrc);
+            const hasDirectImage =
+              !detailVideoFailed && isDirectImageUrl(directVideoSrc);
             const showFallbackMedia = !hasKnownGuideImage || stepOneFailed;
+
+            if (hasDirectImage) {
+              return (
+                <div className="rounded-2xl overflow-hidden border-2 border-[#789575]/60 bg-white">
+                  <img
+                    key={directVideoSrc}
+                    src={directVideoSrc}
+                    alt={`${exercise.name} Visual Guide`}
+                    onError={() => setDetailVideoFailed(true)}
+                    className="w-full h-auto max-h-[640px] object-contain mx-auto block select-none"
+                  />
+                </div>
+              );
+            }
 
             if (!showFallbackMedia) {
               return (

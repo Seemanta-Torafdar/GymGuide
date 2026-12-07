@@ -1,5 +1,5 @@
 /**
- * Complete 88-exercise catalog grouped serially by the 10 GymGuide body parts.
+ * Complete 92-exercise catalog grouped serially by the 10 GymGuide body parts.
  * Every slug matches an existing record in the backend /exercises database.
  */
 export const EXERCISE_DIRECTORY_GROUPS = [
@@ -145,7 +145,11 @@ export const EXERCISE_DIRECTORY_GROUPS = [
       { equipment: 'Dumbbells / Kettlebell', targetPortion: 'Brachioradialis & Wrist Flexors', name: "Heavy Farmer's Walk", slug: 'heavy-farmers-walk' },
       { equipment: 'Barbell', targetPortion: 'Brachioradialis & Wrist Extensors', name: 'Reverse Barbell Wrist Curl', slug: 'reverse-barbell-wrist-curl' },
       { equipment: 'Barbell (EZ-Curl Bar)', targetPortion: 'Brachioradialis', name: 'Reverse EZ-Bar Curl', slug: 'reverse-ez-bar-curl' },
+      { equipment: 'Cable', targetPortion: 'Brachioradialis', name: 'Cable Reverse Curl', slug: 'cable-reverse-curl' },
+      { equipment: 'Barbell', targetPortion: 'Brachioradialis', name: 'Reverse Curl', slug: 'reverse-curl' },
       { equipment: 'Barbell', targetPortion: 'Wrist Flexors', name: 'Seated Barbell Wrist Curl', slug: 'seated-barbell-wrist-curl' },
+      { equipment: 'Cable', targetPortion: 'Wrist Flexors (Forearm Belly)', name: 'Cable Wrist Curl', slug: 'cable-wrist-curl' },
+      { equipment: 'Dumbbells', targetPortion: 'Wrist Flexors (Forearm Belly)', name: 'Dumbbell Wrist Curl', slug: 'dumbbell-wrist-curl' },
     ],
   },
   {

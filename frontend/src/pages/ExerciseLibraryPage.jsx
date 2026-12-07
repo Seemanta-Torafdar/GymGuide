@@ -41,6 +41,10 @@ import {
   getChestSubRegionLabel,
   getCategoryNameForMuscleSlug,
 } from '../utils/formatters';
+import {
+  isDirectVideoUrl,
+  isDirectImageUrl,
+} from '../utils/movementKinematics';
 
 function getMovementFamilyKey(ex) {
   const s = `${ex?.slug || ''} ${ex?.name || ''}`.toLowerCase();
@@ -327,11 +331,13 @@ export default function ExerciseLibraryPage() {
 
   const activeStudioVideoSrc =
     activeStudioExercise?.videoUrl || activeStudioExercise?.mediaUrl || '';
-  const activeStudioHasDirectMp4 = /\.(mp4|webm|mov)(\?.*)?$/i.test(activeStudioVideoSrc);
+  const activeStudioHasDirectMedia =
+    isDirectVideoUrl(activeStudioVideoSrc) ||
+    isDirectImageUrl(activeStudioVideoSrc);
 
   useEffect(() => {
-    setStudioMediaMode(activeStudioHasDirectMp4 ? 'VIDEO' : 'IMAGE');
-  }, [activeStudioExercise?.slug, activeStudioHasDirectMp4]);
+    setStudioMediaMode(activeStudioHasDirectMedia ? 'VIDEO' : 'IMAGE');
+  }, [activeStudioExercise?.slug, activeStudioHasDirectMedia]);
 
   const studioHitHeads = useMemo(() => {
     if (!activeStudioExercise) return [];
@@ -747,7 +753,9 @@ export default function ExerciseLibraryPage() {
               {(() => {
                 const directVideoSrc =
                   activeStudioExercise.videoUrl || activeStudioExercise.mediaUrl || '';
-                const hasDirectMp4 = /\.(mp4|webm|mov)(\?.*)?$/i.test(directVideoSrc);
+                const hasDirectMp4 = isDirectVideoUrl(directVideoSrc);
+                const hasDirectImage = isDirectImageUrl(directVideoSrc);
+                const hasDirectMedia = hasDirectMp4 || hasDirectImage;
                 const cardGuideUrl = getExerciseCardImage(activeStudioExercise.slug);
                 const hasKnownGuideImage =
                   Boolean(cardGuideUrl) ||
@@ -762,10 +770,16 @@ export default function ExerciseLibraryPage() {
                 const imageCompletelyFailed =
                   !hasKnownGuideImage ||
                   singleImageFailedSlug === activeStudioExercise.slug;
+                const showDirectImageFrame =
+                  hasDirectImage &&
+                  (studioMediaMode === 'VIDEO' || imageCompletelyFailed);
+                const shownStudioImage = showDirectImageFrame
+                  ? directVideoSrc
+                  : displayImgUrl;
 
                 return (
                   <div className="space-y-2">
-                    {hasDirectMp4 && !imageCompletelyFailed && (
+                    {hasDirectMedia && !imageCompletelyFailed && (
                       <div className="flex items-center justify-end">
                         <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/10 border border-white/15">
                           <button
@@ -811,15 +825,15 @@ export default function ExerciseLibraryPage() {
                           className="w-full h-auto max-h-[640px] object-contain mx-auto block"
                         />
                       </div>
-                    ) : !imageCompletelyFailed ? (
+                    ) : showDirectImageFrame || !imageCompletelyFailed ? (
                       <div
                         role="button"
                         tabIndex={0}
-                        onClick={() => setEnlargedImageUrl(displayImgUrl)}
+                        onClick={() => setEnlargedImageUrl(shownStudioImage)}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
-                            setEnlargedImageUrl(displayImgUrl);
+                            setEnlargedImageUrl(shownStudioImage);
                           }
                         }}
                         className="group relative rounded-2xl overflow-hidden border-2 border-[#789575]/60 hover:border-[#18C978] bg-[#121820] cursor-pointer transition-all shadow-md"
@@ -829,17 +843,21 @@ export default function ExerciseLibraryPage() {
                           <span>Click to Enlarge</span>
                         </span>
                         <img
-                          key={activeStudioExercise.slug}
-                          src={displayImgUrl}
+                          key={shownStudioImage}
+                          src={shownStudioImage}
                           alt={`${activeStudioExercise.name} Visual Guide`}
                           onError={() => {
-                            if (singleImageFallbackSlug !== activeStudioExercise.slug) {
+                            if (showDirectImageFrame) {
+                              if (!imageCompletelyFailed) setStudioMediaMode('IMAGE');
+                            } else if (singleImageFallbackSlug !== activeStudioExercise.slug) {
                               setSingleImageFallbackSlug(activeStudioExercise.slug);
                             } else {
                               setSingleImageFailedSlug(activeStudioExercise.slug);
                             }
                           }}
-                          className="w-full h-auto max-h-[640px] object-contain mx-auto block select-none"
+                          className={`w-full h-auto max-h-[640px] object-contain mx-auto block select-none ${
+                            showDirectImageFrame ? 'bg-white' : ''
+                          }`}
                         />
                       </div>
                     ) : (

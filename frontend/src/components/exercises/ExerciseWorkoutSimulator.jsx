@@ -757,14 +757,16 @@ function VideoFrame({ source, title, onError, mediaId = null }) {
       />
     );
   }
-  if (source.type === 'gif') {
+  if (source.type === 'gif' || source.type === 'image') {
     return (
       <img
         src={source.src}
         alt={title}
         loading="lazy"
         onError={onError}
-        className="w-full h-full object-contain bg-[#102E27]"
+        className={`w-full h-full object-contain ${
+          source.type === 'image' ? 'bg-white' : 'bg-[#102E27]'
+        }`}
       />
     );
   }

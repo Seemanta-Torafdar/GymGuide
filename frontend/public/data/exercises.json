@@ -20454,8 +20454,8 @@
                     "localMp4VideoPath": "/exercises/seated-barbell-wrist-curl/video.mp4",
                     "hasLocalMp4Video": false,
                     "youtubeUrl": "https://www.youtube.com/watch?v=3VLTzIrnb5g",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/seated-barbell-wrist-curl/image.jpg?v=1",
+                    "videoUrl": "/exercises/seated-barbell-wrist-curl/image.jpg?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -20710,6 +20710,298 @@
                     ]
           },
           {
+                    "id": "ex-cable-wrist-curl",
+                    "slug": "cable-wrist-curl",
+                    "name": "Cable Wrist Curl",
+                    "bodyPart": "Forearms",
+                    "category": "Forearms",
+                    "muscleGroupId": "mg-forearms",
+                    "muscleGroup": {
+                              "id": "mg-forearms",
+                              "slug": "forearms",
+                              "name": "Forearms",
+                              "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                              "bodyRegion": "Arms",
+                              "displayOrder": 6
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "ISOLATION",
+                    "forceType": "Pull",
+                    "targetMusclePart": "Wrist Flexors",
+                    "targetPortion": "Wrist Flexors (Forearm Belly)",
+                    "targetEquipment": "Cable Machine (Low Pulley)",
+                    "description": "An isolation forearm exercise performed using a low-pulley cable attachment to keep continuous tension on the anterior wrist flexors across full wrist flexion and extension.",
+                    "startingPosition": "Attach a straight bar to a low cable pulley, grasp it with an underhand palms-up grip, brace your forearms firmly across your thighs or a flat bench with wrists just past the support edge, and keep light baseline tension on the stack.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "15–20 reps",
+                    "restDuration": "45–60 seconds",
+                    "commonMistakes": [
+                              "Lifting the forearms off the support bench or thighs using the biceps",
+                              "Loading too much stack weight and shortening the bottom stretch or top curl",
+                              "Letting the weight stack drop quickly and clank between repetitions"
+                    ],
+                    "safetyTips": [
+                              "Keep your forearms firmly anchored throughout the set so movement occurs strictly at the wrist joint.",
+                              "Use smooth, light-to-moderate cable resistance and pause cleanly at top flexion to protect wrist tendons."
+                    ],
+                    "movementDifferences": "Provides continuous low-pulley cable tension at both the deep stretched extension and top wrist flexion peak where free-weight wrist curls lose resistance at the top.",
+                    "advantages": [
+                              "Maintains steady resistance through the entire wrist flexion arc",
+                              "Quick pin-loaded weight stack changes make high-rep burnout and drop sets seamless"
+                    ],
+                    "limitations": [
+                              "Focuses strictly on the inner wrist flexors; pair with reverse wrist curls or cable reverse curls for balanced forearm development"
+                    ],
+                    "isPopular": false,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-forearms",
+                                        "slug": "forearms",
+                                        "name": "Forearms",
+                                        "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+                                        "bodySide": "BOTH",
+                                        "svgRegionId": "forearms",
+                                        "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+                                        "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+                                        "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+                                        "muscleGroupId": "mg-forearms",
+                                        "muscleGroup": {
+                                                  "id": "mg-forearms",
+                                                  "slug": "forearms",
+                                                  "name": "Forearms",
+                                                  "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 6
+                                        },
+                                        "activationPercent": 96
+                              }
+                    ],
+                    "secondaryMuscles": [],
+                    "equipment": [
+                              {
+                                        "id": "eq-cable",
+                                        "slug": "cable-machine",
+                                        "name": "Cable Machine",
+                                        "category": "Cables & Pulleys",
+                                        "description": "Adjustable pulley system providing continuous tension throughout the entire range of motion.",
+                                        "exerciseCount": 12
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/cable-wrist-curl/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/cable-wrist-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/cable-wrist-curl/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Underhand Grip & Anchor Forearms",
+                                        "instruction": "Grip the low-pulley straight bar with palms facing upward, brace your forearms steadily on your thighs or bench pad with wrists free past the edge, and suspend the weight stack slightly off rest.",
+                                        "coachingCue": "Palms up, forearms braced, cable suspended.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Curl Wrists Upward Against Cable Tension",
+                                        "instruction": "Flex strictly through the wrists to curl the bar smoothly upward toward your inner forearms while keeping elbows and forearms locked in place.",
+                                        "coachingCue": "Move solely at the wrists; forearms stay glued.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Squeeze Inner Forearm Flexors at Top",
+                                        "instruction": "Pause for 1 deliberate beat at full upward wrist flexion to maximize peak tension across the anterior wrist flexors and inner forearm belly.",
+                                        "coachingCue": "Hold a hard peak squeeze before lowering.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Lower Slowly Into Full Wrist Extension",
+                                        "instruction": "Lower the bar slowly across 2–3 seconds back down into a deep wrist extension stretch without letting the stack plates clank, keeping Wrist Flexors and Forearms continuously engaged.",
+                                        "coachingCue": "Slow controlled stretch without losing cable tension.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
+          },
+          {
+                    "id": "ex-dumbbell-wrist-curl",
+                    "slug": "dumbbell-wrist-curl",
+                    "name": "Dumbbell Wrist Curl",
+                    "bodyPart": "Forearms",
+                    "category": "Forearms",
+                    "muscleGroupId": "mg-forearms",
+                    "muscleGroup": {
+                              "id": "mg-forearms",
+                              "slug": "forearms",
+                              "name": "Forearms",
+                              "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                              "bodyRegion": "Arms",
+                              "displayOrder": 6
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "ISOLATION",
+                    "forceType": "Pull",
+                    "targetMusclePart": "Wrist Flexors",
+                    "targetPortion": "Wrist Flexors (Forearm Belly)",
+                    "targetEquipment": "Dumbbell",
+                    "description": "A focused unilateral or bilateral forearm isolation movement using dumbbells with palms facing up to build wrist flexor strength, grip endurance, and inner forearm thickness.",
+                    "startingPosition": "Sit on a flat bench holding a dumbbell in each hand (or one arm at a time) with a palms-up underhand grip, rest the backs of your forearms firmly across your thighs or the bench pad, and let your wrists extend slightly past your knees or bench edge.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "15–20 reps",
+                    "restDuration": "45–60 seconds",
+                    "commonMistakes": [
+                              "Lifting your forearms off the bench or thighs to pull the weight with the biceps",
+                              "Using excessively heavy dumbbells that force short, jerky partial reps",
+                              "Dropping the hands rapidly into the bottom stretch instead of lowering under control"
+                    ],
+                    "safetyTips": [
+                              "Keep your forearms glued firmly to your thighs or bench pad so only your wrists rotate.",
+                              "Let the dumbbell roll slightly toward your fingertips at the bottom only if your grip stays secure and tendon comfort feels smooth."
+                    ],
+                    "movementDifferences": "Unlike fixed barbell wrist curls, dumbbells let each forearm track along its own natural wrist angle and address side-to-side grip strength imbalances.",
+                    "advantages": [
+                              "Allows natural wrist alignment without forcing hands onto a rigid straight bar",
+                              "Easily performed unilaterally (one arm braced across a bench) for deep mind-muscle focus"
+                    ],
+                    "limitations": [
+                              "Trains only the inner wrist flexors; pair with reverse wrist curls or reverse curls for balanced forearm development"
+                    ],
+                    "isPopular": false,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-forearms",
+                                        "slug": "forearms",
+                                        "name": "Forearms",
+                                        "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+                                        "bodySide": "BOTH",
+                                        "svgRegionId": "forearms",
+                                        "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+                                        "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+                                        "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+                                        "muscleGroupId": "mg-forearms",
+                                        "muscleGroup": {
+                                                  "id": "mg-forearms",
+                                                  "slug": "forearms",
+                                                  "name": "Forearms",
+                                                  "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 6
+                                        },
+                                        "activationPercent": 96
+                              }
+                    ],
+                    "secondaryMuscles": [],
+                    "equipment": [
+                              {
+                                        "id": "eq-dumbbell",
+                                        "slug": "dumbbell",
+                                        "name": "Dumbbell",
+                                        "category": "Free Weights",
+                                        "description": "Handheld independent free weights ideal for correcting left/right imbalances and allowing natural joint paths.",
+                                        "exerciseCount": 20
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/dumbbell-wrist-curl/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/dumbbell-wrist-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/dumbbell-wrist-curl/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Underhand Grip & Anchor Forearms",
+                                        "instruction": "Sit on a flat bench holding dumbbell(s) palms-up, brace the backs of your forearms steadily on your thighs or bench pad, and let your wrists hang freely just beyond the edge.",
+                                        "coachingCue": "Palms up, forearms braced, wrists free to flex.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Curl Wrists Upward Under Control",
+                                        "instruction": "Open your hands slightly to let the dumbbell lower into a comfortable stretch, then curl your fingers and flex strictly through your wrists upward toward your inner forearms.",
+                                        "coachingCue": "Flex only through the wrists; keep forearms flat.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Squeeze Forearm Flexors at Top Flexion",
+                                        "instruction": "Hold peak wrist flexion for 1 deliberate beat at the top of the arc to drive maximum contraction across the anterior wrist flexors and inner forearm belly.",
+                                        "coachingCue": "Hard top squeeze before lowering.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Lower Slowly Back Into Full Wrist Stretch",
+                                        "instruction": "Uncurl the wrists smoothly across 2–3 seconds back down into full wrist extension while keeping Wrist Flexors and Forearms continuously engaged.",
+                                        "coachingCue": "Slow controlled eccentric into full extension.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
+          },
+          {
                     "id": "ex-reverse-barbell-wrist-curl",
                     "slug": "reverse-barbell-wrist-curl",
                     "name": "Reverse Barbell Wrist Curl",
@@ -20796,10 +21088,10 @@
                               "/images/exercises/reverse-barbell-wrist-curl/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/reverse-barbell-wrist-curl/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=FW7URAaC-vE",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/reverse-barbell-wrist-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/reverse-barbell-wrist-curl/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -21208,8 +21500,8 @@
                     "localMp4VideoPath": "/exercises/heavy-farmers-walk/video.mp4",
                     "hasLocalMp4Video": false,
                     "youtubeUrl": "https://www.youtube.com/watch?v=Fkzk_RqlYig",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/heavy-farmers-walk/video.mp4?v=1",
+                    "videoUrl": "/exercises/heavy-farmers-walk/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -21822,6 +22114,342 @@
                                         "updatedAt": "2026-11-30T00:00:00.000Z"
                               }
                     ]
+          },
+          {
+                    "id": "ex-cable-reverse-curl",
+                    "slug": "cable-reverse-curl",
+                    "name": "Cable Reverse Curl",
+                    "bodyPart": "Forearms",
+                    "category": "Forearms",
+                    "muscleGroupId": "mg-forearms",
+                    "muscleGroup": {
+                              "id": "mg-forearms",
+                              "slug": "forearms",
+                              "name": "Forearms",
+                              "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                              "bodyRegion": "Arms",
+                              "displayOrder": 6
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "ISOLATION",
+                    "forceType": "Pull",
+                    "targetMusclePart": "Brachioradialis & Wrist Extensors",
+                    "targetPortion": "Brachioradialis",
+                    "targetEquipment": "Cable Machine (Straight / EZ Attachment)",
+                    "description": "A pronated (overhand-grip) low-pulley curl that maintains continuous cable tension across the brachioradialis, wrist extensors, and brachialis throughout the entire range of elbow flexion.",
+                    "startingPosition": "Attach a straight or EZ cable bar to a low pulley, grip shoulder-width with palms facing down toward the floor (pronated overhand grip), step back one foot so the stack suspends lightly off rest, and pin elbows cleanly beside your waist.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "12–15 reps",
+                    "restDuration": "60 seconds",
+                    "commonMistakes": [
+                              "Curling wrists upward into flexion or allowing knuckles to sag downward instead of holding flat neutral wrists",
+                              "Flaring elbows far forward or leaning torso backward to sling heavy weight upward",
+                              "Dropping the handle quickly so the weight plates slam between repetitions"
+                    ],
+                    "safetyTips": [
+                              "Use a thumbless overhand grip or keep thumbs wrapped cleanly with flat wrists so wrist extensors work isometrically alongside the brachioradialis.",
+                              "Keep elbows anchored tightly beside your ribs throughout both lifting and lowering."
+                    ],
+                    "movementDifferences": "Provides steady low-pulley cable resistance in the bottom stretched position and top squeeze where free-bar gravity resistance fluctuates.",
+                    "advantages": [
+                              "Constant cable tension builds thick outer forearms and brachialis rapidly",
+                              "Low-to-moderate weight control minimizes elbow or wrist tendon strain"
+                    ],
+                    "limitations": [
+                              "Requires keeping knuckles strictly level as forearms tire"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-forearms",
+                                        "slug": "forearms",
+                                        "name": "Forearms",
+                                        "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+                                        "bodySide": "BOTH",
+                                        "svgRegionId": "forearms",
+                                        "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+                                        "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+                                        "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+                                        "muscleGroupId": "mg-forearms",
+                                        "muscleGroup": {
+                                                  "id": "mg-forearms",
+                                                  "slug": "forearms",
+                                                  "name": "Forearms",
+                                                  "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 6
+                                        },
+                                        "activationPercent": 94
+                              }
+                    ],
+                    "secondaryMuscles": [
+                              {
+                                        "id": "m-biceps",
+                                        "slug": "biceps",
+                                        "name": "Biceps",
+                                        "scientificName": "Biceps Brachii (Long & Short Heads) & Brachialis",
+                                        "bodySide": "FRONT",
+                                        "svgRegionId": "biceps",
+                                        "shortDescription": "Two-headed muscle on the front of the upper arm flanked by the deep brachialis that pushes the bicep peak upward.",
+                                        "anatomicalFunction": "Flexes the elbow joint and supinates the forearm (rotates palm upward).",
+                                        "trainingTip": "Avoid swinging your torso; keep elbows pinned or slightly behind the torso (incline curls) for maximum long-head stretch.",
+                                        "muscleGroupId": "mg-biceps",
+                                        "muscleGroup": {
+                                                  "id": "mg-biceps",
+                                                  "slug": "biceps",
+                                                  "name": "Biceps",
+                                                  "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 4
+                                        },
+                                        "activationPercent": 75
+                              }
+                    ],
+                    "equipment": [
+                              {
+                                        "id": "eq-cable",
+                                        "slug": "cable-machine",
+                                        "name": "Cable Machine",
+                                        "category": "Cables & Pulleys",
+                                        "description": "Adjustable pulley system providing continuous tension throughout the entire range of motion.",
+                                        "exerciseCount": 12
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/cable-reverse-curl/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/cable-reverse-curl/video.mp4?v=2",
+                    "videoUrl": "/exercises/cable-reverse-curl/video.mp4?v=2",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Overhand Grip & Pin Elbows at Sides",
+                                        "instruction": "Grasp the cable bar with palms facing down (overhand), step slightly back to load tension into the stack, keep wrists flat, and tuck elbows cleanly by your ribs.",
+                                        "coachingCue": "Palms down, flat wrists, elbows tucked.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Curl Pronated Bar Smoothly Upward",
+                                        "instruction": "Pull your forearms up along a clean arc while holding knuckles level with forearms and keeping upper arms locked beside your torso.",
+                                        "coachingCue": "Lift knuckles level with your forearms.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Squeeze Forearm Brachioradialis at Upper Chest",
+                                        "instruction": "Pause for 1 full beat near front-shoulder height without letting wrists bend backward, feeling intense peak contraction across the outer forearm and brachioradialis.",
+                                        "coachingCue": "Hold peak tension cleanly with neutral wrists.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Lower Slowly Against Constant Cable Tension",
+                                        "instruction": "Lower the attachment slowly across 2–3 seconds back down toward full extension without clanking the weight plates, engaging Forearms, Brachioradialis, and Biceps.",
+                                        "coachingCue": "Slow, controlled descent keeping cable suspended.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
+          },
+          {
+                    "id": "ex-reverse-curl",
+                    "slug": "reverse-curl",
+                    "name": "Reverse Curl",
+                    "bodyPart": "Forearms",
+                    "category": "Forearms",
+                    "muscleGroupId": "mg-forearms",
+                    "muscleGroup": {
+                              "id": "mg-forearms",
+                              "slug": "forearms",
+                              "name": "Forearms",
+                              "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                              "bodyRegion": "Arms",
+                              "displayOrder": 6
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "ISOLATION",
+                    "forceType": "Pull",
+                    "targetMusclePart": "Brachioradialis & Wrist Extensors",
+                    "targetPortion": "Brachioradialis",
+                    "targetEquipment": "Barbell",
+                    "description": "A standing overhand-grip (pronated) barbell curl emphasizing the brachioradialis on the upper outer forearm, along with the wrist extensors and deep brachialis.",
+                    "startingPosition": "Stand upright holding a straight barbell at shoulder width with a pronated (palms facing down) overhand grip, stand tall with braced core and soft knees, and tuck your elbows cleanly by your sides.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "10–15 reps",
+                    "restDuration": "60 seconds",
+                    "commonMistakes": [
+                              "Curling the wrists upward or letting the knuckles drop instead of holding flat neutral wrists",
+                              "Swinging the torso backward or flaring elbows forward to heave heavy weight",
+                              "Dropping the bar rapidly without controlling the lowering eccentric phase"
+                    ],
+                    "safetyTips": [
+                              "Choose a light-to-moderate barbell load and keep wrists aligned flat with your forearms throughout every rep.",
+                              "Keep upper arms anchored beside your ribs so elbow flexion drives the entire movement."
+                    ],
+                    "movementDifferences": "Pronating the grip shifts tension away from the biceps brachii peak onto the brachioradialis, wrist extensors, and underlying brachialis compared with standard supinated curls.",
+                    "advantages": [
+                              "Builds thick upper-forearm mass and overall arm balance",
+                              "Strengthens grip endurance and elbow-joint stability for heavy pulling lifts"
+                    ],
+                    "limitations": [
+                              "Requires significantly lighter weight than standard underhand barbell curls"
+                    ],
+                    "isPopular": false,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-forearms",
+                                        "slug": "forearms",
+                                        "name": "Forearms",
+                                        "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+                                        "bodySide": "BOTH",
+                                        "svgRegionId": "forearms",
+                                        "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+                                        "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+                                        "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+                                        "muscleGroupId": "mg-forearms",
+                                        "muscleGroup": {
+                                                  "id": "mg-forearms",
+                                                  "slug": "forearms",
+                                                  "name": "Forearms",
+                                                  "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 6
+                                        },
+                                        "activationPercent": 94
+                              }
+                    ],
+                    "secondaryMuscles": [
+                              {
+                                        "id": "m-biceps",
+                                        "slug": "biceps",
+                                        "name": "Biceps",
+                                        "scientificName": "Biceps Brachii (Long & Short Heads) & Brachialis",
+                                        "bodySide": "FRONT",
+                                        "svgRegionId": "biceps",
+                                        "shortDescription": "Two-headed muscle on the front of the upper arm flanked by the deep brachialis that pushes the bicep peak upward.",
+                                        "anatomicalFunction": "Flexes the elbow joint and supinates the forearm (rotates palm upward).",
+                                        "trainingTip": "Avoid swinging your torso; keep elbows pinned or slightly behind the torso (incline curls) for maximum long-head stretch.",
+                                        "muscleGroupId": "mg-biceps",
+                                        "muscleGroup": {
+                                                  "id": "mg-biceps",
+                                                  "slug": "biceps",
+                                                  "name": "Biceps",
+                                                  "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 4
+                                        },
+                                        "activationPercent": 75
+                              }
+                    ],
+                    "equipment": [
+                              {
+                                        "id": "eq-barbell",
+                                        "slug": "barbell",
+                                        "name": "Barbell",
+                                        "category": "Free Weights",
+                                        "description": "Standard 20kg (45lb) Olympic bar enabling maximal bilateral progressive overload across compound lifts.",
+                                        "exerciseCount": 14
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/reverse-curl/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/reverse-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/reverse-curl/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Overhand Grip & Pin Elbows at Sides",
+                                        "instruction": "Stand tall holding the barbell shoulder-width with palms facing down (pronated grip), keep wrists flat in line with your forearms, and pin elbows cleanly beside your waist.",
+                                        "coachingCue": "Palms down, flat wrists, elbows tucked.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Curl Overhand Bar Along Clean Arc",
+                                        "instruction": "Curl the barbell smoothly upward by flexing only at the elbows while holding your knuckles level and keeping upper arms stationary beside your torso.",
+                                        "coachingCue": "Drive knuckles upward with stationary upper arms.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Squeeze Brachioradialis at Upper Chest",
+                                        "instruction": "Pause briefly near upper-chest height without letting your wrists collapse downward, feeling peak tension across the upper outer forearm and brachialis.",
+                                        "coachingCue": "Hold top squeeze with flat neutral wrists.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Lower Barbell Slowly Back to Thighs",
+                                        "instruction": "Lower the barbell under control across 2–3 seconds back down to full arm extension just in front of your thighs, engaging Forearms, Brachioradialis, and Biceps.",
+                                        "coachingCue": "Slow, controlled descent back to extension.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
           },
           {
                     "id": "ex-hanging-leg-raise",

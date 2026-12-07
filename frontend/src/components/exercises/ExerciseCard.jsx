@@ -23,6 +23,10 @@ import {
   getChestSubRegionLabel,
 } from '../../utils/formatters';
 import { useGymGuide } from '../../context/GymGuideContext';
+import {
+  isDirectVideoUrl,
+  isDirectImageUrl,
+} from '../../utils/movementKinematics';
 
 function getDifficultyVisualMeta(difficulty = 'BEGINNER') {
   const upper = String(difficulty || 'BEGINNER').toUpperCase();
@@ -102,10 +106,8 @@ export function ExerciseCard({
 
   const cardImageUrl = !cardImgFailed ? getExerciseCardImage(exercise.slug) : null;
   const directVideoSrc = exercise.videoUrl || exercise.mediaUrl || '';
-  const hasDirectMp4 =
-    !videoFailed &&
-    typeof directVideoSrc === 'string' &&
-    /\.(mp4|webm|mov)(\?.*)?$/i.test(directVideoSrc);
+  const hasDirectMp4 = !videoFailed && isDirectVideoUrl(directVideoSrc);
+  const hasDirectImage = !videoFailed && isDirectImageUrl(directVideoSrc);
 
   const youtubeHref =
     exercise.youtubeUrl ||
@@ -170,6 +172,16 @@ export function ExerciseCard({
               preload="metadata"
               onError={() => setVideoFailed(true)}
               className="w-full h-full object-contain block pointer-events-none select-none"
+            />
+          ) : hasDirectImage ? (
+            <img
+              src={directVideoSrc}
+              alt={exercise.name}
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              onError={() => setVideoFailed(true)}
+              className="w-full h-full object-contain bg-white block pointer-events-none select-none"
             />
           ) : cardImageUrl ? (
             <img

@@ -4,6 +4,22 @@
 // equipment setups, 3D model overlays, and rep phase labels.
 // ============================================================================
 
+export function isDirectVideoUrl(rawUrl) {
+  return (
+    typeof rawUrl === 'string' &&
+    /\.(mp4|webm|mov)(\?.*)?$/i.test(rawUrl.trim())
+  );
+}
+
+export function isDirectImageUrl(rawUrl) {
+  if (typeof rawUrl !== 'string') return false;
+  const clean = rawUrl.trim();
+  return (
+    /\.(gif|jpe?g|png|webp|avif)(\?.*)?$/i.test(clean) ||
+    /^data:image\//i.test(clean)
+  );
+}
+
 export function parseVideoSource(rawUrl) {
   if (!rawUrl || typeof rawUrl !== 'string') return null;
   const url = rawUrl.trim();
@@ -28,9 +44,16 @@ export function parseVideoSource(rawUrl) {
     };
   }
 
-  if (url.toLowerCase().endsWith('.gif') || url.toLowerCase().startsWith('data:image/gif')) {
+  if (/\.gif(\?.*)?$/i.test(url) || /^data:image\/gif/i.test(url)) {
     return {
       type: 'gif',
+      src: url,
+    };
+  }
+
+  if (isDirectImageUrl(url)) {
+    return {
+      type: 'image',
       src: url,
     };
   }

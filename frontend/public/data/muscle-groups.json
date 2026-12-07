@@ -211,8 +211,8 @@
                                         },
                                         "stats": {
                                                   "primaryExerciseCount": 12,
-                                                  "secondaryExerciseCount": 14,
-                                                  "totalExerciseCount": 26
+                                                  "secondaryExerciseCount": 16,
+                                                  "totalExerciseCount": 28
                                         }
                               }
                     ],
@@ -282,13 +282,13 @@
                                                   "displayOrder": 6
                                         },
                                         "stats": {
-                                                  "primaryExerciseCount": 7,
+                                                  "primaryExerciseCount": 11,
                                                   "secondaryExerciseCount": 20,
-                                                  "totalExerciseCount": 27
+                                                  "totalExerciseCount": 31
                                         }
                               }
                     ],
-                    "exerciseCount": 4
+                    "exerciseCount": 8
           },
           {
                     "id": "mg-abs",
