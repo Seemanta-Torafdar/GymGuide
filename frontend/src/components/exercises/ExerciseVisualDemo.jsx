@@ -17,7 +17,6 @@ import {
 export const UPLOADED_SINGLE_IMAGE_EXERCISES = {
   'high-to-low-cable-fly': '/images/exercises/high-to-low-cable-fly/four-step-grid.webp?v=74',
   'low-to-high-cable-fly': '/images/exercises/low-to-high-cable-fly/four-step-grid.webp?v=74',
-  'cable-chest-fly': '/images/exercises/cable-chest-fly/four-step-grid.webp?v=74',
   'cable-crossover': '/images/exercises/cable-crossover/four-step-grid.webp?v=74',
   'standing-cable-chest-press':
     '/images/exercises/standing-cable-chest-press/four-step-grid.webp?v=74',

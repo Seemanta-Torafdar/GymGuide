@@ -1,5 +1,5 @@
 /**
- * Complete 74-exercise catalog grouped serially by the 10 GymGuide body parts.
+ * Complete 77-exercise catalog grouped serially by the 10 GymGuide body parts.
  * Every slug matches an existing record in the backend /exercises database.
  */
 export const EXERCISE_DIRECTORY_GROUPS = [
@@ -10,7 +10,6 @@ export const EXERCISE_DIRECTORY_GROUPS = [
     exercises: [
       { equipment: 'Cable', targetPortion: 'Lower Chest', name: 'High-to-Low Cable Fly', slug: 'high-to-low-cable-fly' },
       { equipment: 'Cable', targetPortion: 'Upper Chest', name: 'Low-to-High Cable Fly', slug: 'low-to-high-cable-fly' },
-      { equipment: 'Cable', targetPortion: 'Middle Chest', name: 'Cable Chest Fly', slug: 'cable-chest-fly' },
       { equipment: 'Cable', targetPortion: 'Middle & Inner Chest', name: 'Cable Crossover', slug: 'cable-crossover' },
       { equipment: 'Cable', targetPortion: 'Middle Chest', name: 'Standing Cable Chest Press', slug: 'standing-cable-chest-press' },
       { equipment: 'Machine', targetPortion: 'Upper Chest', name: 'Incline Chest Press Machine', slug: 'incline-chest-press-machine' },
@@ -37,11 +36,14 @@ export const EXERCISE_DIRECTORY_GROUPS = [
     bodyPart: 'Shoulders',
     exercises: [
       { equipment: 'Machine', targetPortion: 'Rear Delt', name: 'Reverse Pec Deck Rear Delt Fly', slug: 'reverse-pec-deck-rear-delt-fly' },
+      { equipment: 'Cable', targetPortion: 'Rear Delt', name: 'Cable Rear Delt Fly', slug: 'cable-rear-delt-fly' },
       { equipment: 'Dumbbells', targetPortion: 'Front Delt', name: 'Front Dumbbell Raise', slug: 'front-dumbbell-raise' },
       { equipment: 'Dumbbells', targetPortion: 'Side (Lateral) Delt', name: 'Dumbbell Lateral Raise', slug: 'dumbbell-lateral-raise' },
+      { equipment: 'Cable', targetPortion: 'Side (Lateral) Delt', name: 'Cable Lateral Raise', slug: 'cable-lateral-raise' },
       { equipment: 'Dumbbells', targetPortion: 'Front & Side Delts', name: 'Arnold Press', slug: 'arnold-press' },
       { equipment: 'Dumbbells', targetPortion: 'Front & Side Delts', name: 'Seated Dumbbell Shoulder Press', slug: 'seated-dumbbell-shoulder-press' },
       { equipment: 'Barbell', targetPortion: 'Front & Side Delts', name: 'Overhead Barbell Press', slug: 'overhead-barbell-press' },
+      { equipment: 'Barbell', targetPortion: 'Side Delts & Upper Traps', name: 'Upright Row', slug: 'upright-row' },
     ],
   },
   {
@@ -57,6 +59,7 @@ export const EXERCISE_DIRECTORY_GROUPS = [
       { equipment: 'Machine (Plate-Loaded T-Bar)', targetPortion: 'Mid/Upper Traps, Rhomboids & Lats', name: 'Chest-Supported T-Bar Row', slug: 'chest-supported-t-bar-row' },
       { equipment: 'Dumbbells', targetPortion: 'Lower Lats', name: 'Single-Arm Dumbbell Row', slug: 'single-arm-dumbbell-row' },
       { equipment: 'Barbell', targetPortion: 'Lower Lats & Mid/Lower Traps', name: 'Barbell Bent-Over Row', slug: 'barbell-bent-over-row' },
+      { equipment: 'Barbell (T-Bar / Landmine)', targetPortion: 'Lower Lats & Mid-Back Density', name: 'T-Bar Row', slug: 't-bar-row' },
       { equipment: 'Barbell', targetPortion: 'Lower Back, Glutes & Hamstrings', name: 'Conventional Deadlift', slug: 'conventional-deadlift' },
       { equipment: 'Bodyweight (Hyperextension Bench)', targetPortion: 'Lower Back (Erector Spinae)', name: 'Back Extension', slug: 'back-extension' },
       { equipment: 'Bodyweight (Pull-Up Bar)', targetPortion: 'Upper Lats', name: 'Pull-Up', slug: 'pull-up' },

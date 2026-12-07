@@ -45,8 +45,14 @@ export function getEquipmentDisplayLabel(slugOrName = '') {
   const clean = String(slugOrName).toLowerCase();
   if (clean.includes('dumbbell')) return 'Dumbbells';
   if (clean.includes('barbell')) return 'Barbell';
+  if (clean.includes('ez-curl') || clean.includes('ez curl')) return 'EZ-Curl Bar';
+  if (clean.includes('pull-up') || clean.includes('pullup')) return 'Pull-Up Bar';
   if (clean.includes('cable')) return 'Cable';
+  if (clean.includes('smith')) return 'Smith Machine';
   if (clean.includes('machine')) return 'Machine';
+  if (clean.includes('kettlebell')) return 'Kettlebell';
+  if (clean.includes('ab-wheel') || clean.includes('ab wheel')) return 'Ab Wheel';
+  if (clean.includes('bench')) return 'Bench';
   if (clean.includes('bodyweight') || clean.includes('dip')) return 'Bodyweight';
   return slugOrName || 'Bodyweight';
 }

@@ -3,7 +3,7 @@
   "generatedAt": "2026-11-30T07:51:25.975Z",
   "catalogueCapacity": "129+ exercises supported",
   "counts": {
-    "exercises": 74,
+    "exercises": 77,
     "muscles": 15,
     "muscleGroups": 10,
     "equipment": 12,
@@ -1184,370 +1184,6 @@
           "targetMusclePart": "Upper Chest",
           "streamUrl": "/images/exercises/incline-dumbbell-bench-press/step-04-return-muscle.webp?v=4",
           "signedUrl": "/images/exercises/incline-dumbbell-bench-press/step-04-return-muscle.webp?v=4",
-          "updatedAt": "2026-11-30T00:00:00.000Z"
-        }
-      ]
-    },
-    {
-      "id": "ex-cable-chest-fly",
-      "slug": "cable-chest-fly",
-      "name": "Cable Chest Fly",
-      "bodyPart": "Chest",
-      "category": "Chest",
-      "muscleGroupId": "mg-chest",
-      "muscleGroup": {
-        "id": "mg-chest",
-        "slug": "chest",
-        "name": "Chest",
-        "description": "Pushing powerhouse of the upper torso responsible for horizontal pressing, arm adduction, and shoulder stability.",
-        "bodyRegion": "Upper Body",
-        "displayOrder": 1
-      },
-      "difficulty": "BEGINNER",
-      "exerciseType": "ISOLATION",
-      "forceType": "Push",
-      "targetMusclePart": "Middle Chest",
-      "targetPortion": "Middle Chest",
-      "targetEquipment": "Cable",
-      "description": "A constant-tension chest isolation movement that trains the pectorals through full horizontal adduction from deep stretch to peak squeeze.",
-      "startingPosition": "Set dual cable pulleys at chest height. Grab both D-handles, step forward into a staggered stance for balance, and open your arms wide with a soft 15-degree bend in the elbows.",
-      "recommendedSets": "3 sets",
-      "recommendedReps": "12–15 reps",
-      "restDuration": "60 seconds",
-      "commonMistakes": [
-        "Bending and straightening the elbows excessively, turning the fly into a cable press",
-        "Letting the cables yank the elbows too far behind the torso at the bottom",
-        "Rounding the shoulders forward as the hands meet in front"
-      ],
-      "safetyTips": [
-        "Use a split staggered foot stance so your lower back does not absorb the backward pull of the cables.",
-        "Maintain the exact same slight bend in your elbows from start to finish."
-      ],
-      "movementDifferences": "Unlike dumbbell flyes where gravity loses tension at the top, cables pull outward continuously even when hands meet.",
-      "advantages": [
-        "Unmatched constant tension on the inner and mid chest at full contraction",
-        "Zero triceps involvement, allowing pure pectoral isolation"
-      ],
-      "limitations": [
-        "Requires a dual-stack cable crossover station",
-        "Not suited for heavy low-rep strength loading"
-      ],
-      "isPopular": true,
-      "primaryMuscles": [
-        {
-          "id": "m-chest",
-          "slug": "chest",
-          "name": "Chest (Pectoralis Major)",
-          "scientificName": "Pectoralis Major & Pectoralis Minor",
-          "bodySide": "FRONT",
-          "svgRegionId": "chest",
-          "shortDescription": "Thick fan-shaped muscle covering the upper anterior ribcage, divided into clavicular (upper), sternocostal (mid), and abdominal (lower) heads.",
-          "anatomicalFunction": "Horizontal adduction, internal rotation, and flexion of the humerus during pressing and fly movements.",
-          "trainingTip": "Combine flat horizontal presses with 30-degree incline movements and full-stretch flyes to develop all pectoral fibers.",
-          "muscleGroupId": "mg-chest",
-          "muscleGroup": {
-            "id": "mg-chest",
-            "slug": "chest",
-            "name": "Chest",
-            "description": "Pushing powerhouse of the upper torso responsible for horizontal pressing, arm adduction, and shoulder stability.",
-            "bodyRegion": "Upper Body",
-            "displayOrder": 1
-          },
-          "activationPercent": 96
-        }
-      ],
-      "secondaryMuscles": [
-        {
-          "id": "m-front-deltoids",
-          "slug": "front-deltoids",
-          "name": "Front Deltoids",
-          "scientificName": "Anterior & Lateral Deltoideus",
-          "bodySide": "FRONT",
-          "svgRegionId": "front-deltoids",
-          "shortDescription": "Front and outer caps of the shoulder joint that give width to the upper torso and drive overhead and forward elevation.",
-          "anatomicalFunction": "Shoulder flexion (raising the arm forward) and shoulder abduction (raising the arm out to the side).",
-          "trainingTip": "Use controlled overhead presses for strength and strict lateral raises with slight forward scapular plane lean for width.",
-          "muscleGroupId": "mg-shoulders",
-          "muscleGroup": {
-            "id": "mg-shoulders",
-            "slug": "shoulders",
-            "name": "Shoulders",
-            "description": "Multi-directional deltoid complex enabling overhead pressing, arm elevation, and 360-degree glenohumeral stability.",
-            "bodyRegion": "Upper Body",
-            "displayOrder": 3
-          },
-          "activationPercent": 45
-        }
-      ],
-      "equipment": [
-        {
-          "id": "eq-cable",
-          "slug": "cable-machine",
-          "name": "Cable Machine",
-          "category": "Cables & Pulleys",
-          "description": "Adjustable pulley system providing continuous tension throughout the entire range of motion."
-        }
-      ],
-      "fourStepImagePaths": [
-        "/images/exercises/cable-chest-fly/step-01-starting.webp?v=4",
-        "/images/exercises/cable-chest-fly/step-02-movement.webp?v=4",
-        "/images/exercises/cable-chest-fly/step-03-contraction.webp?v=4",
-        "/images/exercises/cable-chest-fly/step-04-return-muscle.webp?v=4"
-      ],
-      "localMp4VideoPath": "/exercises/cable-chest-fly/video.mp4",
-      "hasLocalMp4Video": false,
-      "youtubeUrl": "https://www.youtube.com/watch?v=Iwe6AmxVf7o",
-      "mediaUrl": null,
-      "videoUrl": null,
-      "sideVideoUrl": null,
-      "videoNotes": null,
-      "hasCustomVideo": false,
-      "videoUpdatedAt": null,
-      "instructions": [
-        {
-          "stepNumber": 1,
-          "stageRole": "Starting Position",
-          "title": "Staggered Base",
-          "instruction": "Stand centered between the pulleys, step one foot forward, and open arms to a slight stretch with chest elevated. Set dual cable pulleys at chest height.",
-          "coachingCue": "Soften your elbows and lock that angle.",
-          "phaseProgress": 0.06,
-          "imageUrl": "/images/exercises/cable-chest-fly/step-01-starting.webp?v=4",
-          "imageSource": "minio",
-          "objectKey": "exercises/cable-chest-fly/step-01-starting.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000
-        },
-        {
-          "stepNumber": 2,
-          "stageRole": "Movement / Execution",
-          "title": "Execute Movement: Sweep Hands Together",
-          "instruction": "Initiate smooth pressing mechanics with Cable Machine while maintaining steady torso alignment. Bring your hands together in a wide hugging arc in front of your sternum and hold the squeeze for 1 second.",
-          "coachingCue": "Imagine hugging a wide barrel.",
-          "phaseProgress": 0.52,
-          "imageUrl": "/images/exercises/cable-chest-fly/step-02-movement.webp?v=4",
-          "imageSource": "minio",
-          "objectKey": "exercises/cable-chest-fly/step-02-movement.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000
-        },
-        {
-          "stepNumber": 3,
-          "stageRole": "Peak Contraction",
-          "title": "Peak Contraction: Chest (Pectoralis Major)",
-          "instruction": "Hold the full contracted end-range position of Cable Chest Fly for 1 full second so the Chest (Pectoralis Major) reach maximum fiber recruitment without swinging or losing brace.",
-          "coachingCue": "Squeeze Chest (Pectoralis Major) hard at peak end-range.",
-          "phaseProgress": 0.98,
-          "imageUrl": "/images/exercises/cable-chest-fly/step-03-contraction.webp?v=4",
-          "imageSource": "minio",
-          "objectKey": "exercises/cable-chest-fly/step-03-contraction.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000
-        },
-        {
-          "stepNumber": 4,
-          "stageRole": "Controlled Return & Muscle Activation",
-          "title": "Controlled Return",
-          "instruction": "Slowly allow your arms to open back out until your elbows align with your torso. Inhale smoothly as you guide Cable Machine back to start, engaging primary Chest (Pectoralis Major) alongside secondary Front Deltoids.",
-          "coachingCue": "Keep shoulders down away from ears.",
-          "phaseProgress": 0.24,
-          "imageUrl": "/images/exercises/cable-chest-fly/step-04-return-muscle.webp?v=4",
-          "imageSource": "minio",
-          "objectKey": "exercises/cable-chest-fly/step-04-return-muscle.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000
-        }
-      ],
-      "stepImages": [
-        {
-          "stepNumber": 1,
-          "stageRole": "Starting Position",
-          "title": "Staggered Base",
-          "instruction": "Stand centered between the pulleys, step one foot forward, and open arms to a slight stretch with chest elevated. Set dual cable pulleys at chest height.",
-          "coachingCue": "Soften your elbows and lock that angle.",
-          "phaseProgress": 0.06,
-          "imageUrl": "/images/exercises/cable-chest-fly/step-01-starting.webp?v=4",
-          "imageSource": "minio",
-          "objectKey": "exercises/cable-chest-fly/step-01-starting.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000
-        },
-        {
-          "stepNumber": 2,
-          "stageRole": "Movement / Execution",
-          "title": "Execute Movement: Sweep Hands Together",
-          "instruction": "Initiate smooth pressing mechanics with Cable Machine while maintaining steady torso alignment. Bring your hands together in a wide hugging arc in front of your sternum and hold the squeeze for 1 second.",
-          "coachingCue": "Imagine hugging a wide barrel.",
-          "phaseProgress": 0.52,
-          "imageUrl": "/images/exercises/cable-chest-fly/step-02-movement.webp?v=4",
-          "imageSource": "minio",
-          "objectKey": "exercises/cable-chest-fly/step-02-movement.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000
-        },
-        {
-          "stepNumber": 3,
-          "stageRole": "Peak Contraction",
-          "title": "Peak Contraction: Chest (Pectoralis Major)",
-          "instruction": "Hold the full contracted end-range position of Cable Chest Fly for 1 full second so the Chest (Pectoralis Major) reach maximum fiber recruitment without swinging or losing brace.",
-          "coachingCue": "Squeeze Chest (Pectoralis Major) hard at peak end-range.",
-          "phaseProgress": 0.98,
-          "imageUrl": "/images/exercises/cable-chest-fly/step-03-contraction.webp?v=4",
-          "imageSource": "minio",
-          "objectKey": "exercises/cable-chest-fly/step-03-contraction.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000
-        },
-        {
-          "stepNumber": 4,
-          "stageRole": "Controlled Return & Muscle Activation",
-          "title": "Controlled Return",
-          "instruction": "Slowly allow your arms to open back out until your elbows align with your torso. Inhale smoothly as you guide Cable Machine back to start, engaging primary Chest (Pectoralis Major) alongside secondary Front Deltoids.",
-          "coachingCue": "Keep shoulders down away from ears.",
-          "phaseProgress": 0.24,
-          "imageUrl": "/images/exercises/cable-chest-fly/step-04-return-muscle.webp?v=4",
-          "imageSource": "minio",
-          "objectKey": "exercises/cable-chest-fly/step-04-return-muscle.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000
-        }
-      ],
-      "instructionImages": {
-        "1": {
-          "id": "static-img-cable-chest-fly-step-1",
-          "exerciseId": "ex-cable-chest-fly",
-          "mediaType": "IMAGE",
-          "stepNumber": 1,
-          "angle": "front",
-          "objectKey": "exercises/cable-chest-fly/step-01-starting.webp",
-          "originalFilename": "step-01-starting.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000,
-          "width": 1280,
-          "height": 720,
-          "targetMusclePart": "Middle Chest",
-          "streamUrl": "/images/exercises/cable-chest-fly/step-01-starting.webp?v=4",
-          "signedUrl": "/images/exercises/cable-chest-fly/step-01-starting.webp?v=4",
-          "updatedAt": "2026-11-30T00:00:00.000Z"
-        },
-        "2": {
-          "id": "static-img-cable-chest-fly-step-2",
-          "exerciseId": "ex-cable-chest-fly",
-          "mediaType": "IMAGE",
-          "stepNumber": 2,
-          "angle": "front",
-          "objectKey": "exercises/cable-chest-fly/step-02-movement.webp",
-          "originalFilename": "step-02-movement.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000,
-          "width": 1280,
-          "height": 720,
-          "targetMusclePart": "Middle Chest",
-          "streamUrl": "/images/exercises/cable-chest-fly/step-02-movement.webp?v=4",
-          "signedUrl": "/images/exercises/cable-chest-fly/step-02-movement.webp?v=4",
-          "updatedAt": "2026-11-30T00:00:00.000Z"
-        },
-        "3": {
-          "id": "static-img-cable-chest-fly-step-3",
-          "exerciseId": "ex-cable-chest-fly",
-          "mediaType": "IMAGE",
-          "stepNumber": 3,
-          "angle": "front",
-          "objectKey": "exercises/cable-chest-fly/step-03-contraction.webp",
-          "originalFilename": "step-03-contraction.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000,
-          "width": 1280,
-          "height": 720,
-          "targetMusclePart": "Middle Chest",
-          "streamUrl": "/images/exercises/cable-chest-fly/step-03-contraction.webp?v=4",
-          "signedUrl": "/images/exercises/cable-chest-fly/step-03-contraction.webp?v=4",
-          "updatedAt": "2026-11-30T00:00:00.000Z"
-        },
-        "4": {
-          "id": "static-img-cable-chest-fly-step-4",
-          "exerciseId": "ex-cable-chest-fly",
-          "mediaType": "IMAGE",
-          "stepNumber": 4,
-          "angle": "front",
-          "objectKey": "exercises/cable-chest-fly/step-04-return-muscle.webp",
-          "originalFilename": "step-04-return-muscle.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000,
-          "width": 1280,
-          "height": 720,
-          "targetMusclePart": "Middle Chest",
-          "streamUrl": "/images/exercises/cable-chest-fly/step-04-return-muscle.webp?v=4",
-          "signedUrl": "/images/exercises/cable-chest-fly/step-04-return-muscle.webp?v=4",
-          "updatedAt": "2026-11-30T00:00:00.000Z"
-        }
-      },
-      "mediaItems": [
-        {
-          "id": "static-img-cable-chest-fly-step-1",
-          "exerciseId": "ex-cable-chest-fly",
-          "mediaType": "IMAGE",
-          "stepNumber": 1,
-          "angle": "front",
-          "objectKey": "exercises/cable-chest-fly/step-01-starting.webp",
-          "originalFilename": "step-01-starting.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000,
-          "width": 1280,
-          "height": 720,
-          "targetMusclePart": "Middle Chest",
-          "streamUrl": "/images/exercises/cable-chest-fly/step-01-starting.webp?v=4",
-          "signedUrl": "/images/exercises/cable-chest-fly/step-01-starting.webp?v=4",
-          "updatedAt": "2026-11-30T00:00:00.000Z"
-        },
-        {
-          "id": "static-img-cable-chest-fly-step-2",
-          "exerciseId": "ex-cable-chest-fly",
-          "mediaType": "IMAGE",
-          "stepNumber": 2,
-          "angle": "front",
-          "objectKey": "exercises/cable-chest-fly/step-02-movement.webp",
-          "originalFilename": "step-02-movement.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000,
-          "width": 1280,
-          "height": 720,
-          "targetMusclePart": "Middle Chest",
-          "streamUrl": "/images/exercises/cable-chest-fly/step-02-movement.webp?v=4",
-          "signedUrl": "/images/exercises/cable-chest-fly/step-02-movement.webp?v=4",
-          "updatedAt": "2026-11-30T00:00:00.000Z"
-        },
-        {
-          "id": "static-img-cable-chest-fly-step-3",
-          "exerciseId": "ex-cable-chest-fly",
-          "mediaType": "IMAGE",
-          "stepNumber": 3,
-          "angle": "front",
-          "objectKey": "exercises/cable-chest-fly/step-03-contraction.webp",
-          "originalFilename": "step-03-contraction.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000,
-          "width": 1280,
-          "height": 720,
-          "targetMusclePart": "Middle Chest",
-          "streamUrl": "/images/exercises/cable-chest-fly/step-03-contraction.webp?v=4",
-          "signedUrl": "/images/exercises/cable-chest-fly/step-03-contraction.webp?v=4",
-          "updatedAt": "2026-11-30T00:00:00.000Z"
-        },
-        {
-          "id": "static-img-cable-chest-fly-step-4",
-          "exerciseId": "ex-cable-chest-fly",
-          "mediaType": "IMAGE",
-          "stepNumber": 4,
-          "angle": "front",
-          "objectKey": "exercises/cable-chest-fly/step-04-return-muscle.webp",
-          "originalFilename": "step-04-return-muscle.webp",
-          "mimeType": "image/webp",
-          "fileSize": 64000,
-          "width": 1280,
-          "height": 720,
-          "targetMusclePart": "Middle Chest",
-          "streamUrl": "/images/exercises/cable-chest-fly/step-04-return-muscle.webp?v=4",
-          "signedUrl": "/images/exercises/cable-chest-fly/step-04-return-muscle.webp?v=4",
           "updatedAt": "2026-11-30T00:00:00.000Z"
         }
       ]
@@ -9811,6 +9447,237 @@
       ]
     },
     {
+      "id": "ex-t-bar-row",
+      "slug": "t-bar-row",
+      "name": "T-Bar Row",
+      "bodyPart": "Back",
+      "category": "Back",
+      "muscleGroupId": "mg-back",
+      "muscleGroup": {
+        "id": "mg-back",
+        "slug": "back",
+        "name": "Back",
+        "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+        "bodyRegion": "Upper Body",
+        "displayOrder": 2
+      },
+      "difficulty": "INTERMEDIATE",
+      "exerciseType": "COMPOUND",
+      "forceType": "Pull",
+      "targetMusclePart": "Mid/Lower Traps, Lats & Rhomboids",
+      "targetPortion": "Lower Lats & Mid-Back Density",
+      "targetEquipment": "Barbell (T-Bar / Landmine)",
+      "description": "A classic heavy compound horizontal pull performed by straddling an anchored barbell or landmine lever with a V-handle attachment to build thick middle traps, rhomboids, and lower lat density.",
+      "startingPosition": "Stand straddling the bar with feet shoulder-width apart, hinge your hips back to roughly a 45° torso angle with knees softly bent, maintain a tight neutral spine, and grip the V-bar handle cleanly underneath the loaded sleeve.",
+      "recommendedSets": "3–4 sets",
+      "recommendedReps": "8–10 reps",
+      "restDuration": "90–120 seconds",
+      "commonMistakes": [
+        "Standing nearly upright so the movement turns into a heavy shrug rather than a full horizontal row",
+        "Rounding the lumbar spine instead of locking your hip hinge in firmly before pulling",
+        "Using excessive body heave and momentum while dropping the bar back down"
+      ],
+      "safetyTips": [
+        "Keep your chest proud, lower back braced neutral, and use 10–15kg (25lb) plates rather than oversized 20kg plates when deeper ROM is desired.",
+        "Keep the torso angle steady and initiate each pull by driving your elbows behind your ribcage."
+      ],
+      "movementDifferences": "Anchors one end of the barbell in a fixed pivot, stabilizing the bar path laterally so you can safely overload mid-back rows heavier than free barbell rows.",
+      "advantages": [
+        "Unmatched center-back thickness and close-grip pulling leverage",
+        "Fixed landmine pivot feels more stable than a floating free barbell"
+      ],
+      "limitations": [
+        "Requires hip-hinge and lower-back isometric stamina throughout the set"
+      ],
+      "isPopular": true,
+      "primaryMuscles": [
+        {
+          "id": "m-latissimus-dorsi",
+          "slug": "latissimus-dorsi",
+          "name": "Latissimus Dorsi",
+          "scientificName": "Latissimus Dorsi & Teres Major",
+          "bodySide": "BACK",
+          "svgRegionId": "latissimus-dorsi",
+          "shortDescription": "Broadest muscle of the back (\"lats\") creating the classic V-taper silhouette from under the armpits to the lower spine.",
+          "anatomicalFunction": "Shoulder adduction, extension, and internal rotation (pulling the upper arm down and back toward the hip).",
+          "trainingTip": "Think about driving your elbows down toward your front pockets rather than pulling with your hands and biceps.",
+          "muscleGroupId": "mg-back",
+          "muscleGroup": {
+            "id": "mg-back",
+            "slug": "back",
+            "name": "Back",
+            "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 2
+          },
+          "activationPercent": 92
+        },
+        {
+          "id": "m-trapezius",
+          "slug": "trapezius",
+          "name": "Trapezius",
+          "scientificName": "Musculus Trapezius (Superior, Middle & Inferior Fibers) & Rhomboids",
+          "bodySide": "BACK",
+          "svgRegionId": "trapezius",
+          "shortDescription": "Large kite-shaped upper- and mid-back muscle extending from the base of the skull to the mid-thoracic spine and clavicles.",
+          "anatomicalFunction": "Scapular elevation (shrugging), retraction (pinching shoulder blades), and upward rotation.",
+          "trainingTip": "Train horizontal rows and face pulls for middle/lower traps in addition to deadlifts and shrugs for upper traps.",
+          "muscleGroupId": "mg-back",
+          "muscleGroup": {
+            "id": "mg-back",
+            "slug": "back",
+            "name": "Back",
+            "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 2
+          },
+          "activationPercent": 90
+        }
+      ],
+      "secondaryMuscles": [
+        {
+          "id": "m-lower-back",
+          "slug": "lower-back",
+          "name": "Lower Back (Erector Spinae)",
+          "scientificName": "Erector Spinae (Iliocostalis, Longissimus, Spinalis) & Multifidus",
+          "bodySide": "BACK",
+          "svgRegionId": "lower-back",
+          "shortDescription": "Twin muscular columns running parallel to the lumbar spine that hold the torso upright and protect the vertebrae.",
+          "anatomicalFunction": "Spinal extension and isometric anti-flexion stabilization during hinges, squats, and rows.",
+          "trainingTip": "Always brace your 360-degree core before hinging; let your hips move backward while keeping your lumbar spine neutral.",
+          "muscleGroupId": "mg-back",
+          "muscleGroup": {
+            "id": "mg-back",
+            "slug": "back",
+            "name": "Back",
+            "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 2
+          },
+          "activationPercent": 70
+        },
+        {
+          "id": "m-rear-deltoids",
+          "slug": "rear-deltoids",
+          "name": "Rear Deltoids",
+          "scientificName": "Posterior Deltoideus, Infraspinatus & Teres Minor",
+          "bodySide": "BACK",
+          "svgRegionId": "rear-deltoids",
+          "shortDescription": "Posterior shoulder fibers and upper rotator cuff muscles essential for balanced 3D shoulders and healthy posture.",
+          "anatomicalFunction": "Horizontal shoulder abduction and external rotation of the upper arm.",
+          "trainingTip": "Use lighter loads with strict elbows-wide horizontal sweeps to avoid letting the larger trapezius take over.",
+          "muscleGroupId": "mg-shoulders",
+          "muscleGroup": {
+            "id": "mg-shoulders",
+            "slug": "shoulders",
+            "name": "Shoulders",
+            "description": "Multi-directional deltoid complex enabling overhead pressing, arm elevation, and 360-degree glenohumeral stability.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 3
+          },
+          "activationPercent": 68
+        },
+        {
+          "id": "m-biceps",
+          "slug": "biceps",
+          "name": "Biceps",
+          "scientificName": "Biceps Brachii (Long & Short Heads) & Brachialis",
+          "bodySide": "FRONT",
+          "svgRegionId": "biceps",
+          "shortDescription": "Two-headed muscle on the front of the upper arm flanked by the deep brachialis that pushes the bicep peak upward.",
+          "anatomicalFunction": "Flexes the elbow joint and supinates the forearm (rotates palm upward).",
+          "trainingTip": "Avoid swinging your torso; keep elbows pinned or slightly behind the torso (incline curls) for maximum long-head stretch.",
+          "muscleGroupId": "mg-biceps",
+          "muscleGroup": {
+            "id": "mg-biceps",
+            "slug": "biceps",
+            "name": "Biceps",
+            "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+            "bodyRegion": "Arms",
+            "displayOrder": 4
+          },
+          "activationPercent": 64
+        }
+      ],
+      "equipment": [
+        {
+          "id": "eq-barbell",
+          "slug": "barbell",
+          "name": "Barbell",
+          "category": "Free Weights",
+          "description": "Standard 20kg (45lb) Olympic bar enabling maximal bilateral progressive overload across compound lifts.",
+          "exerciseCount": 14
+        }
+      ],
+      "fourStepImagePaths": [],
+      "localMp4VideoPath": "/exercises/t-bar-row/video.mp4",
+      "hasLocalMp4Video": true,
+      "youtubeUrl": null,
+      "mediaUrl": "/exercises/t-bar-row/video.mp4?v=1",
+      "videoUrl": "/exercises/t-bar-row/video.mp4?v=1",
+      "sideVideoUrl": null,
+      "videoNotes": null,
+      "hasCustomVideo": false,
+      "videoUpdatedAt": null,
+      "instructions": [
+        {
+          "stepNumber": 1,
+          "stageRole": "Starting Position",
+          "title": "Hinge to 45° & Brace Over V-Handle",
+          "instruction": "Straddle the bar, hinge at the hips while keeping your spine long and neutral, grasp the narrow V-handle below the collar, and lift cleanly off the floor into a stretched hang.",
+          "coachingCue": "Flat lower back, torso locked around 45°.",
+          "phaseProgress": 0.06,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 2,
+          "stageRole": "Movement / Execution",
+          "title": "Pull Elbows Back Along Ribcage",
+          "instruction": "Drive your elbows tightly backward and up toward your lower ribs while holding your hip hinge angle rock-steady without jerking your chest upright.",
+          "coachingCue": "Drive elbows back behind hips without bobbing torso.",
+          "phaseProgress": 0.52,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 3,
+          "stageRole": "Peak Contraction",
+          "title": "Pinch Mid-Back & Touch Lower Chest",
+          "instruction": "Bring the handle cleanly toward your lower sternum until shoulder blades squeeze hard together, holding for 1 full beat across the lats and middle traps.",
+          "coachingCue": "Squeeze shoulder blades cleanly together at the top.",
+          "phaseProgress": 0.98,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 4,
+          "stageRole": "Controlled Return & Muscle Activation",
+          "title": "Lower Under Control Into Scapular Stretch",
+          "instruction": "Extend arms smoothly back down over 2–3 seconds without letting weights slam the floor, keeping tension across Lats, Traps, Lower Back, Rear Delts, and Biceps.",
+          "coachingCue": "Lower slowly into full upper-back protraction.",
+          "phaseProgress": 0.24,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        }
+      ],
+      "stepImages": [],
+      "instructionImages": {},
+      "mediaItems": []
+    },
+    {
       "id": "ex-seated-cable-row",
       "slug": "seated-cable-row",
       "name": "Seated Cable Row",
@@ -11872,8 +11739,8 @@
       "localMp4VideoPath": "/exercises/face-pull/video.mp4",
       "hasLocalMp4Video": false,
       "youtubeUrl": "https://www.youtube.com/watch?v=rep-qVOkqgk",
-      "mediaUrl": null,
-      "videoUrl": null,
+      "mediaUrl": "/exercises/face-pull/video.mp4?v=1",
+      "videoUrl": "/exercises/face-pull/video.mp4?v=1",
       "sideVideoUrl": null,
       "videoNotes": null,
       "hasCustomVideo": false,
@@ -12296,8 +12163,8 @@
       "localMp4VideoPath": "/exercises/overhead-barbell-press/video.mp4",
       "hasLocalMp4Video": false,
       "youtubeUrl": "https://www.youtube.com/watch?v=2yjwXTZQDDI",
-      "mediaUrl": null,
-      "videoUrl": null,
+      "mediaUrl": "/exercises/overhead-barbell-press/video.mp4?v=1",
+      "videoUrl": "/exercises/overhead-barbell-press/video.mp4?v=1",
       "sideVideoUrl": null,
       "videoNotes": null,
       "hasCustomVideo": false,
@@ -12685,8 +12552,8 @@
       "localMp4VideoPath": "/exercises/seated-dumbbell-shoulder-press/video.mp4",
       "hasLocalMp4Video": false,
       "youtubeUrl": "https://www.youtube.com/watch?v=qEwKCR5JCog",
-      "mediaUrl": null,
-      "videoUrl": null,
+      "mediaUrl": "/exercises/seated-dumbbell-shoulder-press/video.mp4?v=1",
+      "videoUrl": "/exercises/seated-dumbbell-shoulder-press/video.mp4?v=1",
       "sideVideoUrl": null,
       "videoNotes": null,
       "hasCustomVideo": false,
@@ -13046,8 +12913,8 @@
       "localMp4VideoPath": "/exercises/dumbbell-lateral-raise/video.mp4",
       "hasLocalMp4Video": false,
       "youtubeUrl": "https://www.youtube.com/watch?v=3VcKaXpzqRo",
-      "mediaUrl": null,
-      "videoUrl": null,
+      "mediaUrl": "/exercises/dumbbell-lateral-raise/video.mp4?v=1",
+      "videoUrl": "/exercises/dumbbell-lateral-raise/video.mp4?v=1",
       "sideVideoUrl": null,
       "videoNotes": null,
       "hasCustomVideo": false,
@@ -13302,6 +13169,174 @@
       ]
     },
     {
+      "id": "ex-cable-lateral-raise",
+      "slug": "cable-lateral-raise",
+      "name": "Cable Lateral Raise",
+      "bodyPart": "Shoulders",
+      "category": "Shoulders",
+      "muscleGroupId": "mg-shoulders",
+      "muscleGroup": {
+        "id": "mg-shoulders",
+        "slug": "shoulders",
+        "name": "Shoulders",
+        "description": "Multi-directional deltoid complex enabling overhead pressing, arm elevation, and 360-degree glenohumeral stability.",
+        "bodyRegion": "Upper Body",
+        "displayOrder": 3
+      },
+      "difficulty": "BEGINNER",
+      "exerciseType": "ISOLATION",
+      "forceType": "Push",
+      "targetMusclePart": "Side (Lateral) Delt",
+      "targetPortion": "Side (Lateral) Delt",
+      "targetEquipment": "Cable Machine",
+      "description": "A single-arm or behind-the-back cable abduction raise that maintains smooth, continuous tension across the lateral deltoid right from the bottom stretched position.",
+      "startingPosition": "Set a low cable pulley near ankle or wrist height, stand sideways to the column gripping the D-handle with your outer hand (cable running cleanly across the front or behind your thighs), keep a soft bend in the elbow, and brace your core tall.",
+      "recommendedSets": "3 sets",
+      "recommendedReps": "12–15 reps",
+      "restDuration": "60 seconds",
+      "commonMistakes": [
+        "Shrugging the upper trapezius up toward the ear instead of sweeping the arm out wide",
+        "Leaning away violently or swinging the torso to bounce the handle upward",
+        "Yanking the wrist higher than the elbow instead of keeping a soft, steady elbow lead"
+      ],
+      "safetyTips": [
+        "Keep the shoulder blade depressed slightly down and away from your neck throughout each sweep.",
+        "Think about pushing the handle diagonally outward toward the wall rather than straight upward."
+      ],
+      "movementDifferences": "Unlike dumbbells that offer zero tension at the side, the angled cable line loads the side deltoid hardest in the stretched bottom half of the arc.",
+      "advantages": [
+        "Constant cable tension through both the initial stretch and the top sweep",
+        "Easily adjusted pulley height matches individual shoulder comfort"
+      ],
+      "limitations": [
+        "Requires unilateral alternation per arm unless performed on dual cable stacks"
+      ],
+      "isPopular": true,
+      "primaryMuscles": [
+        {
+          "id": "m-front-deltoids",
+          "slug": "front-deltoids",
+          "name": "Front Deltoids",
+          "scientificName": "Anterior & Lateral Deltoideus",
+          "bodySide": "FRONT",
+          "svgRegionId": "front-deltoids",
+          "shortDescription": "Front and outer caps of the shoulder joint that give width to the upper torso and drive overhead and forward elevation.",
+          "anatomicalFunction": "Shoulder flexion (raising the arm forward) and shoulder abduction (raising the arm out to the side).",
+          "trainingTip": "Use controlled overhead presses for strength and strict lateral raises with slight forward scapular plane lean for width.",
+          "muscleGroupId": "mg-shoulders",
+          "muscleGroup": {
+            "id": "mg-shoulders",
+            "slug": "shoulders",
+            "name": "Shoulders",
+            "description": "Multi-directional deltoid complex enabling overhead pressing, arm elevation, and 360-degree glenohumeral stability.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 3
+          },
+          "activationPercent": 95
+        }
+      ],
+      "secondaryMuscles": [
+        {
+          "id": "m-trapezius",
+          "slug": "trapezius",
+          "name": "Trapezius",
+          "scientificName": "Musculus Trapezius (Superior, Middle & Inferior Fibers) & Rhomboids",
+          "bodySide": "BACK",
+          "svgRegionId": "trapezius",
+          "shortDescription": "Large kite-shaped upper- and mid-back muscle extending from the base of the skull to the mid-thoracic spine and clavicles.",
+          "anatomicalFunction": "Scapular elevation (shrugging), retraction (pinching shoulder blades), and upward rotation.",
+          "trainingTip": "Train horizontal rows and face pulls for middle/lower traps in addition to deadlifts and shrugs for upper traps.",
+          "muscleGroupId": "mg-back",
+          "muscleGroup": {
+            "id": "mg-back",
+            "slug": "back",
+            "name": "Back",
+            "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 2
+          },
+          "activationPercent": 50
+        }
+      ],
+      "equipment": [
+        {
+          "id": "eq-cable",
+          "slug": "cable-machine",
+          "name": "Cable Machine",
+          "category": "Cables & Pulleys",
+          "description": "Adjustable pulley system providing continuous tension throughout the entire range of motion.",
+          "exerciseCount": 12
+        }
+      ],
+      "fourStepImagePaths": [],
+      "localMp4VideoPath": "/exercises/cable-lateral-raise/video.mp4",
+      "hasLocalMp4Video": true,
+      "youtubeUrl": null,
+      "mediaUrl": "/exercises/cable-lateral-raise/video.mp4?v=1",
+      "videoUrl": "/exercises/cable-lateral-raise/video.mp4?v=1",
+      "sideVideoUrl": null,
+      "videoNotes": null,
+      "hasCustomVideo": false,
+      "videoUpdatedAt": null,
+      "instructions": [
+        {
+          "stepNumber": 1,
+          "stageRole": "Starting Position",
+          "title": "Stand Sideways & Take Tension in Bottom Stretch",
+          "instruction": "Step slightly away from the low pulley stack so the weight plate lifts off the stack before you begin, keeping your arm softly bent across your front or hip and your chest tall.",
+          "coachingCue": "Plate hovered off stack, ribs tucked, soft elbow.",
+          "phaseProgress": 0.06,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 2,
+          "stageRole": "Movement / Execution",
+          "title": "Sweep Arm Out Along Scapular Plane",
+          "instruction": "Raise your working arm outward in a wide arc slightly angled in front of your torso while keeping your shoulders down and torso upright.",
+          "coachingCue": "Reach toward the opposite wall cleanly.",
+          "phaseProgress": 0.52,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 3,
+          "stageRole": "Peak Contraction",
+          "title": "Hold Shoulder Height Without Shrugging",
+          "instruction": "Sweep smoothly until your upper arm reaches horizontal shoulder level, holding for 1 full beat with palm facing downward to maximize lateral deltoid recruitment.",
+          "coachingCue": "Stop at shoulder height, keep traps relaxed.",
+          "phaseProgress": 0.98,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 4,
+          "stageRole": "Controlled Return & Muscle Activation",
+          "title": "Lower Slowly Across Body Against Cable Pull",
+          "instruction": "Resist the cable smoothly back down across a 2–3 second eccentric count without letting the weight stack touch down, sustaining continuous load across the Deltoids and Traps.",
+          "coachingCue": "Resist every inch back to the stretch.",
+          "phaseProgress": 0.24,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        }
+      ],
+      "stepImages": [],
+      "instructionImages": {},
+      "mediaItems": []
+    },
+    {
       "id": "ex-front-dumbbell-raise",
       "slug": "front-dumbbell-raise",
       "name": "Front Dumbbell Raise",
@@ -13406,8 +13441,8 @@
       "localMp4VideoPath": "/exercises/front-dumbbell-raise/video.mp4",
       "hasLocalMp4Video": false,
       "youtubeUrl": "https://www.youtube.com/watch?v=-t7fuZ0KhDA",
-      "mediaUrl": null,
-      "videoUrl": null,
+      "mediaUrl": "/exercises/front-dumbbell-raise/video.mp4?v=1",
+      "videoUrl": "/exercises/front-dumbbell-raise/video.mp4?v=1",
       "sideVideoUrl": null,
       "videoNotes": null,
       "hasCustomVideo": false,
@@ -13767,8 +13802,8 @@
       "localMp4VideoPath": "/exercises/reverse-pec-deck-rear-delt-fly/video.mp4",
       "hasLocalMp4Video": false,
       "youtubeUrl": "https://www.youtube.com/watch?v=5YK4bgzXDp0",
-      "mediaUrl": null,
-      "videoUrl": null,
+      "mediaUrl": "/exercises/reverse-pec-deck-rear-delt-fly/video.mp4?v=1",
+      "videoUrl": "/exercises/reverse-pec-deck-rear-delt-fly/video.mp4?v=1",
       "sideVideoUrl": null,
       "videoNotes": null,
       "hasCustomVideo": false,
@@ -14023,6 +14058,174 @@
       ]
     },
     {
+      "id": "ex-cable-rear-delt-fly",
+      "slug": "cable-rear-delt-fly",
+      "name": "Cable Rear Delt Fly",
+      "bodyPart": "Shoulders",
+      "category": "Shoulders",
+      "muscleGroupId": "mg-shoulders",
+      "muscleGroup": {
+        "id": "mg-shoulders",
+        "slug": "shoulders",
+        "name": "Shoulders",
+        "description": "Multi-directional deltoid complex enabling overhead pressing, arm elevation, and 360-degree glenohumeral stability.",
+        "bodyRegion": "Upper Body",
+        "displayOrder": 3
+      },
+      "difficulty": "BEGINNER",
+      "exerciseType": "ISOLATION",
+      "forceType": "Pull",
+      "targetMusclePart": "Rear Delt",
+      "targetPortion": "Rear Delt (Posterior Deltoid)",
+      "targetEquipment": "Cable Machine (Cross-Cable)",
+      "description": "A smooth horizontal abduction fly performed using crossed high or shoulder-height cables to keep uninterrupted tension across the posterior deltoids through the entire reverse arc.",
+      "startingPosition": "Set dual cable pulleys at chest to upper-chest height without handles (or grip left cable with right hand and right cable with left hand), step back 1–2 steps until cables cross lightly in front of you with slight elbow bend, chest lifted tall.",
+      "recommendedSets": "3 sets",
+      "recommendedReps": "12–15 reps",
+      "restDuration": "60 seconds",
+      "commonMistakes": [
+        "Squeezing the shoulder blades forcefully together too early so middle traps steal tension from rear delts",
+        "Bending and extending the elbows into a tricep kickback instead of sweeping stiff soft arms outward",
+        "Leaning backward aggressively to heave heavy cable stacks open"
+      ],
+      "safetyTips": [
+        "Think about sweeping your knuckles wide outward toward opposite walls rather than pulling your elbows back behind your ribs.",
+        "Keep a stable 15° elbow bend locked throughout the entire arc."
+      ],
+      "movementDifferences": "Matched cable lines deliver crisp resistance right at the bottom cross-body stretch as well as the fully open rear-delt peak contraction.",
+      "advantages": [
+        "Seamless constant tension with zero dead spots in either the stretched or shortened range",
+        "Crossed cable angles align naturally with posterior deltoid fiber direction"
+      ],
+      "limitations": [
+        "Requires access to a dual pulley cable crossover station"
+      ],
+      "isPopular": true,
+      "primaryMuscles": [
+        {
+          "id": "m-rear-deltoids",
+          "slug": "rear-deltoids",
+          "name": "Rear Deltoids",
+          "scientificName": "Posterior Deltoideus, Infraspinatus & Teres Minor",
+          "bodySide": "BACK",
+          "svgRegionId": "rear-deltoids",
+          "shortDescription": "Posterior shoulder fibers and upper rotator cuff muscles essential for balanced 3D shoulders and healthy posture.",
+          "anatomicalFunction": "Horizontal shoulder abduction and external rotation of the upper arm.",
+          "trainingTip": "Use lighter loads with strict elbows-wide horizontal sweeps to avoid letting the larger trapezius take over.",
+          "muscleGroupId": "mg-shoulders",
+          "muscleGroup": {
+            "id": "mg-shoulders",
+            "slug": "shoulders",
+            "name": "Shoulders",
+            "description": "Multi-directional deltoid complex enabling overhead pressing, arm elevation, and 360-degree glenohumeral stability.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 3
+          },
+          "activationPercent": 95
+        }
+      ],
+      "secondaryMuscles": [
+        {
+          "id": "m-trapezius",
+          "slug": "trapezius",
+          "name": "Trapezius",
+          "scientificName": "Musculus Trapezius (Superior, Middle & Inferior Fibers) & Rhomboids",
+          "bodySide": "BACK",
+          "svgRegionId": "trapezius",
+          "shortDescription": "Large kite-shaped upper- and mid-back muscle extending from the base of the skull to the mid-thoracic spine and clavicles.",
+          "anatomicalFunction": "Scapular elevation (shrugging), retraction (pinching shoulder blades), and upward rotation.",
+          "trainingTip": "Train horizontal rows and face pulls for middle/lower traps in addition to deadlifts and shrugs for upper traps.",
+          "muscleGroupId": "mg-back",
+          "muscleGroup": {
+            "id": "mg-back",
+            "slug": "back",
+            "name": "Back",
+            "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 2
+          },
+          "activationPercent": 65
+        }
+      ],
+      "equipment": [
+        {
+          "id": "eq-cable",
+          "slug": "cable-machine",
+          "name": "Cable Machine",
+          "category": "Cables & Pulleys",
+          "description": "Adjustable pulley system providing continuous tension throughout the entire range of motion.",
+          "exerciseCount": 12
+        }
+      ],
+      "fourStepImagePaths": [],
+      "localMp4VideoPath": "/exercises/cable-rear-delt-fly/video.mp4",
+      "hasLocalMp4Video": true,
+      "youtubeUrl": null,
+      "mediaUrl": "/exercises/cable-rear-delt-fly/video.mp4?v=1",
+      "videoUrl": "/exercises/cable-rear-delt-fly/video.mp4?v=1",
+      "sideVideoUrl": null,
+      "videoNotes": null,
+      "hasCustomVideo": false,
+      "videoUpdatedAt": null,
+      "instructions": [
+        {
+          "stepNumber": 1,
+          "stageRole": "Starting Position",
+          "title": "Cross Cables & Stretch Posterior Delts",
+          "instruction": "Cross your hands in front of your upper chest grasping the opposite cable balls or ends, keep soft fixed elbows, and step back until the stacks gently suspend under stretch.",
+          "coachingCue": "Cables crossed, chest upright, soft fixed elbows.",
+          "phaseProgress": 0.06,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 2,
+          "stageRole": "Movement / Execution",
+          "title": "Sweep Hands Wide Back & Slightly Out",
+          "instruction": "Lead with the backs of your hands to sweep your arms wide outward along a slightly downward-to-level rear-delt line while keeping your shoulder blades quiet.",
+          "coachingCue": "Sweep wide toward opposite walls, avoid hard scap pinch.",
+          "phaseProgress": 0.52,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 3,
+          "stageRole": "Peak Contraction",
+          "title": "Hold Arms Wide in Plane of Scapula",
+          "instruction": "Pause for 1 full beat once your hands align beside your torso at rear-delt peak tension without letting elbows drop or torso rock backward.",
+          "coachingCue": "Stop beside torso and feel rear delts lock tight.",
+          "phaseProgress": 0.98,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 4,
+          "stageRole": "Controlled Return & Muscle Activation",
+          "title": "Guide Cables Forward Under Tension",
+          "instruction": "Return hands smoothly across the front over a slow 2–3 second eccentric count without touching the weight plates, keeping continuous tension on Rear Delts and Mid Traps.",
+          "coachingCue": "Slow, controlled return back into crossed stretch.",
+          "phaseProgress": 0.24,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        }
+      ],
+      "stepImages": [],
+      "instructionImages": {},
+      "mediaItems": []
+    },
+    {
       "id": "ex-arnold-press",
       "slug": "arnold-press",
       "name": "Arnold Press",
@@ -14155,8 +14358,8 @@
       "localMp4VideoPath": "/exercises/arnold-press/video.mp4",
       "hasLocalMp4Video": false,
       "youtubeUrl": "https://www.youtube.com/watch?v=6Z15_WdXmVw",
-      "mediaUrl": null,
-      "videoUrl": null,
+      "mediaUrl": "/exercises/arnold-press/video.mp4?v=1",
+      "videoUrl": "/exercises/arnold-press/video.mp4?v=1",
       "sideVideoUrl": null,
       "videoNotes": null,
       "hasCustomVideo": false,
@@ -14409,6 +14612,216 @@
           "updatedAt": "2026-11-30T00:00:00.000Z"
         }
       ]
+    },
+    {
+      "id": "ex-upright-row",
+      "slug": "upright-row",
+      "name": "Upright Row",
+      "bodyPart": "Shoulders",
+      "category": "Shoulders",
+      "muscleGroupId": "mg-shoulders",
+      "muscleGroup": {
+        "id": "mg-shoulders",
+        "slug": "shoulders",
+        "name": "Shoulders",
+        "description": "Multi-directional deltoid complex enabling overhead pressing, arm elevation, and 360-degree glenohumeral stability.",
+        "bodyRegion": "Upper Body",
+        "displayOrder": 3
+      },
+      "difficulty": "INTERMEDIATE",
+      "exerciseType": "COMPOUND",
+      "forceType": "Pull",
+      "targetMusclePart": "Side Delts & Upper Traps",
+      "targetPortion": "Side Delts & Upper Traps",
+      "targetEquipment": "Barbell",
+      "description": "A compound vertical pull performed with a shoulder-width barbell grip that elevates the elbows out and up to build lateral deltoid width and upper trapezius thickness.",
+      "startingPosition": "Stand tall with feet hip-width apart holding a barbell with an overhand shoulder-width (or slightly wider) grip resting in front of your upper thighs, chest lifted and core braced.",
+      "recommendedSets": "3 sets",
+      "recommendedReps": "10–12 reps",
+      "restDuration": "90 seconds",
+      "commonMistakes": [
+        "Taking an overly narrow hands-touching grip that forces excessive shoulder internal rotation at the top",
+        "Pulling the bar all the way to your chin above shoulder line, pinching the subacromial space",
+        "Hinging forward or jerking the hips upward to swing heavy barbell loads"
+      ],
+      "safetyTips": [
+        "Use a grip slightly outside hip or shoulder width and stop pulling when upper arms reach roughly parallel to the floor.",
+        "Lead upward with your elbows moving outward rather than curling your wrists sharply backward."
+      ],
+      "movementDifferences": "Trains side delts alongside upper traps in a compound bilateral vertical pull capable of heavier progression than single-joint raises.",
+      "advantages": [
+        "Simultaneously targets lateral deltoids and upper traps in one efficient pull",
+        "Easy shoulder-width grip adjustment lowers impingement stress"
+      ],
+      "limitations": [
+        "Narrow grips or excessively high pulls can irritate sensitive shoulders"
+      ],
+      "isPopular": true,
+      "primaryMuscles": [
+        {
+          "id": "m-front-deltoids",
+          "slug": "front-deltoids",
+          "name": "Front Deltoids",
+          "scientificName": "Anterior & Lateral Deltoideus",
+          "bodySide": "FRONT",
+          "svgRegionId": "front-deltoids",
+          "shortDescription": "Front and outer caps of the shoulder joint that give width to the upper torso and drive overhead and forward elevation.",
+          "anatomicalFunction": "Shoulder flexion (raising the arm forward) and shoulder abduction (raising the arm out to the side).",
+          "trainingTip": "Use controlled overhead presses for strength and strict lateral raises with slight forward scapular plane lean for width.",
+          "muscleGroupId": "mg-shoulders",
+          "muscleGroup": {
+            "id": "mg-shoulders",
+            "slug": "shoulders",
+            "name": "Shoulders",
+            "description": "Multi-directional deltoid complex enabling overhead pressing, arm elevation, and 360-degree glenohumeral stability.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 3
+          },
+          "activationPercent": 92
+        }
+      ],
+      "secondaryMuscles": [
+        {
+          "id": "m-trapezius",
+          "slug": "trapezius",
+          "name": "Trapezius",
+          "scientificName": "Musculus Trapezius (Superior, Middle & Inferior Fibers) & Rhomboids",
+          "bodySide": "BACK",
+          "svgRegionId": "trapezius",
+          "shortDescription": "Large kite-shaped upper- and mid-back muscle extending from the base of the skull to the mid-thoracic spine and clavicles.",
+          "anatomicalFunction": "Scapular elevation (shrugging), retraction (pinching shoulder blades), and upward rotation.",
+          "trainingTip": "Train horizontal rows and face pulls for middle/lower traps in addition to deadlifts and shrugs for upper traps.",
+          "muscleGroupId": "mg-back",
+          "muscleGroup": {
+            "id": "mg-back",
+            "slug": "back",
+            "name": "Back",
+            "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 2
+          },
+          "activationPercent": 86
+        },
+        {
+          "id": "m-biceps",
+          "slug": "biceps",
+          "name": "Biceps",
+          "scientificName": "Biceps Brachii (Long & Short Heads) & Brachialis",
+          "bodySide": "FRONT",
+          "svgRegionId": "biceps",
+          "shortDescription": "Two-headed muscle on the front of the upper arm flanked by the deep brachialis that pushes the bicep peak upward.",
+          "anatomicalFunction": "Flexes the elbow joint and supinates the forearm (rotates palm upward).",
+          "trainingTip": "Avoid swinging your torso; keep elbows pinned or slightly behind the torso (incline curls) for maximum long-head stretch.",
+          "muscleGroupId": "mg-biceps",
+          "muscleGroup": {
+            "id": "mg-biceps",
+            "slug": "biceps",
+            "name": "Biceps",
+            "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+            "bodyRegion": "Arms",
+            "displayOrder": 4
+          },
+          "activationPercent": 58
+        },
+        {
+          "id": "m-forearms",
+          "slug": "forearms",
+          "name": "Forearms",
+          "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+          "bodySide": "BOTH",
+          "svgRegionId": "forearms",
+          "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+          "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+          "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+          "muscleGroupId": "mg-forearms",
+          "muscleGroup": {
+            "id": "mg-forearms",
+            "slug": "forearms",
+            "name": "Forearms",
+            "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+            "bodyRegion": "Arms",
+            "displayOrder": 6
+          },
+          "activationPercent": 52
+        }
+      ],
+      "equipment": [
+        {
+          "id": "eq-barbell",
+          "slug": "barbell",
+          "name": "Barbell",
+          "category": "Free Weights",
+          "description": "Standard 20kg (45lb) Olympic bar enabling maximal bilateral progressive overload across compound lifts.",
+          "exerciseCount": 14
+        }
+      ],
+      "fourStepImagePaths": [],
+      "localMp4VideoPath": "/exercises/upright-row/video.mp4",
+      "hasLocalMp4Video": true,
+      "youtubeUrl": null,
+      "mediaUrl": "/exercises/upright-row/video.mp4?v=1",
+      "videoUrl": "/exercises/upright-row/video.mp4?v=1",
+      "sideVideoUrl": null,
+      "videoNotes": null,
+      "hasCustomVideo": false,
+      "videoUpdatedAt": null,
+      "instructions": [
+        {
+          "stepNumber": 1,
+          "stageRole": "Starting Position",
+          "title": "Shoulder-Width Grip & Tall Posture",
+          "instruction": "Hold the barbell just outside shoulder width against your front thighs with relaxed shoulders, neutral wrists, and a tight athletic brace.",
+          "coachingCue": "Shoulder-width grip keeps shoulders roomy.",
+          "phaseProgress": 0.06,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 2,
+          "stageRole": "Movement / Execution",
+          "title": "Flare & Lift Elbows Smoothly Upward",
+          "instruction": "Drive your elbows upward and outward while keeping the barbell traveling close along the front of your torso without leaning back.",
+          "coachingCue": "Elbows lead higher than forearms, bar stays close.",
+          "phaseProgress": 0.52,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 3,
+          "stageRole": "Peak Contraction",
+          "title": "Pause at Lower-Chest / Parallel Arm Height",
+          "instruction": "Stop smoothly when your elbows reach shoulder level (bar near mid-to-upper chest) and squeeze the side delts and upper traps for 1 beat.",
+          "coachingCue": "Stop at shoulder height, elbows out wide.",
+          "phaseProgress": 0.98,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 4,
+          "stageRole": "Controlled Return & Muscle Activation",
+          "title": "Lower Slowly Back to Thighs",
+          "instruction": "Guide the barbell downward over 2–3 seconds under full muscular control until arms straighten cleanly, keeping tension across the Deltoids, Traps, Biceps, and Forearms.",
+          "coachingCue": "Smooth 2–3 second descent back down.",
+          "phaseProgress": 0.24,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        }
+      ],
+      "stepImages": [],
+      "instructionImages": {},
+      "mediaItems": []
     },
     {
       "id": "ex-barbell-bicep-curl",
@@ -27577,9 +27990,9 @@
         "displayOrder": 1
       },
       "stats": {
-        "primaryExerciseCount": 21,
+        "primaryExerciseCount": 20,
         "secondaryExerciseCount": 4,
-        "totalExerciseCount": 25
+        "totalExerciseCount": 24
       }
     },
     {
@@ -27602,9 +28015,9 @@
         "displayOrder": 3
       },
       "stats": {
-        "primaryExerciseCount": 5,
-        "secondaryExerciseCount": 24,
-        "totalExerciseCount": 29
+        "primaryExerciseCount": 7,
+        "secondaryExerciseCount": 23,
+        "totalExerciseCount": 30
       }
     },
     {
@@ -27628,8 +28041,8 @@
       },
       "stats": {
         "primaryExerciseCount": 5,
-        "secondaryExerciseCount": 12,
-        "totalExerciseCount": 17
+        "secondaryExerciseCount": 14,
+        "totalExerciseCount": 19
       }
     },
     {
@@ -27653,8 +28066,8 @@
       },
       "stats": {
         "primaryExerciseCount": 5,
-        "secondaryExerciseCount": 13,
-        "totalExerciseCount": 18
+        "secondaryExerciseCount": 14,
+        "totalExerciseCount": 19
       }
     },
     {
@@ -27777,9 +28190,9 @@
         "displayOrder": 2
       },
       "stats": {
-        "primaryExerciseCount": 5,
-        "secondaryExerciseCount": 14,
-        "totalExerciseCount": 19
+        "primaryExerciseCount": 6,
+        "secondaryExerciseCount": 17,
+        "totalExerciseCount": 23
       }
     },
     {
@@ -27802,9 +28215,9 @@
         "displayOrder": 2
       },
       "stats": {
-        "primaryExerciseCount": 9,
+        "primaryExerciseCount": 10,
         "secondaryExerciseCount": 2,
-        "totalExerciseCount": 11
+        "totalExerciseCount": 12
       }
     },
     {
@@ -27827,9 +28240,9 @@
         "displayOrder": 3
       },
       "stats": {
-        "primaryExerciseCount": 2,
-        "secondaryExerciseCount": 7,
-        "totalExerciseCount": 9
+        "primaryExerciseCount": 3,
+        "secondaryExerciseCount": 8,
+        "totalExerciseCount": 11
       }
     },
     {
@@ -27878,8 +28291,8 @@
       },
       "stats": {
         "primaryExerciseCount": 2,
-        "secondaryExerciseCount": 5,
-        "totalExerciseCount": 7
+        "secondaryExerciseCount": 6,
+        "totalExerciseCount": 8
       }
     },
     {
@@ -27962,13 +28375,13 @@
             "displayOrder": 1
           },
           "stats": {
-            "primaryExerciseCount": 21,
+            "primaryExerciseCount": 20,
             "secondaryExerciseCount": 4,
-            "totalExerciseCount": 25
+            "totalExerciseCount": 24
           }
         }
       ],
-      "exerciseCount": 21
+      "exerciseCount": 20
     },
     {
       "id": "mg-back",
@@ -27998,9 +28411,9 @@
             "displayOrder": 2
           },
           "stats": {
-            "primaryExerciseCount": 5,
-            "secondaryExerciseCount": 14,
-            "totalExerciseCount": 19
+            "primaryExerciseCount": 6,
+            "secondaryExerciseCount": 17,
+            "totalExerciseCount": 23
           }
         },
         {
@@ -28023,9 +28436,9 @@
             "displayOrder": 2
           },
           "stats": {
-            "primaryExerciseCount": 9,
+            "primaryExerciseCount": 10,
             "secondaryExerciseCount": 2,
-            "totalExerciseCount": 11
+            "totalExerciseCount": 12
           }
         },
         {
@@ -28049,12 +28462,12 @@
           },
           "stats": {
             "primaryExerciseCount": 2,
-            "secondaryExerciseCount": 5,
-            "totalExerciseCount": 7
+            "secondaryExerciseCount": 6,
+            "totalExerciseCount": 8
           }
         }
       ],
-      "exerciseCount": 11
+      "exerciseCount": 12
     },
     {
       "id": "mg-shoulders",
@@ -28084,9 +28497,9 @@
             "displayOrder": 3
           },
           "stats": {
-            "primaryExerciseCount": 5,
-            "secondaryExerciseCount": 24,
-            "totalExerciseCount": 29
+            "primaryExerciseCount": 7,
+            "secondaryExerciseCount": 23,
+            "totalExerciseCount": 30
           }
         },
         {
@@ -28109,13 +28522,13 @@
             "displayOrder": 3
           },
           "stats": {
-            "primaryExerciseCount": 2,
-            "secondaryExerciseCount": 7,
-            "totalExerciseCount": 9
+            "primaryExerciseCount": 3,
+            "secondaryExerciseCount": 8,
+            "totalExerciseCount": 11
           }
         }
       ],
-      "exerciseCount": 7
+      "exerciseCount": 10
     },
     {
       "id": "mg-biceps",
@@ -28146,8 +28559,8 @@
           },
           "stats": {
             "primaryExerciseCount": 5,
-            "secondaryExerciseCount": 12,
-            "totalExerciseCount": 17
+            "secondaryExerciseCount": 14,
+            "totalExerciseCount": 19
           }
         }
       ],
@@ -28218,8 +28631,8 @@
           },
           "stats": {
             "primaryExerciseCount": 5,
-            "secondaryExerciseCount": 13,
-            "totalExerciseCount": 18
+            "secondaryExerciseCount": 14,
+            "totalExerciseCount": 19
           }
         }
       ],
@@ -31384,9 +31797,9 @@
               "restGuidance": "60 seconds",
               "notes": "Constant adduction tension on pecs.",
               "exercise": {
-                "id": "ex-cable-chest-fly",
-                "slug": "cable-chest-fly",
-                "name": "Cable Chest Fly",
+                "id": "ex-cable-crossover",
+                "slug": "cable-crossover",
+                "name": "Cable Crossover",
                 "category": "Chest",
                 "difficulty": "BEGINNER",
                 "exerciseType": "ISOLATION",
@@ -31410,7 +31823,7 @@
                       "bodyRegion": "Upper Body",
                       "displayOrder": 1
                     },
-                    "activationPercent": 96
+                    "activationPercent": 97
                   }
                 ],
                 "equipment": [
@@ -33612,9 +34025,9 @@
               "restGuidance": "60 seconds",
               "notes": "Hold inner-chest squeeze 1 second.",
               "exercise": {
-                "id": "ex-cable-chest-fly",
-                "slug": "cable-chest-fly",
-                "name": "Cable Chest Fly",
+                "id": "ex-cable-crossover",
+                "slug": "cable-crossover",
+                "name": "Cable Crossover",
                 "category": "Chest",
                 "difficulty": "BEGINNER",
                 "exerciseType": "ISOLATION",
@@ -33638,7 +34051,7 @@
                       "bodyRegion": "Upper Body",
                       "displayOrder": 1
                     },
-                    "activationPercent": 96
+                    "activationPercent": 97
                   }
                 ],
                 "equipment": [
@@ -35913,9 +36326,9 @@
               "restGuidance": "60 seconds",
               "notes": "Constant tension adduction.",
               "exercise": {
-                "id": "ex-cable-chest-fly",
-                "slug": "cable-chest-fly",
-                "name": "Cable Chest Fly",
+                "id": "ex-cable-crossover",
+                "slug": "cable-crossover",
+                "name": "Cable Crossover",
                 "category": "Chest",
                 "difficulty": "BEGINNER",
                 "exerciseType": "ISOLATION",
@@ -35939,7 +36352,7 @@
                       "bodyRegion": "Upper Body",
                       "displayOrder": 1
                     },
-                    "activationPercent": 96
+                    "activationPercent": 97
                   }
                 ],
                 "equipment": [

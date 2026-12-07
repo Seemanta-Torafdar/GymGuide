@@ -87,13 +87,15 @@ export function resolveMovementPattern(exercise) {
     if (text.includes('reverse')) return 'reverse_fly';
     return 'pec_deck';
   }
-  if (text.includes('reverse') && text.includes('fly')) return 'reverse_fly';
+  if ((text.includes('reverse') || text.includes('rear delt')) && text.includes('fly')) {
+    return 'reverse_fly';
+  }
   if (text.includes('standing') && text.includes('chest press')) return 'standing_cable_press';
   if (text.includes('machine') && text.includes('chest press')) return 'seated_chest_press';
   if (text.includes('incline-chest-press-machine') || text.includes('incline chest press machine')) {
     return 'seated_chest_press';
   }
-  if (text.includes('crossover') || text.includes('cable-fly') || text.includes('cable fly') || text.includes('cable-chest-fly')) {
+  if (text.includes('crossover') || text.includes('cable-fly') || text.includes('cable fly')) {
     return 'cable_fly';
   }
   if (text.includes('fly')) return 'chest_fly';
@@ -109,6 +111,7 @@ export function resolveMovementPattern(exercise) {
   }
 
   // Back & Pulls
+  if (text.includes('upright row') || text.includes('upright-row')) return 'lateral_raise';
   if (text.includes('pull-up') || text.includes('chin-up')) return 'pullup';
   if (text.includes('pulldown')) return 'pulldown';
   if (text.includes('face pull')) return 'face_pull';
