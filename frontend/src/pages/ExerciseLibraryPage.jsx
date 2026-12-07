@@ -60,7 +60,11 @@ function getMovementFamilyKey(ex) {
     if (s.includes('close-grip')) return 'tricep-press';
     return 'flat-press';
   }
-  if (s.includes('dip')) return s.includes('tricep') ? 'tricep-dip' : 'decline-press';
+  if (s.includes('dip')) {
+    return s.includes('tricep') || s.includes('bench dip') || s.includes('bench-dip')
+      ? 'tricep-dip'
+      : 'decline-press';
+  }
   if (s.includes('pulldown') || s.includes('pull-up') || s.includes('chin-up')) return 'vertical-pull';
   if (s.includes('upright row')) return 'lateral-raise';
   if (s.includes('row')) return 'horizontal-row';
@@ -69,6 +73,7 @@ function getMovementFamilyKey(ex) {
   if (s.includes('lateral raise')) return 'lateral-raise';
   if (s.includes('rear delt') || s.includes('reverse pec deck')) return 'rear-delt-fly';
   if (s.includes('curl') && !s.includes('leg') && !s.includes('wrist')) return 'bicep-curl';
+  if (s.includes('tricep extension') || s.includes('triceps extension')) return 'tricep-extension';
   if (s.includes('calf')) return 'calf-raise';
   return s;
 }

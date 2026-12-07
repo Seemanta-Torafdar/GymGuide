@@ -1,5 +1,5 @@
 /**
- * Complete 84-exercise catalog grouped serially by the 10 GymGuide body parts.
+ * Complete 88-exercise catalog grouped serially by the 10 GymGuide body parts.
  * Every slug matches an existing record in the backend /exercises database.
  */
 export const EXERCISE_DIRECTORY_GROUPS = [
@@ -127,10 +127,14 @@ export const EXERCISE_DIRECTORY_GROUPS = [
     bodyPart: 'Triceps',
     exercises: [
       { equipment: 'Cable', targetPortion: 'Lateral & Medial Heads', name: 'Tricep Rope Pushdown', slug: 'tricep-rope-pushdown' },
+      { equipment: 'Cable', targetPortion: 'Long Head (Constant Cable Stretch)', name: 'Overhead Cable Triceps Extension', slug: 'overhead-cable-triceps-extension' },
       { equipment: 'Dumbbells', targetPortion: 'Long Head', name: 'Overhead Dumbbell Tricep Extension', slug: 'overhead-dumbbell-tricep-extension' },
+      { equipment: 'Dumbbells', targetPortion: 'Long Head (Unilateral Overhead Stretch)', name: 'Single-Arm Tricep Extension', slug: 'single-arm-tricep-extension' },
+      { equipment: 'Dumbbells / Bench', targetPortion: 'Lateral & Long Heads (Peak Lockout)', name: 'Tricep Kickback', slug: 'tricep-kickback' },
       { equipment: 'Barbell', targetPortion: 'Lateral Head', name: 'Close-Grip Barbell Bench Press', slug: 'close-grip-barbell-bench-press' },
       { equipment: 'Barbell (EZ-Curl Bar)', targetPortion: 'Long Head', name: 'EZ-Bar Skull Crusher', slug: 'ez-bar-skull-crusher' },
       { equipment: 'Bodyweight (Dip Station)', targetPortion: 'Lateral & Medial Heads', name: 'Parallel Bar Tricep Dip', slug: 'parallel-bar-tricep-dip' },
+      { equipment: 'Bodyweight (Bench)', targetPortion: 'Lateral & Medial Heads', name: 'Bench Dip', slug: 'bench-dip' },
     ],
   },
   {

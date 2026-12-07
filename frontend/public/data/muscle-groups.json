@@ -28,8 +28,8 @@
                                         },
                                         "stats": {
                                                   "primaryExerciseCount": 20,
-                                                  "secondaryExerciseCount": 4,
-                                                  "totalExerciseCount": 24
+                                                  "secondaryExerciseCount": 5,
+                                                  "totalExerciseCount": 25
                                         }
                               }
                     ],
@@ -150,8 +150,8 @@
                                         },
                                         "stats": {
                                                   "primaryExerciseCount": 7,
-                                                  "secondaryExerciseCount": 23,
-                                                  "totalExerciseCount": 30
+                                                  "secondaryExerciseCount": 24,
+                                                  "totalExerciseCount": 31
                                         }
                               },
                               {
@@ -175,8 +175,8 @@
                                         },
                                         "stats": {
                                                   "primaryExerciseCount": 3,
-                                                  "secondaryExerciseCount": 8,
-                                                  "totalExerciseCount": 11
+                                                  "secondaryExerciseCount": 9,
+                                                  "totalExerciseCount": 12
                                         }
                               }
                     ],
@@ -246,13 +246,13 @@
                                                   "displayOrder": 5
                                         },
                                         "stats": {
-                                                  "primaryExerciseCount": 5,
+                                                  "primaryExerciseCount": 9,
                                                   "secondaryExerciseCount": 17,
-                                                  "totalExerciseCount": 22
+                                                  "totalExerciseCount": 26
                                         }
                               }
                     ],
-                    "exerciseCount": 5
+                    "exerciseCount": 9
           },
           {
                     "id": "mg-forearms",
@@ -283,8 +283,8 @@
                                         },
                                         "stats": {
                                                   "primaryExerciseCount": 7,
-                                                  "secondaryExerciseCount": 19,
-                                                  "totalExerciseCount": 26
+                                                  "secondaryExerciseCount": 20,
+                                                  "totalExerciseCount": 27
                                         }
                               }
                     ],

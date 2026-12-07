@@ -17933,8 +17933,8 @@
                     "localMp4VideoPath": "/exercises/tricep-rope-pushdown/video.mp4",
                     "hasLocalMp4Video": false,
                     "youtubeUrl": "https://www.youtube.com/watch?v=vB5OHsJ3EME",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/tricep-rope-pushdown/video.mp4?v=1",
+                    "videoUrl": "/exercises/tricep-rope-pushdown/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -18187,6 +18187,152 @@
                                         "updatedAt": "2026-11-30T00:00:00.000Z"
                               }
                     ]
+          },
+          {
+                    "id": "ex-overhead-cable-triceps-extension",
+                    "slug": "overhead-cable-triceps-extension",
+                    "name": "Overhead Cable Triceps Extension",
+                    "bodyPart": "Triceps",
+                    "category": "Triceps",
+                    "muscleGroupId": "mg-triceps",
+                    "muscleGroup": {
+                              "id": "mg-triceps",
+                              "slug": "triceps",
+                              "name": "Triceps",
+                              "description": "Three-headed posterior arm muscle making up two-thirds of upper arm mass and driving elbow extension.",
+                              "bodyRegion": "Arms",
+                              "displayOrder": 5
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "ISOLATION",
+                    "forceType": "Push",
+                    "targetMusclePart": "Long Head (Constant Cable Stretch)",
+                    "targetPortion": "Long Head (Constant Cable Stretch)",
+                    "targetEquipment": "Cable Machine (Rope Attachment)",
+                    "description": "A facing-away cable rope triceps extension performed with arms angled overhead, maintaining unbroken backward cable tension across the long head of the triceps through both the deep stretch behind the head and full upward lockout.",
+                    "startingPosition": "Attach a rope to a pulley set around hip to mid-torso height, grip both ends, turn around facing away from the stack, step forward into a staggered athletic lunge stance with torso leaned forward 20–30 degrees, and bring your elbows up beside your ears.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "10–15 reps",
+                    "restDuration": "60–90 seconds",
+                    "commonMistakes": [
+                              "Flaring elbows wide out to the sides under fatigue instead of holding a tight forward scapular lane",
+                              "Arching the lumbar spine backward instead of bracing abs solidly in a staggered split stance",
+                              "Dropping the upper arms down toward chest level and turning the lift into a standing chest press"
+                    ],
+                    "safetyTips": [
+                              "Use a staggered split foot stance with ribs tucked down so cable tension feels completely stable from start to finish.",
+                              "Let the rope glide behind your neck into a smooth triceps long-head stretch without slamming the stack."
+                    ],
+                    "movementDifferences": "Aligns the cable vector backward behind your head so the long head receives strong peak tension at extension without losing bottom stretch tension.",
+                    "advantages": [
+                              "Constant cable tension through the full overhead triceps lengthening-to-lockout arc",
+                              "Easier to load and safely drop/release than heavy overhead dumbbells"
+                    ],
+                    "limitations": [
+                              "Requires stepping cleanly into position facing away from a busy cable column"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-triceps",
+                                        "slug": "triceps",
+                                        "name": "Triceps",
+                                        "scientificName": "Triceps Brachii (Long, Lateral & Medial Heads)",
+                                        "bodySide": "BACK",
+                                        "svgRegionId": "triceps",
+                                        "shortDescription": "Horseshoe-shaped muscle on the back of the upper arm responsible for locking out every pressing exercise.",
+                                        "anatomicalFunction": "Elbow extension (straightening the arm) and shoulder extension (via the bi-articular long head).",
+                                        "trainingTip": "Include at least one overhead tricep extension movement per week to place the largest head (long head) under full stretch.",
+                                        "muscleGroupId": "mg-triceps",
+                                        "muscleGroup": {
+                                                  "id": "mg-triceps",
+                                                  "slug": "triceps",
+                                                  "name": "Triceps",
+                                                  "description": "Three-headed posterior arm muscle making up two-thirds of upper arm mass and driving elbow extension.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 5
+                                        },
+                                        "activationPercent": 98
+                              }
+                    ],
+                    "secondaryMuscles": [],
+                    "equipment": [
+                              {
+                                        "id": "eq-cable",
+                                        "slug": "cable-machine",
+                                        "name": "Cable Machine",
+                                        "category": "Cables & Pulleys",
+                                        "description": "Adjustable pulley system providing continuous tension throughout the entire range of motion.",
+                                        "exerciseCount": 12
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/overhead-cable-triceps-extension/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/overhead-cable-triceps-extension/video.mp4?v=1",
+                    "videoUrl": "/exercises/overhead-cable-triceps-extension/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Step Forward Into Staggered Stance & Deep Stretch",
+                                        "instruction": "Facing away from the pulley with rope ends in hand, step into a solid split stance, lean torso slightly forward with ribs braced, and let your elbows point up beside your ears under deep triceps stretch.",
+                                        "coachingCue": "Staggered stance, ribs tucked, elbows beside ears.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Drive Forearms Forward & Up Along Cable Line",
+                                        "instruction": "Keeping your upper arms anchored stationary beside your head, pivot solely at the elbows to extend the rope smoothly forward and overhead.",
+                                        "coachingCue": "Upper arms pinned still, drive hands forward-up.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Extend Arms Cleanly & Split Rope Slightly",
+                                        "instruction": "Straighten both elbows comfortably along the cable line and subtly part the rope ends at full extension, squeezing all three triceps heads for 1 full beat.",
+                                        "coachingCue": "Lock extension along cable line and squeeze triceps.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Control Eccentric Back Behind Head",
+                                        "instruction": "Allow hands to travel slowly back behind your head across 2–3 seconds against constant cable pull until full triceps stretch returns without letting the plates touch down.",
+                                        "coachingCue": "Slow, smooth stretch back behind your neck.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
           },
           {
                     "id": "ex-ez-bar-skull-crusher",
@@ -18646,8 +18792,8 @@
                     "localMp4VideoPath": "/exercises/overhead-dumbbell-tricep-extension/video.mp4",
                     "hasLocalMp4Video": false,
                     "youtubeUrl": "https://www.youtube.com/watch?v=-Vyt2QdsR7E",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/overhead-dumbbell-tricep-extension/video.mp4?v=2",
+                    "videoUrl": "/exercises/overhead-dumbbell-tricep-extension/video.mp4?v=2",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -18902,6 +19048,349 @@
                     ]
           },
           {
+                    "id": "ex-single-arm-tricep-extension",
+                    "slug": "single-arm-tricep-extension",
+                    "name": "Single-Arm Tricep Extension",
+                    "bodyPart": "Triceps",
+                    "category": "Triceps",
+                    "muscleGroupId": "mg-triceps",
+                    "muscleGroup": {
+                              "id": "mg-triceps",
+                              "slug": "triceps",
+                              "name": "Triceps",
+                              "description": "Three-headed posterior arm muscle making up two-thirds of upper arm mass and driving elbow extension.",
+                              "bodyRegion": "Arms",
+                              "displayOrder": 5
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "ISOLATION",
+                    "forceType": "Push",
+                    "targetMusclePart": "Long Head (Unilateral Overhead Stretch)",
+                    "targetPortion": "Long Head (Unilateral Overhead Stretch)",
+                    "targetEquipment": "Dumbbell",
+                    "description": "A unilateral overhead elbow-extension exercise performed with a single dumbbell held vertically overhead, putting the long head of the triceps under deep full stretch at the bottom before driving smoothly to lockout.",
+                    "startingPosition": "Stand or sit tall with ribs tucked down and abs braced, press one dumbbell vertically overhead with arm extended beside your ear, and lightly place your free hand on your core (or upper arm support) for torso stability.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "10–12 reps per arm",
+                    "restDuration": "60–90 seconds",
+                    "commonMistakes": [
+                              "Flaring the working elbow far outward to the side rather than keeping upper arm tall beside your head",
+                              "Hyperextending and overarching the lower back as the dumbbell descends behind your neck",
+                              "Turning the lift into a shoulder press by letting the upper arm drop forward during execution"
+                    ],
+                    "safetyTips": [
+                              "Brace your ribcage down so overhead shoulder flexion comes cleanly from the triceps long head rather than lumbar arch.",
+                              "Keep a smooth 2–3 second eccentric stretch behind the head and align elbow roughly 15–25 degrees forward in the scapular plane for joint comfort."
+                    ],
+                    "movementDifferences": "Trains left and right triceps independently through deep overhead stretch while offering more natural wrist and shoulder alignment than holding one heavy two-hand dumbbell.",
+                    "advantages": [
+                              "Fixes strength and muscular imbalances between arms cleanly",
+                              "Allows comfortable individual scapular-plane elbow alignment"
+                    ],
+                    "limitations": [
+                              "Takes twice as long as bilateral extensions since each arm works separately"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-triceps",
+                                        "slug": "triceps",
+                                        "name": "Triceps",
+                                        "scientificName": "Triceps Brachii (Long, Lateral & Medial Heads)",
+                                        "bodySide": "BACK",
+                                        "svgRegionId": "triceps",
+                                        "shortDescription": "Horseshoe-shaped muscle on the back of the upper arm responsible for locking out every pressing exercise.",
+                                        "anatomicalFunction": "Elbow extension (straightening the arm) and shoulder extension (via the bi-articular long head).",
+                                        "trainingTip": "Include at least one overhead tricep extension movement per week to place the largest head (long head) under full stretch.",
+                                        "muscleGroupId": "mg-triceps",
+                                        "muscleGroup": {
+                                                  "id": "mg-triceps",
+                                                  "slug": "triceps",
+                                                  "name": "Triceps",
+                                                  "description": "Three-headed posterior arm muscle making up two-thirds of upper arm mass and driving elbow extension.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 5
+                                        },
+                                        "activationPercent": 97
+                              }
+                    ],
+                    "secondaryMuscles": [],
+                    "equipment": [
+                              {
+                                        "id": "eq-dumbbell",
+                                        "slug": "dumbbell",
+                                        "name": "Dumbbell",
+                                        "category": "Free Weights",
+                                        "description": "Handheld independent free weights ideal for correcting left/right imbalances and allowing natural joint paths.",
+                                        "exerciseCount": 20
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/single-arm-tricep-extension/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/single-arm-tricep-extension/video.mp4?v=1",
+                    "videoUrl": "/exercises/single-arm-tricep-extension/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Stack Ribs & Press Dumbbell Tall Overhead",
+                                        "instruction": "Hold the dumbbell vertically overhead beside your ear with ribs braced down, core firm, and shoulder down away from your ear.",
+                                        "coachingCue": "Ribs down, elbow tall beside ear.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Lower Slowly Behind Head Into Long-Head Stretch",
+                                        "instruction": "Keeping your upper arm anchored vertically, bend strictly at the elbow so the dumbbell lowers smoothly behind your shoulder/neck until your forearm passes horizontal.",
+                                        "coachingCue": "Upper arm stays still like a pillar, deep triceps stretch.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Extend Overhead & Squeeze Triceps",
+                                        "instruction": "Drive smoothly upward purely through triceps contraction until elbow extends overhead without locking harshly or flaring outward, squeezing for 1 full beat.",
+                                        "coachingCue": "Extend straight up and squeeze triceps at top.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Lower Smoothly Over 2–3 Seconds",
+                                        "instruction": "Guide the dumbbell slowly down behind your head again on a controlled 2–3 second eccentric descent, loading the long, lateral, and medial triceps heads continuously.",
+                                        "coachingCue": "Slow, smooth stretch behind the head every rep.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
+          },
+          {
+                    "id": "ex-tricep-kickback",
+                    "slug": "tricep-kickback",
+                    "name": "Tricep Kickback",
+                    "bodyPart": "Triceps",
+                    "category": "Triceps",
+                    "muscleGroupId": "mg-triceps",
+                    "muscleGroup": {
+                              "id": "mg-triceps",
+                              "slug": "triceps",
+                              "name": "Triceps",
+                              "description": "Three-headed posterior arm muscle making up two-thirds of upper arm mass and driving elbow extension.",
+                              "bodyRegion": "Arms",
+                              "displayOrder": 5
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "ISOLATION",
+                    "forceType": "Push",
+                    "targetMusclePart": "Lateral & Long Heads (Peak Lockout)",
+                    "targetPortion": "Lateral & Long Heads (Peak Lockout)",
+                    "targetEquipment": "Dumbbell / Bench",
+                    "description": "A horizontal single-arm elbow extension exercise performed hinged forward against a flat bench, lining up gravity perpendicularly at full lockout to strongly isolate the lateral and long triceps heads.",
+                    "startingPosition": "Place one knee and opposite supporting hand squarely onto a flat bench with back flat and nearly parallel to the floor, pin your working upper arm tightly alongside your ribs (parallel to torso), and start with forearm hanging at roughly 90° holding a light-to-moderate dumbbell.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "12–15 reps per arm",
+                    "restDuration": "60 seconds",
+                    "commonMistakes": [
+                              "Dropping the upper arm downward beside your hip instead of pinning the elbow high along torso level",
+                              "Swinging the dumbbell up with shoulder momentum and bending past 90° forward so the biceps take a rest",
+                              "Choosing too-heavy dumbbells that prevent achieving straight-arm triceps lockout against gravity"
+                    ],
+                    "safetyTips": [
+                              "Imagine pinching an orange behind your armpit to keep your upper arm locked horizontally along your torso throughout the set.",
+                              "Pause for 1–2 seconds at full straight-arm extension behind you where gravity torque peaks directly on the triceps."
+                    ],
+                    "movementDifferences": "Unlike overhead extensions or skull crushers, Dumbbell Kickbacks put zero resistance in the stretched bottom half and peak maximum tension right at full lockout.",
+                    "advantages": [
+                              "Unmatched peak contraction squeeze at full elbow extension with minimal elbow joint stress",
+                              "Single-arm bench setup isolates left and right triceps cleanly"
+                    ],
+                    "limitations": [
+                              "Tension drops near zero when forearm hangs vertically beneath elbow"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-triceps",
+                                        "slug": "triceps",
+                                        "name": "Triceps",
+                                        "scientificName": "Triceps Brachii (Long, Lateral & Medial Heads)",
+                                        "bodySide": "BACK",
+                                        "svgRegionId": "triceps",
+                                        "shortDescription": "Horseshoe-shaped muscle on the back of the upper arm responsible for locking out every pressing exercise.",
+                                        "anatomicalFunction": "Elbow extension (straightening the arm) and shoulder extension (via the bi-articular long head).",
+                                        "trainingTip": "Include at least one overhead tricep extension movement per week to place the largest head (long head) under full stretch.",
+                                        "muscleGroupId": "mg-triceps",
+                                        "muscleGroup": {
+                                                  "id": "mg-triceps",
+                                                  "slug": "triceps",
+                                                  "name": "Triceps",
+                                                  "description": "Three-headed posterior arm muscle making up two-thirds of upper arm mass and driving elbow extension.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 5
+                                        },
+                                        "activationPercent": 94
+                              }
+                    ],
+                    "secondaryMuscles": [
+                              {
+                                        "id": "m-rear-deltoids",
+                                        "slug": "rear-deltoids",
+                                        "name": "Rear Deltoids",
+                                        "scientificName": "Posterior Deltoideus, Infraspinatus & Teres Minor",
+                                        "bodySide": "BACK",
+                                        "svgRegionId": "rear-deltoids",
+                                        "shortDescription": "Posterior shoulder fibers and upper rotator cuff muscles essential for balanced 3D shoulders and healthy posture.",
+                                        "anatomicalFunction": "Horizontal shoulder abduction and external rotation of the upper arm.",
+                                        "trainingTip": "Use lighter loads with strict elbows-wide horizontal sweeps to avoid letting the larger trapezius take over.",
+                                        "muscleGroupId": "mg-shoulders",
+                                        "muscleGroup": {
+                                                  "id": "mg-shoulders",
+                                                  "slug": "shoulders",
+                                                  "name": "Shoulders",
+                                                  "description": "Multi-directional deltoid complex enabling overhead pressing, arm elevation, and 360-degree glenohumeral stability.",
+                                                  "bodyRegion": "Upper Body",
+                                                  "displayOrder": 3
+                                        },
+                                        "activationPercent": 50
+                              },
+                              {
+                                        "id": "m-forearms",
+                                        "slug": "forearms",
+                                        "name": "Forearms",
+                                        "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+                                        "bodySide": "BOTH",
+                                        "svgRegionId": "forearms",
+                                        "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+                                        "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+                                        "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+                                        "muscleGroupId": "mg-forearms",
+                                        "muscleGroup": {
+                                                  "id": "mg-forearms",
+                                                  "slug": "forearms",
+                                                  "name": "Forearms",
+                                                  "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 6
+                                        },
+                                        "activationPercent": 45
+                              }
+                    ],
+                    "equipment": [
+                              {
+                                        "id": "eq-dumbbell",
+                                        "slug": "dumbbell",
+                                        "name": "Dumbbell",
+                                        "category": "Free Weights",
+                                        "description": "Handheld independent free weights ideal for correcting left/right imbalances and allowing natural joint paths.",
+                                        "exerciseCount": 20
+                              },
+                              {
+                                        "id": "eq-bench",
+                                        "slug": "bench",
+                                        "name": "Flat / Adjustable Bench",
+                                        "category": "Benches & Racks",
+                                        "description": "Padded support bench adjustable from flat (0°) to incline (15°–75°) or decline angles.",
+                                        "exerciseCount": 22
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/tricep-kickback/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/tricep-kickback/video.mp4?v=1",
+                    "videoUrl": "/exercises/tricep-kickback/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Brace Flat Back & Lock Elbow High",
+                                        "instruction": "Support yourself steadily on a flat bench, bring your working upper arm up flush alongside your torso parallel to the ground, and let the forearm hang vertically at 90 degrees.",
+                                        "coachingCue": "Upper arm glued horizontally by ribs, 90-degree start.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Extend Forearm Straight Back Smoothly",
+                                        "instruction": "Keeping your upper arm completely stationary, pivot purely at the elbow to extend the dumbbell smoothly backward behind your hip.",
+                                        "coachingCue": "Move only the forearm backward, elbow stays high.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Hold Full Straight-Arm Lockout Squeeze",
+                                        "instruction": "Straighten the elbow completely in line with your torso and squeeze your triceps hard for 1 full beat while gravity pulls directly down on the extended hand.",
+                                        "coachingCue": "Straight arm behind hip, squeeze triceps hard.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Lower Slowly Back to 90° Without Swinging",
+                                        "instruction": "Guide the dumbbell down over 2–3 seconds back to the 90-degree vertical forearm start position without swinging forward under your shoulder, hitting Triceps, Rear Delts, and Forearms.",
+                                        "coachingCue": "Stop cleanly at 90 degrees under control.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
+          },
+          {
                     "id": "ex-close-grip-barbell-bench-press",
                     "slug": "close-grip-barbell-bench-press",
                     "name": "Close-Grip Barbell Bench Press",
@@ -19035,8 +19524,8 @@
                     "localMp4VideoPath": "/exercises/close-grip-barbell-bench-press/video.mp4",
                     "hasLocalMp4Video": false,
                     "youtubeUrl": "https://www.youtube.com/watch?v=nEF0bv2FW94",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/close-grip-barbell-bench-press/video.mp4?v=1",
+                    "videoUrl": "/exercises/close-grip-barbell-bench-press/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -19677,6 +20166,203 @@
                                         "updatedAt": "2026-11-30T00:00:00.000Z"
                               }
                     ]
+          },
+          {
+                    "id": "ex-bench-dip",
+                    "slug": "bench-dip",
+                    "name": "Bench Dip",
+                    "bodyPart": "Triceps",
+                    "category": "Triceps",
+                    "muscleGroupId": "mg-triceps",
+                    "muscleGroup": {
+                              "id": "mg-triceps",
+                              "slug": "triceps",
+                              "name": "Triceps",
+                              "description": "Three-headed posterior arm muscle making up two-thirds of upper arm mass and driving elbow extension.",
+                              "bodyRegion": "Arms",
+                              "displayOrder": 5
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "COMPOUND",
+                    "forceType": "Push",
+                    "targetMusclePart": "Lateral & Medial Heads",
+                    "targetPortion": "Lateral & Medial Heads",
+                    "targetEquipment": "Bodyweight (Bench)",
+                    "description": "A convenient bodyweight triceps pressing exercise performed with hands braced on the edge of a sturdy flat bench and legs extended forward, emphasizing controlled elbow extension without heavy shoulder impingement.",
+                    "startingPosition": "Sit on the long edge of a flat bench with hands gripping beside your hips (fingers pointing forward over the edge), walk your heels forward so your glutes clear the bench with legs bent (easier) or straight (harder), roll shoulders down and back, and keep your back close to the bench.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "12–15 reps",
+                    "restDuration": "60 seconds",
+                    "commonMistakes": [
+                              "Letting shoulders roll forward and shrugging up toward the ears at the bottom of the dip, stressing the front shoulder capsule",
+                              "Setting hips way forward away from the bench rather than dropping vertically close along the bench face",
+                              "Descending excessively below a 90-degree elbow bend instead of keeping a safe, shoulder-friendly depth"
+                    ],
+                    "safetyTips": [
+                              "Keep shoulders packed down and back (chest tall) and track elbows straight back behind you rather than flaring wide.",
+                              "Stop lowering as soon as upper arms reach roughly parallel to the floor (~90° elbow bend), and bend your knees slightly if you need easier scaling."
+                    ],
+                    "movementDifferences": "Reduces full bodyweight resistance compared to parallel bar dips while offering effortless rep progression from bent-knee to straight-leg or elevated feet.",
+                    "advantages": [
+                              "Accessible anywhere with just a sturdy bench or platform edge",
+                              "Easy difficulty scaling simply by moving heels closer or farther from the bench"
+                    ],
+                    "limitations": [
+                              "Excessive dip depth with rounded shoulders places unnecessary anterior shear on the shoulder joint"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-triceps",
+                                        "slug": "triceps",
+                                        "name": "Triceps",
+                                        "scientificName": "Triceps Brachii (Long, Lateral & Medial Heads)",
+                                        "bodySide": "BACK",
+                                        "svgRegionId": "triceps",
+                                        "shortDescription": "Horseshoe-shaped muscle on the back of the upper arm responsible for locking out every pressing exercise.",
+                                        "anatomicalFunction": "Elbow extension (straightening the arm) and shoulder extension (via the bi-articular long head).",
+                                        "trainingTip": "Include at least one overhead tricep extension movement per week to place the largest head (long head) under full stretch.",
+                                        "muscleGroupId": "mg-triceps",
+                                        "muscleGroup": {
+                                                  "id": "mg-triceps",
+                                                  "slug": "triceps",
+                                                  "name": "Triceps",
+                                                  "description": "Three-headed posterior arm muscle making up two-thirds of upper arm mass and driving elbow extension.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 5
+                                        },
+                                        "activationPercent": 93
+                              }
+                    ],
+                    "secondaryMuscles": [
+                              {
+                                        "id": "m-front-deltoids",
+                                        "slug": "front-deltoids",
+                                        "name": "Front Deltoids",
+                                        "scientificName": "Anterior & Lateral Deltoideus",
+                                        "bodySide": "FRONT",
+                                        "svgRegionId": "front-deltoids",
+                                        "shortDescription": "Front and outer caps of the shoulder joint that give width to the upper torso and drive overhead and forward elevation.",
+                                        "anatomicalFunction": "Shoulder flexion (raising the arm forward) and shoulder abduction (raising the arm out to the side).",
+                                        "trainingTip": "Use controlled overhead presses for strength and strict lateral raises with slight forward scapular plane lean for width.",
+                                        "muscleGroupId": "mg-shoulders",
+                                        "muscleGroup": {
+                                                  "id": "mg-shoulders",
+                                                  "slug": "shoulders",
+                                                  "name": "Shoulders",
+                                                  "description": "Multi-directional deltoid complex enabling overhead pressing, arm elevation, and 360-degree glenohumeral stability.",
+                                                  "bodyRegion": "Upper Body",
+                                                  "displayOrder": 3
+                                        },
+                                        "activationPercent": 68
+                              },
+                              {
+                                        "id": "m-chest",
+                                        "slug": "chest",
+                                        "name": "Chest (Pectoralis Major)",
+                                        "scientificName": "Pectoralis Major & Pectoralis Minor",
+                                        "bodySide": "FRONT",
+                                        "svgRegionId": "chest",
+                                        "shortDescription": "Thick fan-shaped muscle covering the upper anterior ribcage, divided into clavicular (upper), sternocostal (mid), and abdominal (lower) heads.",
+                                        "anatomicalFunction": "Horizontal adduction, internal rotation, and flexion of the humerus during pressing and fly movements.",
+                                        "trainingTip": "Combine flat horizontal presses with 30-degree incline movements and full-stretch flyes to develop all pectoral fibers.",
+                                        "muscleGroupId": "mg-chest",
+                                        "muscleGroup": {
+                                                  "id": "mg-chest",
+                                                  "slug": "chest",
+                                                  "name": "Chest",
+                                                  "description": "Pushing powerhouse of the upper torso responsible for horizontal pressing, arm adduction, and shoulder stability.",
+                                                  "bodyRegion": "Upper Body",
+                                                  "displayOrder": 1
+                                        },
+                                        "activationPercent": 55
+                              }
+                    ],
+                    "equipment": [
+                              {
+                                        "id": "eq-bodyweight",
+                                        "slug": "bodyweight",
+                                        "name": "Bodyweight",
+                                        "category": "Calisthenics",
+                                        "description": "Zero-equipment movements using your own body mass and gravity to build foundational relative strength.",
+                                        "exerciseCount": 15
+                              },
+                              {
+                                        "id": "eq-bench",
+                                        "slug": "bench",
+                                        "name": "Flat / Adjustable Bench",
+                                        "category": "Benches & Racks",
+                                        "description": "Padded support bench adjustable from flat (0°) to incline (15°–75°) or decline angles.",
+                                        "exerciseCount": 22
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/bench-dip/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/bench-dip/video.mp4?v=1",
+                    "videoUrl": "/exercises/bench-dip/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Grip Bench Edge & Pack Shoulders Back",
+                                        "instruction": "Place palms shoulder-width on the edge of the bench with fingers facing forward, walk heels out until hips hover just in front of the bench edge, and lift your chest tall.",
+                                        "coachingCue": "Hips close to bench, chest tall, shoulders down.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Drop Hips Vertically & Tuck Elbows Back",
+                                        "instruction": "Bend elbows straight backward—not flared wide—to lower your hips cleanly parallel along the edge of the bench until upper arms approach horizontal (~90°).",
+                                        "coachingCue": "Elbows straight back, stop at 90 degrees.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Press Through Palms & Lock Out Triceps",
+                                        "instruction": "Drive smoothly upward through the heels of your palms until arms straighten cleanly above the bench, squeezing your triceps firmly for 1 full beat.",
+                                        "coachingCue": "Push through palms and squeeze triceps hard at top.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Lower Under 2–3 Second Control",
+                                        "instruction": "Maintain tall shoulder posture as you lower smoothly on a controlled 2–3 second eccentric count, engaging Triceps Brachii alongside Front Delts and Lower Chest.",
+                                        "coachingCue": "Control every inch down, keep shoulders back.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
           },
           {
                     "id": "ex-seated-barbell-wrist-curl",

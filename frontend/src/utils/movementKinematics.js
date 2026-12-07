@@ -140,9 +140,14 @@ export function resolveMovementPattern(exercise) {
   if (text.includes('front') && text.includes('raise')) return 'front_raise';
 
   // Arms & Forearms
-  if (text.includes('pushdown')) return 'tricep_pushdown';
+  if (text.includes('pushdown') || (text.includes('tricep') && text.includes('kickback'))) {
+    return 'tricep_pushdown';
+  }
   if (text.includes('skull crusher')) return 'skull_crusher';
-  if (text.includes('overhead') && (text.includes('extension') || text.includes('tricep'))) {
+  if (
+    (text.includes('overhead') && (text.includes('extension') || text.includes('tricep'))) ||
+    (text.includes('tricep') && text.includes('extension'))
+  ) {
     return 'overhead_tricep';
   }
   if (text.includes('wrist curl')) return 'wrist_curl';
