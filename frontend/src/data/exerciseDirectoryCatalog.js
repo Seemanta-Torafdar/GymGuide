@@ -1,5 +1,5 @@
 /**
- * Complete 77-exercise catalog grouped serially by the 10 GymGuide body parts.
+ * Complete 84-exercise catalog grouped serially by the 10 GymGuide body parts.
  * Every slug matches an existing record in the backend /exercises database.
  */
 export const EXERCISE_DIRECTORY_GROUPS = [
@@ -108,10 +108,17 @@ export const EXERCISE_DIRECTORY_GROUPS = [
     bodyPart: 'Biceps',
     exercises: [
       { equipment: 'Cable', targetPortion: 'Long Head & Short Head', name: 'Cable Bicep Curl', slug: 'cable-bicep-curl' },
+      { equipment: 'Cable', targetPortion: 'Long Head & Forearm Brachioradialis', name: 'Cable Hammer Curl', slug: 'cable-hammer-curl' },
       { equipment: 'Dumbbells', targetPortion: 'Long Head', name: 'Incline Dumbbell Curl', slug: 'incline-dumbbell-curl' },
+      { equipment: 'Dumbbells / Bench', targetPortion: 'Short Head (Peak Contraction)', name: 'Spider Curl', slug: 'spider-curl' },
       { equipment: 'Dumbbells', targetPortion: 'Long Head & Forearm Brachioradialis', name: 'Dumbbell Hammer Curl', slug: 'dumbbell-hammer-curl' },
+      { equipment: 'Dumbbells', targetPortion: 'Biceps & Forearm Brachioradialis', name: 'Zottman Curl', slug: 'zottman-curl' },
       { equipment: 'Barbell', targetPortion: 'Long Head & Short Head', name: 'Barbell Bicep Curl', slug: 'barbell-bicep-curl' },
+      { equipment: 'Barbell (EZ-Curl Bar)', targetPortion: 'Long Head & Short Head', name: 'EZ-Bar Curl', slug: 'ez-bar-curl' },
       { equipment: 'Barbell (EZ-Curl Bar)', targetPortion: 'Long Head & Short Head', name: 'EZ-Bar Preacher Curl', slug: 'ez-bar-preacher-curl' },
+      { equipment: 'Dumbbells / Preacher Bench', targetPortion: 'Short Head & Unilateral Isolation', name: 'Dumbbell Preacher Curl', slug: 'dumbbell-preacher-curl' },
+      { equipment: 'Dumbbells / Bench', targetPortion: 'Short Head (Peak Isolation)', name: 'Concentration Curl', slug: 'concentration-curl' },
+      { equipment: 'Machine', targetPortion: 'Short Head (Constant Cam Tension)', name: 'Machine Preacher Curl', slug: 'machine-preacher-curl' },
     ],
   },
   {

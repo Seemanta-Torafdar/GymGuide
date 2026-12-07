@@ -210,13 +210,13 @@
                                                   "displayOrder": 4
                                         },
                                         "stats": {
-                                                  "primaryExerciseCount": 5,
+                                                  "primaryExerciseCount": 12,
                                                   "secondaryExerciseCount": 14,
-                                                  "totalExerciseCount": 19
+                                                  "totalExerciseCount": 26
                                         }
                               }
                     ],
-                    "exerciseCount": 5
+                    "exerciseCount": 12
           },
           {
                     "id": "mg-triceps",
@@ -282,9 +282,9 @@
                                                   "displayOrder": 6
                                         },
                                         "stats": {
-                                                  "primaryExerciseCount": 5,
-                                                  "secondaryExerciseCount": 14,
-                                                  "totalExerciseCount": 19
+                                                  "primaryExerciseCount": 7,
+                                                  "secondaryExerciseCount": 19,
+                                                  "totalExerciseCount": 26
                                         }
                               }
                     ],

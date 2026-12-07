@@ -14918,8 +14918,8 @@
                     "localMp4VideoPath": "/exercises/barbell-bicep-curl/video.mp4",
                     "hasLocalMp4Video": false,
                     "youtubeUrl": "https://www.youtube.com/watch?v=kwG2ipFRgfo",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/barbell-bicep-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/barbell-bicep-curl/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -15172,6 +15172,174 @@
                                         "updatedAt": "2026-11-30T00:00:00.000Z"
                               }
                     ]
+          },
+          {
+                    "id": "ex-ez-bar-curl",
+                    "slug": "ez-bar-curl",
+                    "name": "EZ-Bar Curl",
+                    "bodyPart": "Biceps",
+                    "category": "Biceps",
+                    "muscleGroupId": "mg-biceps",
+                    "muscleGroup": {
+                              "id": "mg-biceps",
+                              "slug": "biceps",
+                              "name": "Biceps",
+                              "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                              "bodyRegion": "Arms",
+                              "displayOrder": 4
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "ISOLATION",
+                    "forceType": "Pull",
+                    "targetMusclePart": "Long Head & Short Head",
+                    "targetPortion": "Long Head & Short Head (Semi-Supinated)",
+                    "targetEquipment": "EZ-Curl Bar",
+                    "description": "A classic standing arm flexion lift performed on an angled cambered EZ-curl bar that relieves wrist torque while allowing heavy progressive overload across both heads of the biceps brachii.",
+                    "startingPosition": "Stand upright with feet hip-width apart, grasp the angled inner or outer grips of the EZ-curl bar with palms angled comfortably semi-supinated, stand tall with shoulders down and back, and pin your elbows beside your ribcage.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "8–12 reps",
+                    "restDuration": "90 seconds",
+                    "commonMistakes": [
+                              "Arching the lower back and thrusting hips forward to swing heavy bar weights upward",
+                              "Letting elbows float way forward up to chin height instead of keeping upper arms anchored",
+                              "Cutting out the bottom third of elbow extension and swinging from mid-range"
+                    ],
+                    "safetyTips": [
+                              "Match grip width cleanly with your carrying angle: inner angled cambers shift emphasis slightly outward (long head), wider cambers emphasize inner head.",
+                              "Keep knees soft, glutes lightly braced, and lower slowly under 2–3 second control."
+                    ],
+                    "movementDifferences": "Angled camber bends position wrists in natural semi-supination, letting lifters train heavier standing curls comfortably with far less wrist or forearm strain than a flat Olympic bar.",
+                    "advantages": [
+                              "Joint-friendly cambered wrist angle reduces forearm tendon discomfort",
+                              "Great standing mass builder for loading both short and long biceps heads"
+                    ],
+                    "limitations": [
+                              "Slightly less extreme full supination peak than a straight bar or rotating dumbbells"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-biceps",
+                                        "slug": "biceps",
+                                        "name": "Biceps",
+                                        "scientificName": "Biceps Brachii (Long & Short Heads) & Brachialis",
+                                        "bodySide": "FRONT",
+                                        "svgRegionId": "biceps",
+                                        "shortDescription": "Two-headed muscle on the front of the upper arm flanked by the deep brachialis that pushes the bicep peak upward.",
+                                        "anatomicalFunction": "Flexes the elbow joint and supinates the forearm (rotates palm upward).",
+                                        "trainingTip": "Avoid swinging your torso; keep elbows pinned or slightly behind the torso (incline curls) for maximum long-head stretch.",
+                                        "muscleGroupId": "mg-biceps",
+                                        "muscleGroup": {
+                                                  "id": "mg-biceps",
+                                                  "slug": "biceps",
+                                                  "name": "Biceps",
+                                                  "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 4
+                                        },
+                                        "activationPercent": 95
+                              }
+                    ],
+                    "secondaryMuscles": [
+                              {
+                                        "id": "m-forearms",
+                                        "slug": "forearms",
+                                        "name": "Forearms",
+                                        "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+                                        "bodySide": "BOTH",
+                                        "svgRegionId": "forearms",
+                                        "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+                                        "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+                                        "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+                                        "muscleGroupId": "mg-forearms",
+                                        "muscleGroup": {
+                                                  "id": "mg-forearms",
+                                                  "slug": "forearms",
+                                                  "name": "Forearms",
+                                                  "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 6
+                                        },
+                                        "activationPercent": 58
+                              }
+                    ],
+                    "equipment": [
+                              {
+                                        "id": "eq-ez-bar",
+                                        "slug": "ez-curl-bar",
+                                        "name": "EZ-Curl Bar",
+                                        "category": "Free Weights",
+                                        "description": "Cambered angled bar designed to place the wrists and elbows in a comfortable semi-supinated angle.",
+                                        "exerciseCount": 3
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/ez-bar-curl/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/ez-bar-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/ez-bar-curl/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Grip Cambered Angles & Tuck Elbows",
+                                        "instruction": "Stand hip-width gripping the angled EZ-bar curves comfortably with arms extended in front of your thighs, chest tall, ribs stacked down, and elbows tucked beside your waist.",
+                                        "coachingCue": "Wrists neutral on camber, elbows beside waist.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Arc Bar Smoothly Upward",
+                                        "instruction": "Curl the EZ-bar upward solely by bending at the elbows, maintaining a quiet upper torso without rocking hips backward.",
+                                        "coachingCue": "Move purely around pinned elbows.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Pause & Squeeze Biceps Near Upper Chest",
+                                        "instruction": "Bring the bar cleanly toward front shoulder height—keeping constant tension in the bicep belly without collapsing forward into chest rest—and squeeze hard for 1 beat.",
+                                        "coachingCue": "Hold strong top contraction without shifting elbows forward.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Lower Slowly Back Down to Full Extension",
+                                        "instruction": "Lower the EZ-bar smoothly over a controlled 2–3 second eccentric descent all the way to full elbow extension, targeting Biceps Brachii and Forearms cleanly.",
+                                        "coachingCue": "Slow, smooth lowering back to straight arms.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
           },
           {
                     "id": "ex-incline-dumbbell-curl",
@@ -15286,8 +15454,8 @@
                     "localMp4VideoPath": "/exercises/incline-dumbbell-curl/video.mp4",
                     "hasLocalMp4Video": false,
                     "youtubeUrl": "https://www.youtube.com/watch?v=soxrZlIl35U",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/incline-dumbbell-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/incline-dumbbell-curl/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -15542,6 +15710,181 @@
                     ]
           },
           {
+                    "id": "ex-spider-curl",
+                    "slug": "spider-curl",
+                    "name": "Spider Curl",
+                    "bodyPart": "Biceps",
+                    "category": "Biceps",
+                    "muscleGroupId": "mg-biceps",
+                    "muscleGroup": {
+                              "id": "mg-biceps",
+                              "slug": "biceps",
+                              "name": "Biceps",
+                              "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                              "bodyRegion": "Arms",
+                              "displayOrder": 4
+                    },
+                    "difficulty": "INTERMEDIATE",
+                    "exerciseType": "ISOLATION",
+                    "forceType": "Pull",
+                    "targetMusclePart": "Short Head (Peak Contraction)",
+                    "targetPortion": "Short Head (Peak Contraction)",
+                    "targetEquipment": "Dumbbells / Bench",
+                    "description": "A chest-supported incline bench curl where your arms hang vertically perpendicular to the floor, eliminating body momentum and placing peak gravitational tension directly on the biceps short head at full contraction.",
+                    "startingPosition": "Set an adjustable bench to roughly 45 degrees, lie chest-down with your sternum and upper ribs supported near the top edge, plant your toes solidly on the floor, and let your arms hang straight down holding dumbbells (or an EZ-bar) with palms facing forward.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "10–12 reps",
+                    "restDuration": "60–90 seconds",
+                    "commonMistakes": [
+                              "Swinging the upper arms backward toward your hips during the curl rather than keeping elbows pointing straight down",
+                              "Lifting your chest off the bench pad to yank heavier weights upward",
+                              "Dropping arms rapidly without resisting the stretched lower third of each rep"
+                    ],
+                    "safetyTips": [
+                              "Keep upper arms completely perpendicular to the floor as your forearms flex upward cleanly.",
+                              "Pause for 1 full second at the top peak squeeze where vertical gravity torque on the biceps is highest."
+                    ],
+                    "movementDifferences": "Unlike incline curls that load the stretched position behind the torso, Spider Curls position arms slightly in front of the torso to isolate the shortened peak contraction.",
+                    "advantages": [
+                              "Strict torso bracing guarantees zero hip swing or lower-back cheating",
+                              "Maximizes tension in the top shortened half of the biceps curl for peak definition"
+                    ],
+                    "limitations": [
+                              "Loads the front of the bench edge so overly tight bench padding angles can compress breathing slightly"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-biceps",
+                                        "slug": "biceps",
+                                        "name": "Biceps",
+                                        "scientificName": "Biceps Brachii (Long & Short Heads) & Brachialis",
+                                        "bodySide": "FRONT",
+                                        "svgRegionId": "biceps",
+                                        "shortDescription": "Two-headed muscle on the front of the upper arm flanked by the deep brachialis that pushes the bicep peak upward.",
+                                        "anatomicalFunction": "Flexes the elbow joint and supinates the forearm (rotates palm upward).",
+                                        "trainingTip": "Avoid swinging your torso; keep elbows pinned or slightly behind the torso (incline curls) for maximum long-head stretch.",
+                                        "muscleGroupId": "mg-biceps",
+                                        "muscleGroup": {
+                                                  "id": "mg-biceps",
+                                                  "slug": "biceps",
+                                                  "name": "Biceps",
+                                                  "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 4
+                                        },
+                                        "activationPercent": 96
+                              }
+                    ],
+                    "secondaryMuscles": [
+                              {
+                                        "id": "m-forearms",
+                                        "slug": "forearms",
+                                        "name": "Forearms",
+                                        "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+                                        "bodySide": "BOTH",
+                                        "svgRegionId": "forearms",
+                                        "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+                                        "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+                                        "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+                                        "muscleGroupId": "mg-forearms",
+                                        "muscleGroup": {
+                                                  "id": "mg-forearms",
+                                                  "slug": "forearms",
+                                                  "name": "Forearms",
+                                                  "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 6
+                                        },
+                                        "activationPercent": 52
+                              }
+                    ],
+                    "equipment": [
+                              {
+                                        "id": "eq-dumbbell",
+                                        "slug": "dumbbell",
+                                        "name": "Dumbbell",
+                                        "category": "Free Weights",
+                                        "description": "Handheld independent free weights ideal for correcting left/right imbalances and allowing natural joint paths.",
+                                        "exerciseCount": 20
+                              },
+                              {
+                                        "id": "eq-bench",
+                                        "slug": "bench",
+                                        "name": "Flat / Adjustable Bench",
+                                        "category": "Benches & Racks",
+                                        "description": "Padded support bench adjustable from flat (0°) to incline (15°–75°) or decline angles.",
+                                        "exerciseCount": 22
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/spider-curl/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/spider-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/spider-curl/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Brace Chest on 45° Bench & Hang Arms Vertically",
+                                        "instruction": "Lie prone on an incline bench with chest anchored cleanly, feet planted for stability, and let both arms hang straight toward the floor holding the weights with palms facing forward.",
+                                        "coachingCue": "Chest anchored on bench, arms hanging vertically.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Curl Upward Keeping Upper Arms Perpendicular",
+                                        "instruction": "Flex purely at the elbows to bring the dumbbells upward toward your shoulders without letting your elbows drift backward toward your torso.",
+                                        "coachingCue": "Keep elbows pointed straight down at the floor.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Hold 1-Second Peak Squeeze at Top",
+                                        "instruction": "Squeeze both biceps tightly at the top of the arc for 1 full second—at vertical hang, peak horizontal lever tension falls directly on the short head.",
+                                        "coachingCue": "Hold peak squeeze for 1 full second at the top.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Lower Under Slow 2–3 Second Control",
+                                        "instruction": "Unfurl your forearms slowly downward back to straight vertical hang without snapping the elbows, maintaining continuous tension through Biceps and Forearms.",
+                                        "coachingCue": "Slow vertical lower without swinging arms.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
+          },
+          {
                     "id": "ex-dumbbell-hammer-curl",
                     "slug": "dumbbell-hammer-curl",
                     "name": "Dumbbell Hammer Curl",
@@ -15646,8 +15989,8 @@
                     "localMp4VideoPath": "/exercises/dumbbell-hammer-curl/video.mp4",
                     "hasLocalMp4Video": false,
                     "youtubeUrl": "https://www.youtube.com/watch?v=zC3nLlEvin4",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/dumbbell-hammer-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/dumbbell-hammer-curl/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -15900,6 +16243,173 @@
                                         "updatedAt": "2026-11-30T00:00:00.000Z"
                               }
                     ]
+          },
+          {
+                    "id": "ex-zottman-curl",
+                    "slug": "zottman-curl",
+                    "name": "Zottman Curl",
+                    "bodyPart": "Biceps",
+                    "category": "Biceps",
+                    "muscleGroupId": "mg-biceps",
+                    "muscleGroup": {
+                              "id": "mg-biceps",
+                              "slug": "biceps",
+                              "name": "Biceps",
+                              "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                              "bodyRegion": "Arms",
+                              "displayOrder": 4
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "ISOLATION",
+                    "forceType": "Pull",
+                    "targetMusclePart": "Long/Short Head & Forearm Brachioradialis",
+                    "targetPortion": "Biceps & Forearm Brachioradialis",
+                    "targetEquipment": "Dumbbells",
+                    "description": "A hybrid dumbbell arm exercise that curls upward with palms-up (supinated) grip to maximize biceps contraction and rotates at the top into a slow palms-down (pronated) lowering phase to hammer the brachioradialis and forearms.",
+                    "startingPosition": "Stand tall holding a pair of dumbbells at your sides with arms fully extended, elbows softly tucked close to your ribs, palms facing forward (or slightly inward toward thighs before initiating supination), and core braced.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "10–12 reps",
+                    "restDuration": "60–90 seconds",
+                    "commonMistakes": [
+                              "Rotating the wrists downward mid-curl before reaching full biceps peak contraction at the top",
+                              "Dropping the pronated dumbbells rapidly without controlling the 3-second eccentric forearm lowering",
+                              "Swinging the hips and shoulders forward to bounce heavy dumbbells off the bottom stretch"
+                    ],
+                    "safetyTips": [
+                              "Use slightly lighter dumbbells than standard bicep curls so the pronated eccentric descent stays crisp and pain-free on wrists and elbows.",
+                              "Keep elbows glued beside your ribcage through both the supinated lift and pronated lowering."
+                    ],
+                    "movementDifferences": "Combines supinated biceps peak strength on the concentric curl with overloaded pronated brachioradialis/extensor tension on the eccentric lowering.",
+                    "advantages": [
+                              "Develops full 360-degree upper-arm thickness and forearm size in one movement",
+                              "Strengthens elbow stabilizers via controlled pronation-supination rotation"
+                    ],
+                    "limitations": [
+                              "Forearm strength often fatigues before biceps when using heavy weights"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-biceps",
+                                        "slug": "biceps",
+                                        "name": "Biceps",
+                                        "scientificName": "Biceps Brachii (Long & Short Heads) & Brachialis",
+                                        "bodySide": "FRONT",
+                                        "svgRegionId": "biceps",
+                                        "shortDescription": "Two-headed muscle on the front of the upper arm flanked by the deep brachialis that pushes the bicep peak upward.",
+                                        "anatomicalFunction": "Flexes the elbow joint and supinates the forearm (rotates palm upward).",
+                                        "trainingTip": "Avoid swinging your torso; keep elbows pinned or slightly behind the torso (incline curls) for maximum long-head stretch.",
+                                        "muscleGroupId": "mg-biceps",
+                                        "muscleGroup": {
+                                                  "id": "mg-biceps",
+                                                  "slug": "biceps",
+                                                  "name": "Biceps",
+                                                  "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 4
+                                        },
+                                        "activationPercent": 93
+                              },
+                              {
+                                        "id": "m-forearms",
+                                        "slug": "forearms",
+                                        "name": "Forearms",
+                                        "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+                                        "bodySide": "BOTH",
+                                        "svgRegionId": "forearms",
+                                        "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+                                        "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+                                        "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+                                        "muscleGroupId": "mg-forearms",
+                                        "muscleGroup": {
+                                                  "id": "mg-forearms",
+                                                  "slug": "forearms",
+                                                  "name": "Forearms",
+                                                  "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 6
+                                        },
+                                        "activationPercent": 86
+                              }
+                    ],
+                    "secondaryMuscles": [],
+                    "equipment": [
+                              {
+                                        "id": "eq-dumbbell",
+                                        "slug": "dumbbell",
+                                        "name": "Dumbbell",
+                                        "category": "Free Weights",
+                                        "description": "Handheld independent free weights ideal for correcting left/right imbalances and allowing natural joint paths.",
+                                        "exerciseCount": 20
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/zottman-curl/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/zottman-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/zottman-curl/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Pin Elbows & Palms-Up Setup",
+                                        "instruction": "Hold the dumbbells upright beside your thighs with palms rotated forward, chest tall, shoulders down, and elbows anchored tightly by your sides.",
+                                        "coachingCue": "Elbows tucked, palms facing forward.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Supinated Curl Up to Shoulders",
+                                        "instruction": "Curl both dumbbells smoothly upward with palms facing the ceiling until dumbbells approach shoulder height without letting elbows drift forward.",
+                                        "coachingCue": "Strict palms-up curl with stationary elbows.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Squeeze Biceps & Pronate Wrists at Top",
+                                        "instruction": "Pause and squeeze your biceps hard at the top of the curl, then rotate your wrists 180 degrees so palms face forward/downward into a reverse overhand grip.",
+                                        "coachingCue": "Squeeze biceps, then rotate palms down cleanly.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Slow Pronated Lower Back to Start",
+                                        "instruction": "Keep palms facing down as you resist gravity over a slow 3-second eccentric descent, loading the brachioradialis and wrist extensors before rotating palms back up at the bottom.",
+                                        "coachingCue": "3-second reverse lowering, feel the forearms burn.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
           },
           {
                     "id": "ex-ez-bar-preacher-curl",
@@ -16014,8 +16524,8 @@
                     "localMp4VideoPath": "/exercises/ez-bar-preacher-curl/video.mp4",
                     "hasLocalMp4Video": false,
                     "youtubeUrl": "https://www.youtube.com/watch?v=fIWP-FRFNU0",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/ez-bar-preacher-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/ez-bar-preacher-curl/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -16270,6 +16780,526 @@
                     ]
           },
           {
+                    "id": "ex-dumbbell-preacher-curl",
+                    "slug": "dumbbell-preacher-curl",
+                    "name": "Dumbbell Preacher Curl",
+                    "bodyPart": "Biceps",
+                    "category": "Biceps",
+                    "muscleGroupId": "mg-biceps",
+                    "muscleGroup": {
+                              "id": "mg-biceps",
+                              "slug": "biceps",
+                              "name": "Biceps",
+                              "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                              "bodyRegion": "Arms",
+                              "displayOrder": 4
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "ISOLATION",
+                    "forceType": "Pull",
+                    "targetMusclePart": "Short Head & Unilateral Isolation",
+                    "targetPortion": "Short Head & Unilateral Isolation",
+                    "targetEquipment": "Dumbbell / Preacher Bench",
+                    "description": "A single-arm unilateral isolation curl performed with the back of the upper arm anchored flat against a 45-degree preacher pad to prevent shoulder sway and build symmetrical lower-bicep fullness.",
+                    "startingPosition": "Adjust the preacher bench seat so your armpit fits comfortably over the top edge of the angled pad, plant your torso square, grip a dumbbell supinated (palm up), and lay the back of your working upper arm solidly along the cushion.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "10–12 reps per arm",
+                    "restDuration": "60 seconds",
+                    "commonMistakes": [
+                              "Lifting your elbow or armpit up off the pad during tough concentric reps",
+                              "Hyperextending and snapping the elbow sharply into the bottom cushion under heavy load",
+                              "Letting your free shoulder twist open instead of staying square and locked in"
+                    ],
+                    "safetyTips": [
+                              "Stop just shy of harsh elbow lock at the bottom of the pad so tension stays directly inside the muscle belly rather than the distal bicep tendon.",
+                              "Lower slowly over 2–3 seconds to keep full control throughout the bottom stretch."
+                    ],
+                    "movementDifferences": "Removes left-to-right compensation and lets you align each wrist and elbow naturally on its own path unlike a fixed EZ-bar.",
+                    "advantages": [
+                              "Fixes biceps size and strength imbalances arm by arm with natural wrist freedom",
+                              "Angled pad blocks torso sway for strict isolation"
+                    ],
+                    "limitations": [
+                              "Requires training left and right arms individually, slightly extending set duration"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-biceps",
+                                        "slug": "biceps",
+                                        "name": "Biceps",
+                                        "scientificName": "Biceps Brachii (Long & Short Heads) & Brachialis",
+                                        "bodySide": "FRONT",
+                                        "svgRegionId": "biceps",
+                                        "shortDescription": "Two-headed muscle on the front of the upper arm flanked by the deep brachialis that pushes the bicep peak upward.",
+                                        "anatomicalFunction": "Flexes the elbow joint and supinates the forearm (rotates palm upward).",
+                                        "trainingTip": "Avoid swinging your torso; keep elbows pinned or slightly behind the torso (incline curls) for maximum long-head stretch.",
+                                        "muscleGroupId": "mg-biceps",
+                                        "muscleGroup": {
+                                                  "id": "mg-biceps",
+                                                  "slug": "biceps",
+                                                  "name": "Biceps",
+                                                  "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 4
+                                        },
+                                        "activationPercent": 96
+                              }
+                    ],
+                    "secondaryMuscles": [
+                              {
+                                        "id": "m-forearms",
+                                        "slug": "forearms",
+                                        "name": "Forearms",
+                                        "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+                                        "bodySide": "BOTH",
+                                        "svgRegionId": "forearms",
+                                        "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+                                        "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+                                        "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+                                        "muscleGroupId": "mg-forearms",
+                                        "muscleGroup": {
+                                                  "id": "mg-forearms",
+                                                  "slug": "forearms",
+                                                  "name": "Forearms",
+                                                  "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 6
+                                        },
+                                        "activationPercent": 54
+                              }
+                    ],
+                    "equipment": [
+                              {
+                                        "id": "eq-dumbbell",
+                                        "slug": "dumbbell",
+                                        "name": "Dumbbell",
+                                        "category": "Free Weights",
+                                        "description": "Handheld independent free weights ideal for correcting left/right imbalances and allowing natural joint paths.",
+                                        "exerciseCount": 20
+                              },
+                              {
+                                        "id": "eq-bench",
+                                        "slug": "bench",
+                                        "name": "Flat / Adjustable Bench",
+                                        "category": "Benches & Racks",
+                                        "description": "Padded support bench adjustable from flat (0°) to incline (15°–75°) or decline angles.",
+                                        "exerciseCount": 22
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/dumbbell-preacher-curl/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/dumbbell-preacher-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/dumbbell-preacher-curl/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Anchor Armpit & Upper Arm on Preacher Pad",
+                                        "instruction": "Set your upper arm flush against the preacher bench cushion with palm facing upward and elbow softly unlocked under light bottom stretch.",
+                                        "coachingCue": "Back of arm glued to pad, soft bottom elbow.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Curl Dumbbell Smoothly Up Toward Shoulder",
+                                        "instruction": "Drive the dumbbell smoothly upward along a clean unilateral arc while keeping shoulder down and upper arm anchored flat against the cushion.",
+                                        "coachingCue": "Move purely from the elbow, keep pad pressed.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Pause & Squeeze Before Vertical Dead-Zone",
+                                        "instruction": "Stop right before forearm becomes completely vertical (when tension begins dropping off) and squeeze your bicep tightly for 1 full second.",
+                                        "coachingCue": "Squeeze hard just shy of vertical rest.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Lower Under 2–3 Second Control",
+                                        "instruction": "Guide the dumbbell down slowly back toward bottom pad alignment without bouncing at full extension, maintaining tension on Biceps Brachii and Forearms.",
+                                        "coachingCue": "Slow, controlled eccentric stretch down the pad.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
+          },
+          {
+                    "id": "ex-concentration-curl",
+                    "slug": "concentration-curl",
+                    "name": "Concentration Curl",
+                    "bodyPart": "Biceps",
+                    "category": "Biceps",
+                    "muscleGroupId": "mg-biceps",
+                    "muscleGroup": {
+                              "id": "mg-biceps",
+                              "slug": "biceps",
+                              "name": "Biceps",
+                              "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                              "bodyRegion": "Arms",
+                              "displayOrder": 4
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "ISOLATION",
+                    "forceType": "Pull",
+                    "targetMusclePart": "Short Head (Peak Isolation)",
+                    "targetPortion": "Short Head (Peak Isolation)",
+                    "targetEquipment": "Dumbbell / Bench",
+                    "description": "A seated single-arm isolation curl where the back of the working upper arm is braced solidly against the inner thigh to lock out shoulder assist and concentrate 100% of the load into bicep peak contraction.",
+                    "startingPosition": "Sit on the end of a flat bench with feet planted wide apart, lean forward slightly with a tall flat back, brace the back of your working triceps cleanly against your same-side inner thigh (not the sharp bony elbow tip), and hold a dumbbell hanging with palm facing inward/upward.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "10–12 reps per arm",
+                    "restDuration": "60 seconds",
+                    "commonMistakes": [
+                              "Pushing the elbow off your inner thigh or swinging your torso upright to heave the dumbbell",
+                              "Resting the sharp tip of the elbow directly on top of the kneecap rather than bracing lower triceps against the inner thigh",
+                              "Letting the wrist flex backward instead of keeping a strong neutral-supinated wrist line"
+                    ],
+                    "safetyTips": [
+                              "Brace the broad belly of your back upper arm against the mid-inner thigh so the elbow flexes smoothly without joint impingement.",
+                              "Turn your pinky slightly higher than your thumb at the top of the curl to heighten biceps peak contraction."
+                    ],
+                    "movementDifferences": "Uses thigh bracing instead of a bench cushion to completely lock upper-arm angle anywhere in the gym with just one dumbbell.",
+                    "advantages": [
+                              "Consistently elicits top biceps peak EMG activation with minimal front-delt recruitment",
+                              "Highlights left/right arm symmetry and builds strong mind-muscle connection"
+                    ],
+                    "limitations": [
+                              "Strict isolated posture requires moderate weight and unilateral alternating sets"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-biceps",
+                                        "slug": "biceps",
+                                        "name": "Biceps",
+                                        "scientificName": "Biceps Brachii (Long & Short Heads) & Brachialis",
+                                        "bodySide": "FRONT",
+                                        "svgRegionId": "biceps",
+                                        "shortDescription": "Two-headed muscle on the front of the upper arm flanked by the deep brachialis that pushes the bicep peak upward.",
+                                        "anatomicalFunction": "Flexes the elbow joint and supinates the forearm (rotates palm upward).",
+                                        "trainingTip": "Avoid swinging your torso; keep elbows pinned or slightly behind the torso (incline curls) for maximum long-head stretch.",
+                                        "muscleGroupId": "mg-biceps",
+                                        "muscleGroup": {
+                                                  "id": "mg-biceps",
+                                                  "slug": "biceps",
+                                                  "name": "Biceps",
+                                                  "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 4
+                                        },
+                                        "activationPercent": 97
+                              }
+                    ],
+                    "secondaryMuscles": [
+                              {
+                                        "id": "m-forearms",
+                                        "slug": "forearms",
+                                        "name": "Forearms",
+                                        "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+                                        "bodySide": "BOTH",
+                                        "svgRegionId": "forearms",
+                                        "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+                                        "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+                                        "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+                                        "muscleGroupId": "mg-forearms",
+                                        "muscleGroup": {
+                                                  "id": "mg-forearms",
+                                                  "slug": "forearms",
+                                                  "name": "Forearms",
+                                                  "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 6
+                                        },
+                                        "activationPercent": 52
+                              }
+                    ],
+                    "equipment": [
+                              {
+                                        "id": "eq-dumbbell",
+                                        "slug": "dumbbell",
+                                        "name": "Dumbbell",
+                                        "category": "Free Weights",
+                                        "description": "Handheld independent free weights ideal for correcting left/right imbalances and allowing natural joint paths.",
+                                        "exerciseCount": 20
+                              },
+                              {
+                                        "id": "eq-bench",
+                                        "slug": "bench",
+                                        "name": "Flat / Adjustable Bench",
+                                        "category": "Benches & Racks",
+                                        "description": "Padded support bench adjustable from flat (0°) to incline (15°–75°) or decline angles.",
+                                        "exerciseCount": 22
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/concentration-curl/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/concentration-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/concentration-curl/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Brace Triceps Against Inner Thigh",
+                                        "instruction": "Sit wide on a bench with flat torso lean, wedge the lower back of your working upper arm solidly inside your same-side inner thigh, and extend arm comfortably down holding the dumbbell.",
+                                        "coachingCue": "Triceps braced inside thigh, shoulders steady.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Curl Upward Keeping Thigh Anchor Fixed",
+                                        "instruction": "Flex purely at the elbow to lift the dumbbell steadily toward your front shoulder while rotating palm supinated upward and keeping torso still.",
+                                        "coachingCue": "Sweep dumbbell toward shoulder, keep torso locked.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Rotate Pinky Up & Hold Peak Bicep Squeeze",
+                                        "instruction": "Turn your pinky slightly upward at the top of the curl and squeeze your bicep peak intensely for 1 full second without lifting your arm off your thigh.",
+                                        "coachingCue": "Pinky up and squeeze the bicep peak hard.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Lower Slowly to Bottom Stretch",
+                                        "instruction": "Reverse smoothly over a controlled 2–3 second eccentric descent back to nearly straight elbow hang, maintaining unbroken tension on Biceps and Forearms.",
+                                        "coachingCue": "Slow, controlled descent without jerking shoulder.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
+          },
+          {
+                    "id": "ex-machine-preacher-curl",
+                    "slug": "machine-preacher-curl",
+                    "name": "Machine Preacher Curl",
+                    "bodyPart": "Biceps",
+                    "category": "Biceps",
+                    "muscleGroupId": "mg-biceps",
+                    "muscleGroup": {
+                              "id": "mg-biceps",
+                              "slug": "biceps",
+                              "name": "Biceps",
+                              "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                              "bodyRegion": "Arms",
+                              "displayOrder": 4
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "ISOLATION",
+                    "forceType": "Pull",
+                    "targetMusclePart": "Short Head (Constant Cam Tension)",
+                    "targetPortion": "Short Head (Constant Cam Tension)",
+                    "targetEquipment": "Machine (Preacher Curl Station)",
+                    "description": "A selectorized or plate-loaded preacher curl machine movement that uses a rotary cam profile to maintain steady tension across the biceps brachii from bottom stretch right through top contraction.",
+                    "startingPosition": "Adjust seat height so your armpits rest comfortably over the top edge of the angled pad and elbows align cleanly with the machine pivot axle, grip the handles supinated, and lay the backs of your upper arms flush on the pad.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "10–12 reps",
+                    "restDuration": "60–90 seconds",
+                    "commonMistakes": [
+                              "Misaligning the elbow joint above or below the machine pivot axis, causing pads or wrists to slide mid-rep",
+                              "Raising elbows off the preacher pad or leaning backward with shoulders to heave heavy stacks",
+                              "Dropping handles swiftly so weight plates slam instead of keeping smooth eccentric control"
+                    ],
+                    "safetyTips": [
+                              "Line up the crease of your elbows with the red/labeled cam pivot dot before starting your set.",
+                              "Keep shoulders depressed and upper arms planted solidly against the pad from bottom to top."
+                    ],
+                    "movementDifferences": "Rotary cam resistance delivers unbroken tension all the way to peak contraction without the top gravity dead-zone of free weights.",
+                    "advantages": [
+                              "Aligned cam arc provides constant tension at the peak top squeeze",
+                              "Ultra-stable guided machine setup ideal for drop sets and strict beginner learning"
+                    ],
+                    "limitations": [
+                              "Fixed handle path requires careful seat-height setup for joint comfort"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-biceps",
+                                        "slug": "biceps",
+                                        "name": "Biceps",
+                                        "scientificName": "Biceps Brachii (Long & Short Heads) & Brachialis",
+                                        "bodySide": "FRONT",
+                                        "svgRegionId": "biceps",
+                                        "shortDescription": "Two-headed muscle on the front of the upper arm flanked by the deep brachialis that pushes the bicep peak upward.",
+                                        "anatomicalFunction": "Flexes the elbow joint and supinates the forearm (rotates palm upward).",
+                                        "trainingTip": "Avoid swinging your torso; keep elbows pinned or slightly behind the torso (incline curls) for maximum long-head stretch.",
+                                        "muscleGroupId": "mg-biceps",
+                                        "muscleGroup": {
+                                                  "id": "mg-biceps",
+                                                  "slug": "biceps",
+                                                  "name": "Biceps",
+                                                  "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 4
+                                        },
+                                        "activationPercent": 95
+                              }
+                    ],
+                    "secondaryMuscles": [
+                              {
+                                        "id": "m-forearms",
+                                        "slug": "forearms",
+                                        "name": "Forearms",
+                                        "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+                                        "bodySide": "BOTH",
+                                        "svgRegionId": "forearms",
+                                        "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+                                        "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+                                        "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+                                        "muscleGroupId": "mg-forearms",
+                                        "muscleGroup": {
+                                                  "id": "mg-forearms",
+                                                  "slug": "forearms",
+                                                  "name": "Forearms",
+                                                  "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 6
+                                        },
+                                        "activationPercent": 52
+                              }
+                    ],
+                    "equipment": [
+                              {
+                                        "id": "eq-machine",
+                                        "slug": "machine",
+                                        "name": "Machine",
+                                        "category": "Selectorized / Plate-Loaded",
+                                        "description": "Guided-path resistance machines providing high stability so beginners can safely isolate target muscles.",
+                                        "exerciseCount": 10
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/machine-preacher-curl/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/machine-preacher-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/machine-preacher-curl/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Align Elbows With Pivot & Anchor Upper Arms",
+                                        "instruction": "Set seat height so elbows match the machine pivot pin, plant upper arms solidly along the sloped pad, and grasp handles lightly with palms facing up.",
+                                        "coachingCue": "Elbows match machine pivot, shoulders down.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Curl Handles Along Rotary Cam Arc",
+                                        "instruction": "Pull handles smoothly upward toward your shoulders by flexing strictly at the elbows while keeping torso braced and chest upright.",
+                                        "coachingCue": "Upper arms pinned to cushion, wrists flat.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Hold Top Squeeze Under Cam Tension",
+                                        "instruction": "Squeeze both biceps tightly at top flexion for 1 full beat—machine cam tension keeps resistance active even at the top.",
+                                        "coachingCue": "Squeeze biceps cleanly for 1 full second at top.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Lower Slowly Without Touching Weight Stack",
+                                        "instruction": "Lower handles cleanly over 2–3 seconds nearly to straight arms while stopping gently before stack plates clank, keeping continuous tension on Biceps and Forearms.",
+                                        "coachingCue": "Smooth 2–3 second descent back down the pad.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
+          },
+          {
                     "id": "ex-cable-bicep-curl",
                     "slug": "cable-bicep-curl",
                     "name": "Cable Bicep Curl",
@@ -16375,8 +17405,8 @@
                     "localMp4VideoPath": "/exercises/cable-bicep-curl/video.mp4",
                     "hasLocalMp4Video": false,
                     "youtubeUrl": "https://www.youtube.com/watch?v=NFzTWp2qpiE",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/cable-bicep-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/cable-bicep-curl/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -16629,6 +17659,173 @@
                                         "updatedAt": "2026-11-30T00:00:00.000Z"
                               }
                     ]
+          },
+          {
+                    "id": "ex-cable-hammer-curl",
+                    "slug": "cable-hammer-curl",
+                    "name": "Cable Hammer Curl",
+                    "bodyPart": "Biceps",
+                    "category": "Biceps",
+                    "muscleGroupId": "mg-biceps",
+                    "muscleGroup": {
+                              "id": "mg-biceps",
+                              "slug": "biceps",
+                              "name": "Biceps",
+                              "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                              "bodyRegion": "Arms",
+                              "displayOrder": 4
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "ISOLATION",
+                    "forceType": "Pull",
+                    "targetMusclePart": "Long Head & Forearm Brachioradialis",
+                    "targetPortion": "Long Head & Brachioradialis",
+                    "targetEquipment": "Cable Machine (Rope Attachment)",
+                    "description": "A neutral-grip rope cable curl performed from a low pulley that keeps unbroken tension across the biceps brachii, underlying brachialis, and forearm brachioradialis throughout every rep.",
+                    "startingPosition": "Attach a double-ended rope to a low pulley, stand upright facing the weight stack a foot back so the weight lifts lightly at start, grip both ends with thumbs pointing upward (neutral hammer grip), and tuck your elbows softly beside your ribs.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "10–12 reps",
+                    "restDuration": "60–90 seconds",
+                    "commonMistakes": [
+                              "Swinging the torso backward or flaring elbows forward to heave heavy rope loads up",
+                              "Letting the wrists twist outward or sag downward instead of maintaining neutral hammer wrists",
+                              "Dropping the weight fast back to the stack and losing constant eccentric cable tension"
+                    ],
+                    "safetyTips": [
+                              "Keep your upper arms pinned gently beside your torso and avoid curling with lower-back momentum.",
+                              "Keep thumbs angled upward cleanly as you curl toward your shoulders so brachialis and brachioradialis stay loaded."
+                    ],
+                    "movementDifferences": "Provides smooth low-pulley cable resistance in the bottom stretched position where free dumbbells have minimal torque.",
+                    "advantages": [
+                              "Constant tension from stretched start to top contraction builds thick outer arms and forearms",
+                              "Ergonomic neutral rope grip feels easy on wrists and elbows"
+                    ],
+                    "limitations": [
+                              "Requires a low-pulley cable station and rope attachment"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-biceps",
+                                        "slug": "biceps",
+                                        "name": "Biceps",
+                                        "scientificName": "Biceps Brachii (Long & Short Heads) & Brachialis",
+                                        "bodySide": "FRONT",
+                                        "svgRegionId": "biceps",
+                                        "shortDescription": "Two-headed muscle on the front of the upper arm flanked by the deep brachialis that pushes the bicep peak upward.",
+                                        "anatomicalFunction": "Flexes the elbow joint and supinates the forearm (rotates palm upward).",
+                                        "trainingTip": "Avoid swinging your torso; keep elbows pinned or slightly behind the torso (incline curls) for maximum long-head stretch.",
+                                        "muscleGroupId": "mg-biceps",
+                                        "muscleGroup": {
+                                                  "id": "mg-biceps",
+                                                  "slug": "biceps",
+                                                  "name": "Biceps",
+                                                  "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 4
+                                        },
+                                        "activationPercent": 92
+                              },
+                              {
+                                        "id": "m-forearms",
+                                        "slug": "forearms",
+                                        "name": "Forearms",
+                                        "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+                                        "bodySide": "BOTH",
+                                        "svgRegionId": "forearms",
+                                        "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+                                        "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+                                        "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+                                        "muscleGroupId": "mg-forearms",
+                                        "muscleGroup": {
+                                                  "id": "mg-forearms",
+                                                  "slug": "forearms",
+                                                  "name": "Forearms",
+                                                  "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 6
+                                        },
+                                        "activationPercent": 84
+                              }
+                    ],
+                    "secondaryMuscles": [],
+                    "equipment": [
+                              {
+                                        "id": "eq-cable",
+                                        "slug": "cable-machine",
+                                        "name": "Cable Machine",
+                                        "category": "Cables & Pulleys",
+                                        "description": "Adjustable pulley system providing continuous tension throughout the entire range of motion.",
+                                        "exerciseCount": 12
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/cable-hammer-curl/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/cable-hammer-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/cable-hammer-curl/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Tuck Elbows & Take Low-Pulley Tension",
+                                        "instruction": "Stand tall holding the rope ends with palms facing each other (thumbs up), step back slightly to suspend the weight plate, and anchor elbows beside your ribs.",
+                                        "coachingCue": "Elbows tucked at ribs, thumbs up, stack lifted.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Curl Rope Smoothly Toward Shoulders",
+                                        "instruction": "Flex purely at the elbows to curl the rope up along a clean arc while keeping upper arms still and shoulders down away from your ears.",
+                                        "coachingCue": "Move only the forearms while elbows stay pinned.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Squeeze Biceps, Brachialis & Forearms",
+                                        "instruction": "Bring thumbs up to chest/shoulder height with neutral wrists and hold peak tension for 1 full beat before beginning the descent.",
+                                        "coachingCue": "Squeeze biceps and outer forearms hard at peak height.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Lower Slowly Against Constant Cable Pull",
+                                        "instruction": "Unfurl elbows smoothly across a 2–3 second eccentric count down to full arm extension without letting the cable stack clank, targeting Biceps Brachii, Brachialis, and Brachioradialis.",
+                                        "coachingCue": "Slow descent until elbows straighten without losing tension.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
           },
           {
                     "id": "ex-tricep-rope-pushdown",
@@ -19685,8 +20882,8 @@
                     "localMp4VideoPath": "/exercises/reverse-ez-bar-curl/video.mp4",
                     "hasLocalMp4Video": false,
                     "youtubeUrl": "https://www.youtube.com/watch?v=nRgxYX2Ve9w",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/reverse-ez-bar-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/reverse-ez-bar-curl/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
