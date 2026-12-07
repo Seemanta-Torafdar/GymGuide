@@ -3,7 +3,7 @@
   "generatedAt": "2026-11-30T07:51:25.975Z",
   "catalogueCapacity": "129+ exercises supported",
   "counts": {
-    "exercises": 69,
+    "exercises": 74,
     "muscles": 15,
     "muscleGroups": 10,
     "equipment": 12,
@@ -8280,8 +8280,8 @@
       "localMp4VideoPath": "/exercises/pull-up/video.mp4",
       "hasLocalMp4Video": false,
       "youtubeUrl": "https://www.youtube.com/watch?v=eGo4IYlbE5g",
-      "mediaUrl": null,
-      "videoUrl": null,
+      "mediaUrl": "/exercises/pull-up/video.mp4?v=1",
+      "videoUrl": "/exercises/pull-up/video.mp4?v=1",
       "sideVideoUrl": null,
       "videoNotes": null,
       "hasCustomVideo": false,
@@ -8536,6 +8536,224 @@
       ]
     },
     {
+      "id": "ex-chin-up",
+      "slug": "chin-up",
+      "name": "Chin-Up",
+      "bodyPart": "Back",
+      "category": "Back",
+      "muscleGroupId": "mg-back",
+      "muscleGroup": {
+        "id": "mg-back",
+        "slug": "back",
+        "name": "Back",
+        "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+        "bodyRegion": "Upper Body",
+        "displayOrder": 2
+      },
+      "difficulty": "INTERMEDIATE",
+      "exerciseType": "COMPOUND",
+      "forceType": "Pull",
+      "targetMusclePart": "Upper Lats & Biceps",
+      "targetPortion": "Lats & Biceps (Supinated Grip)",
+      "targetEquipment": "Bodyweight (Pull-Up Bar)",
+      "description": "A supinated (underhand), shoulder-width vertical pull on a straight bar that combines strong latissimus dorsi adduction and extension with high biceps brachii recruitment.",
+      "startingPosition": "Reach up and grip the overhead bar with palms facing toward you (supinated grip) at roughly shoulder width, hang with elbows straight, gently brace your core and glutes, and keep your legs slightly in front of your torso.",
+      "recommendedSets": "3 sets",
+      "recommendedReps": "6–12 reps",
+      "restDuration": "90–120 seconds",
+      "commonMistakes": [
+        "Half-repping from bent elbows instead of lowering to a full dead hang or controlled straight-arm stretch",
+        "Shrugging the shoulders up into the ears instead of depressing the shoulder blades down and back",
+        "Kipping or swinging the hips and knees violently to force the chin over the bar"
+      ],
+      "safetyTips": [
+        "Start each repetition by depressing your shoulder blades down before flexing your elbows.",
+        "Lower yourself under steady 2–3 second control to build tendon resilience around the elbows and shoulders."
+      ],
+      "movementDifferences": "Uses an underhand shoulder-width grip that increases shoulder extension ROM and biceps leverage compared to a wide overhand pull-up.",
+      "advantages": [
+        "High mechanical tension for both latissimus dorsi width and biceps hypertrophy",
+        "Often allows a longer lower-lat stretch at full bottom extension"
+      ],
+      "limitations": [
+        "Tight supinated grip can feel demanding on wrists or forearms if mobility is restricted"
+      ],
+      "isPopular": true,
+      "primaryMuscles": [
+        {
+          "id": "m-latissimus-dorsi",
+          "slug": "latissimus-dorsi",
+          "name": "Latissimus Dorsi",
+          "scientificName": "Latissimus Dorsi & Teres Major",
+          "bodySide": "BACK",
+          "svgRegionId": "latissimus-dorsi",
+          "shortDescription": "Broadest muscle of the back (\"lats\") creating the classic V-taper silhouette from under the armpits to the lower spine.",
+          "anatomicalFunction": "Shoulder adduction, extension, and internal rotation (pulling the upper arm down and back toward the hip).",
+          "trainingTip": "Think about driving your elbows down toward your front pockets rather than pulling with your hands and biceps.",
+          "muscleGroupId": "mg-back",
+          "muscleGroup": {
+            "id": "mg-back",
+            "slug": "back",
+            "name": "Back",
+            "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 2
+          },
+          "activationPercent": 95
+        }
+      ],
+      "secondaryMuscles": [
+        {
+          "id": "m-biceps",
+          "slug": "biceps",
+          "name": "Biceps",
+          "scientificName": "Biceps Brachii (Long & Short Heads) & Brachialis",
+          "bodySide": "FRONT",
+          "svgRegionId": "biceps",
+          "shortDescription": "Two-headed muscle on the front of the upper arm flanked by the deep brachialis that pushes the bicep peak upward.",
+          "anatomicalFunction": "Flexes the elbow joint and supinates the forearm (rotates palm upward).",
+          "trainingTip": "Avoid swinging your torso; keep elbows pinned or slightly behind the torso (incline curls) for maximum long-head stretch.",
+          "muscleGroupId": "mg-biceps",
+          "muscleGroup": {
+            "id": "mg-biceps",
+            "slug": "biceps",
+            "name": "Biceps",
+            "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+            "bodyRegion": "Arms",
+            "displayOrder": 4
+          },
+          "activationPercent": 85
+        },
+        {
+          "id": "m-trapezius",
+          "slug": "trapezius",
+          "name": "Trapezius",
+          "scientificName": "Musculus Trapezius (Superior, Middle & Inferior Fibers) & Rhomboids",
+          "bodySide": "BACK",
+          "svgRegionId": "trapezius",
+          "shortDescription": "Large kite-shaped upper- and mid-back muscle extending from the base of the skull to the mid-thoracic spine and clavicles.",
+          "anatomicalFunction": "Scapular elevation (shrugging), retraction (pinching shoulder blades), and upward rotation.",
+          "trainingTip": "Train horizontal rows and face pulls for middle/lower traps in addition to deadlifts and shrugs for upper traps.",
+          "muscleGroupId": "mg-back",
+          "muscleGroup": {
+            "id": "mg-back",
+            "slug": "back",
+            "name": "Back",
+            "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 2
+          },
+          "activationPercent": 70
+        },
+        {
+          "id": "m-forearms",
+          "slug": "forearms",
+          "name": "Forearms",
+          "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+          "bodySide": "BOTH",
+          "svgRegionId": "forearms",
+          "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+          "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+          "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+          "muscleGroupId": "mg-forearms",
+          "muscleGroup": {
+            "id": "mg-forearms",
+            "slug": "forearms",
+            "name": "Forearms",
+            "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+            "bodyRegion": "Arms",
+            "displayOrder": 6
+          },
+          "activationPercent": 68
+        }
+      ],
+      "equipment": [
+        {
+          "id": "eq-pullup-bar",
+          "slug": "pull-up-bar",
+          "name": "Pull-Up Bar",
+          "category": "Calisthenics",
+          "description": "Overhead horizontal bar used for vertical pulling and hanging core exercises.",
+          "exerciseCount": 2
+        },
+        {
+          "id": "eq-bodyweight",
+          "slug": "bodyweight",
+          "name": "Bodyweight",
+          "category": "Calisthenics",
+          "description": "Zero-equipment movements using your own body mass and gravity to build foundational relative strength.",
+          "exerciseCount": 15
+        }
+      ],
+      "fourStepImagePaths": [],
+      "localMp4VideoPath": "/exercises/chin-up/video.mp4",
+      "hasLocalMp4Video": true,
+      "youtubeUrl": null,
+      "mediaUrl": "/exercises/chin-up/video.mp4?v=1",
+      "videoUrl": "/exercises/chin-up/video.mp4?v=1",
+      "sideVideoUrl": null,
+      "videoNotes": null,
+      "hasCustomVideo": false,
+      "videoUpdatedAt": null,
+      "instructions": [
+        {
+          "stepNumber": 1,
+          "stageRole": "Starting Position",
+          "title": "Underhand Hang & Scapular Depress",
+          "instruction": "Grip the pull-up bar with palms facing toward you at shoulder width, brace your abs and ribs down, and pull your shoulders gently away from your ears before bending your elbows.",
+          "coachingCue": "Palms in, ribs stacked, shoulders down.",
+          "phaseProgress": 0.06,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 2,
+          "stageRole": "Movement / Execution",
+          "title": "Drive Elbows Down Toward Ribs",
+          "instruction": "Pull smoothly by driving your elbows straight down and slightly forward toward your front ribcage while keeping your chest lifted and legs still.",
+          "coachingCue": "Lead with your chest and drive elbows down.",
+          "phaseProgress": 0.52,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 3,
+          "stageRole": "Peak Contraction",
+          "title": "Clear the Bar & Squeeze Lats",
+          "instruction": "Continue pulling until your collarbone approaches bar height and your chin clearly passes over the bar without jutting your neck, squeezing your lats and biceps hard.",
+          "coachingCue": "Chest to bar, pause briefly at the top.",
+          "phaseProgress": 0.98,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 4,
+          "stageRole": "Controlled Return & Muscle Activation",
+          "title": "Lower Slowly to Full Stretch",
+          "instruction": "Extend your elbows smoothly over 2–3 seconds back down to a controlled near-straight arm hang, loading the lats, biceps, lower/mid traps, and forearms on every rep.",
+          "coachingCue": "Own the slow descent all the way down.",
+          "phaseProgress": 0.24,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        }
+      ],
+      "stepImages": [],
+      "instructionImages": {},
+      "mediaItems": []
+    },
+    {
       "id": "ex-lat-pulldown",
       "slug": "lat-pulldown",
       "name": "Lat Pulldown",
@@ -8685,8 +8903,8 @@
       "localMp4VideoPath": "/exercises/lat-pulldown/video.mp4",
       "hasLocalMp4Video": true,
       "youtubeUrl": "https://www.youtube.com/watch?v=CAwf7n6Luuc",
-      "mediaUrl": "/exercises/lat-pulldown/video.mp4",
-      "videoUrl": "/exercises/lat-pulldown/video.mp4",
+      "mediaUrl": "/exercises/lat-pulldown/video.mp4?v=2",
+      "videoUrl": "/exercises/lat-pulldown/video.mp4?v=2",
       "sideVideoUrl": null,
       "videoNotes": "Depress scapulae first and drive elbows down toward your sides.",
       "hasCustomVideo": true,
@@ -8957,6 +9175,216 @@
       ]
     },
     {
+      "id": "ex-close-grip-pulldown",
+      "slug": "close-grip-pulldown",
+      "name": "Close-Grip Pulldown",
+      "bodyPart": "Back",
+      "category": "Back",
+      "muscleGroupId": "mg-back",
+      "muscleGroup": {
+        "id": "mg-back",
+        "slug": "back",
+        "name": "Back",
+        "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+        "bodyRegion": "Upper Body",
+        "displayOrder": 2
+      },
+      "difficulty": "BEGINNER",
+      "exerciseType": "COMPOUND",
+      "forceType": "Pull",
+      "targetMusclePart": "Lower & Mid Lats",
+      "targetPortion": "Lower & Mid Lats (Close/Neutral Grip)",
+      "targetEquipment": "Cable Machine (V-Bar / Close Handle)",
+      "description": "A vertical cable pull performed with a narrow neutral V-bar or close underhand attachment that maximizes shoulder-extension range of motion to stretch and contract the lower latissimus dorsi.",
+      "startingPosition": "Adjust the thigh pad snugly over your quads, grasp the V-bar or close parallel handle with palms facing each other, sit upright with a slight 10–15° torso lean back, and extend your arms upward without shrugging your shoulders.",
+      "recommendedSets": "3 sets",
+      "recommendedReps": "10–12 reps",
+      "restDuration": "90 seconds",
+      "commonMistakes": [
+        "Swinging the torso backward like a horizontal row to heave heavy weight stacks downward",
+        "Letting the shoulders roll forward at the bottom of the pull instead of keeping your chest proud",
+        "Stopping elbows short of full upward overhead extension and cutting off the lat stretch"
+      ],
+      "safetyTips": [
+        "Depress your shoulder blades downward before bending your elbows so your lats initiate every rep.",
+        "Pull the handle smoothly toward your upper chest while keeping your elbows tracked tightly by your sides."
+      ],
+      "movementDifferences": "Keeps elbows tucked in the sagittal plane rather than flared out, increasing stretch and leverage for the lower lats and biceps.",
+      "advantages": [
+        "Long vertical range of motion deeply stretches the lower and outer lat fibers",
+        "Neutral close grip feels comfortable and joint-friendly for shoulders and wrists"
+      ],
+      "limitations": [
+        "Narrow path can bring the biceps in heavily if you pull with arms instead of driving elbows down"
+      ],
+      "isPopular": true,
+      "primaryMuscles": [
+        {
+          "id": "m-latissimus-dorsi",
+          "slug": "latissimus-dorsi",
+          "name": "Latissimus Dorsi",
+          "scientificName": "Latissimus Dorsi & Teres Major",
+          "bodySide": "BACK",
+          "svgRegionId": "latissimus-dorsi",
+          "shortDescription": "Broadest muscle of the back (\"lats\") creating the classic V-taper silhouette from under the armpits to the lower spine.",
+          "anatomicalFunction": "Shoulder adduction, extension, and internal rotation (pulling the upper arm down and back toward the hip).",
+          "trainingTip": "Think about driving your elbows down toward your front pockets rather than pulling with your hands and biceps.",
+          "muscleGroupId": "mg-back",
+          "muscleGroup": {
+            "id": "mg-back",
+            "slug": "back",
+            "name": "Back",
+            "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 2
+          },
+          "activationPercent": 94
+        }
+      ],
+      "secondaryMuscles": [
+        {
+          "id": "m-biceps",
+          "slug": "biceps",
+          "name": "Biceps",
+          "scientificName": "Biceps Brachii (Long & Short Heads) & Brachialis",
+          "bodySide": "FRONT",
+          "svgRegionId": "biceps",
+          "shortDescription": "Two-headed muscle on the front of the upper arm flanked by the deep brachialis that pushes the bicep peak upward.",
+          "anatomicalFunction": "Flexes the elbow joint and supinates the forearm (rotates palm upward).",
+          "trainingTip": "Avoid swinging your torso; keep elbows pinned or slightly behind the torso (incline curls) for maximum long-head stretch.",
+          "muscleGroupId": "mg-biceps",
+          "muscleGroup": {
+            "id": "mg-biceps",
+            "slug": "biceps",
+            "name": "Biceps",
+            "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+            "bodyRegion": "Arms",
+            "displayOrder": 4
+          },
+          "activationPercent": 72
+        },
+        {
+          "id": "m-trapezius",
+          "slug": "trapezius",
+          "name": "Trapezius",
+          "scientificName": "Musculus Trapezius (Superior, Middle & Inferior Fibers) & Rhomboids",
+          "bodySide": "BACK",
+          "svgRegionId": "trapezius",
+          "shortDescription": "Large kite-shaped upper- and mid-back muscle extending from the base of the skull to the mid-thoracic spine and clavicles.",
+          "anatomicalFunction": "Scapular elevation (shrugging), retraction (pinching shoulder blades), and upward rotation.",
+          "trainingTip": "Train horizontal rows and face pulls for middle/lower traps in addition to deadlifts and shrugs for upper traps.",
+          "muscleGroupId": "mg-back",
+          "muscleGroup": {
+            "id": "mg-back",
+            "slug": "back",
+            "name": "Back",
+            "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 2
+          },
+          "activationPercent": 68
+        },
+        {
+          "id": "m-rear-deltoids",
+          "slug": "rear-deltoids",
+          "name": "Rear Deltoids",
+          "scientificName": "Posterior Deltoideus, Infraspinatus & Teres Minor",
+          "bodySide": "BACK",
+          "svgRegionId": "rear-deltoids",
+          "shortDescription": "Posterior shoulder fibers and upper rotator cuff muscles essential for balanced 3D shoulders and healthy posture.",
+          "anatomicalFunction": "Horizontal shoulder abduction and external rotation of the upper arm.",
+          "trainingTip": "Use lighter loads with strict elbows-wide horizontal sweeps to avoid letting the larger trapezius take over.",
+          "muscleGroupId": "mg-shoulders",
+          "muscleGroup": {
+            "id": "mg-shoulders",
+            "slug": "shoulders",
+            "name": "Shoulders",
+            "description": "Multi-directional deltoid complex enabling overhead pressing, arm elevation, and 360-degree glenohumeral stability.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 3
+          },
+          "activationPercent": 52
+        }
+      ],
+      "equipment": [
+        {
+          "id": "eq-cable",
+          "slug": "cable-machine",
+          "name": "Cable Machine",
+          "category": "Cables & Pulleys",
+          "description": "Adjustable pulley system providing continuous tension throughout the entire range of motion.",
+          "exerciseCount": 12
+        }
+      ],
+      "fourStepImagePaths": [],
+      "localMp4VideoPath": "/exercises/close-grip-pulldown/video.mp4",
+      "hasLocalMp4Video": true,
+      "youtubeUrl": null,
+      "mediaUrl": "/exercises/close-grip-pulldown/video.mp4?v=1",
+      "videoUrl": "/exercises/close-grip-pulldown/video.mp4?v=1",
+      "sideVideoUrl": null,
+      "videoNotes": null,
+      "hasCustomVideo": false,
+      "videoUpdatedAt": null,
+      "instructions": [
+        {
+          "stepNumber": 1,
+          "stageRole": "Starting Position",
+          "title": "Lock Thighs & Full Overhead Lat Stretch",
+          "instruction": "Secure your knees under the thigh pads, grip the close V-bar attachment, brace your ribs gently down, and let your arms extend comfortably overhead to feel a stretch through your lats.",
+          "coachingCue": "Tall chest, knees locked in, arms fully stretched.",
+          "phaseProgress": 0.06,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 2,
+          "stageRole": "Movement / Execution",
+          "title": "Drive Elbows Straight Down Beside Ribs",
+          "instruction": "Initiate by depressing your shoulder blades and driving your elbows down cleanly toward your hips while keeping your torso angle steady.",
+          "coachingCue": "Push elbows down into your front pockets.",
+          "phaseProgress": 0.52,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 3,
+          "stageRole": "Peak Contraction",
+          "title": "Touch Upper Chest & Squeeze Lower Lats",
+          "instruction": "Bring the handle smoothly down to upper-chest or collarbone level without curling your wrists, holding for 1 full second as your lats, mid traps, and biceps contract hard.",
+          "coachingCue": "Lift sternum into handle and squeeze tight.",
+          "phaseProgress": 0.98,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 4,
+          "stageRole": "Controlled Return & Muscle Activation",
+          "title": "Control Ascent Back to Full Stretch",
+          "instruction": "Guide the cable attachment upward on a 2–3 second controlled eccentric count until elbows extend cleanly, maintaining smooth tension through the Lats, Biceps, Traps, and Rear Delts.",
+          "coachingCue": "Resist the stack smoothly all the way up.",
+          "phaseProgress": 0.24,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        }
+      ],
+      "stepImages": [],
+      "instructionImages": {},
+      "mediaItems": []
+    },
+    {
       "id": "ex-barbell-bent-over-row",
       "slug": "barbell-bent-over-row",
       "name": "Barbell Bent-Over Row",
@@ -9127,8 +9555,8 @@
       "localMp4VideoPath": "/exercises/barbell-bent-over-row/video.mp4",
       "hasLocalMp4Video": false,
       "youtubeUrl": "https://www.youtube.com/watch?v=FWJR5Ve8bnQ",
-      "mediaUrl": null,
-      "videoUrl": null,
+      "mediaUrl": "/exercises/barbell-bent-over-row/video.mp4?v=1",
+      "videoUrl": "/exercises/barbell-bent-over-row/video.mp4?v=1",
       "sideVideoUrl": null,
       "videoNotes": null,
       "hasCustomVideo": false,
@@ -9551,8 +9979,8 @@
       "localMp4VideoPath": "/exercises/seated-cable-row/video.mp4",
       "hasLocalMp4Video": false,
       "youtubeUrl": "https://www.youtube.com/watch?v=GZbfZ033f74",
-      "mediaUrl": null,
-      "videoUrl": null,
+      "mediaUrl": "/exercises/seated-cable-row/video.mp4?v=1",
+      "videoUrl": "/exercises/seated-cable-row/video.mp4?v=1",
       "sideVideoUrl": null,
       "videoNotes": null,
       "hasCustomVideo": false,
@@ -9807,6 +10235,442 @@
       ]
     },
     {
+      "id": "ex-chest-supported-row",
+      "slug": "chest-supported-row",
+      "name": "Chest-Supported Row",
+      "bodyPart": "Back",
+      "category": "Back",
+      "muscleGroupId": "mg-back",
+      "muscleGroup": {
+        "id": "mg-back",
+        "slug": "back",
+        "name": "Back",
+        "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+        "bodyRegion": "Upper Body",
+        "displayOrder": 2
+      },
+      "difficulty": "BEGINNER",
+      "exerciseType": "COMPOUND",
+      "forceType": "Pull",
+      "targetMusclePart": "Upper/Mid Traps, Rhomboids & Lats",
+      "targetPortion": "Mid/Lower Traps & Lats",
+      "targetEquipment": "Machine (Chest-Supported Pad)",
+      "description": "A torso-braced horizontal pulling movement performed with your sternum anchored firmly against an angled pad, isolating the middle/lower traps, rhomboids, and lats without fatiguing the lower back.",
+      "startingPosition": "Adjust the seat and chest pad so the top edge rests just below your collarbones while allowing a full forward reach at the start, brace your chest flat against the pad, and take an overhand or neutral grip on the handles.",
+      "recommendedSets": "3 sets",
+      "recommendedReps": "8–12 reps",
+      "restDuration": "90 seconds",
+      "commonMistakes": [
+        "Lifting your chest off the pad on the pull to heave extra weight with lower-back momentum",
+        "Shrugging the upper traps toward the ears rather than sliding the shoulder blades back cleanly",
+        "Cutting the bottom stretch short instead of letting the scapulae protract forward at full reach"
+      ],
+      "safetyTips": [
+        "Keep your sternum glued against the chest pad from the bottom stretch all the way through peak contraction.",
+        "Lead the pull by driving your elbows back toward your hips rather than yanking with your wrists."
+      ],
+      "movementDifferences": "Removes lumbar stability demands completely so you can push mid-back and lat sets safely close to muscular failure.",
+      "advantages": [
+        "Eliminates lower-back fatigue and torso swinging for pure upper- and mid-back stimulation",
+        "Ideal high-stability row option after heavy deadlifts or squats"
+      ],
+      "limitations": [
+        "Chest pad compression can restrict deep diaphragmatic breathing under very high reps"
+      ],
+      "isPopular": true,
+      "primaryMuscles": [
+        {
+          "id": "m-trapezius",
+          "slug": "trapezius",
+          "name": "Trapezius",
+          "scientificName": "Musculus Trapezius (Superior, Middle & Inferior Fibers) & Rhomboids",
+          "bodySide": "BACK",
+          "svgRegionId": "trapezius",
+          "shortDescription": "Large kite-shaped upper- and mid-back muscle extending from the base of the skull to the mid-thoracic spine and clavicles.",
+          "anatomicalFunction": "Scapular elevation (shrugging), retraction (pinching shoulder blades), and upward rotation.",
+          "trainingTip": "Train horizontal rows and face pulls for middle/lower traps in addition to deadlifts and shrugs for upper traps.",
+          "muscleGroupId": "mg-back",
+          "muscleGroup": {
+            "id": "mg-back",
+            "slug": "back",
+            "name": "Back",
+            "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 2
+          },
+          "activationPercent": 94
+        },
+        {
+          "id": "m-latissimus-dorsi",
+          "slug": "latissimus-dorsi",
+          "name": "Latissimus Dorsi",
+          "scientificName": "Latissimus Dorsi & Teres Major",
+          "bodySide": "BACK",
+          "svgRegionId": "latissimus-dorsi",
+          "shortDescription": "Broadest muscle of the back (\"lats\") creating the classic V-taper silhouette from under the armpits to the lower spine.",
+          "anatomicalFunction": "Shoulder adduction, extension, and internal rotation (pulling the upper arm down and back toward the hip).",
+          "trainingTip": "Think about driving your elbows down toward your front pockets rather than pulling with your hands and biceps.",
+          "muscleGroupId": "mg-back",
+          "muscleGroup": {
+            "id": "mg-back",
+            "slug": "back",
+            "name": "Back",
+            "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 2
+          },
+          "activationPercent": 88
+        }
+      ],
+      "secondaryMuscles": [
+        {
+          "id": "m-rear-deltoids",
+          "slug": "rear-deltoids",
+          "name": "Rear Deltoids",
+          "scientificName": "Posterior Deltoideus, Infraspinatus & Teres Minor",
+          "bodySide": "BACK",
+          "svgRegionId": "rear-deltoids",
+          "shortDescription": "Posterior shoulder fibers and upper rotator cuff muscles essential for balanced 3D shoulders and healthy posture.",
+          "anatomicalFunction": "Horizontal shoulder abduction and external rotation of the upper arm.",
+          "trainingTip": "Use lighter loads with strict elbows-wide horizontal sweeps to avoid letting the larger trapezius take over.",
+          "muscleGroupId": "mg-shoulders",
+          "muscleGroup": {
+            "id": "mg-shoulders",
+            "slug": "shoulders",
+            "name": "Shoulders",
+            "description": "Multi-directional deltoid complex enabling overhead pressing, arm elevation, and 360-degree glenohumeral stability.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 3
+          },
+          "activationPercent": 72
+        },
+        {
+          "id": "m-biceps",
+          "slug": "biceps",
+          "name": "Biceps",
+          "scientificName": "Biceps Brachii (Long & Short Heads) & Brachialis",
+          "bodySide": "FRONT",
+          "svgRegionId": "biceps",
+          "shortDescription": "Two-headed muscle on the front of the upper arm flanked by the deep brachialis that pushes the bicep peak upward.",
+          "anatomicalFunction": "Flexes the elbow joint and supinates the forearm (rotates palm upward).",
+          "trainingTip": "Avoid swinging your torso; keep elbows pinned or slightly behind the torso (incline curls) for maximum long-head stretch.",
+          "muscleGroupId": "mg-biceps",
+          "muscleGroup": {
+            "id": "mg-biceps",
+            "slug": "biceps",
+            "name": "Biceps",
+            "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+            "bodyRegion": "Arms",
+            "displayOrder": 4
+          },
+          "activationPercent": 66
+        }
+      ],
+      "equipment": [
+        {
+          "id": "eq-machine",
+          "slug": "machine",
+          "name": "Machine",
+          "category": "Selectorized / Plate-Loaded",
+          "description": "Guided-path resistance machines providing high stability so beginners can safely isolate target muscles.",
+          "exerciseCount": 10
+        },
+        {
+          "id": "eq-bench",
+          "slug": "bench",
+          "name": "Flat / Adjustable Bench",
+          "category": "Benches & Racks",
+          "description": "Padded support bench adjustable from flat (0°) to incline (15°–75°) or decline angles.",
+          "exerciseCount": 22
+        }
+      ],
+      "fourStepImagePaths": [],
+      "localMp4VideoPath": "/exercises/chest-supported-row/video.mp4",
+      "hasLocalMp4Video": true,
+      "youtubeUrl": null,
+      "mediaUrl": "/exercises/chest-supported-row/video.mp4?v=1",
+      "videoUrl": "/exercises/chest-supported-row/video.mp4?v=1",
+      "sideVideoUrl": null,
+      "videoNotes": null,
+      "hasCustomVideo": false,
+      "videoUpdatedAt": null,
+      "instructions": [
+        {
+          "stepNumber": 1,
+          "stageRole": "Starting Position",
+          "title": "Brace Chest on Pad & Reach Full Protraction",
+          "instruction": "Plant your feet firmly, press your chest flat against the support pad, grip the handles, and allow your shoulder blades to glide gently forward for a smooth full-lat stretch.",
+          "coachingCue": "Chest glued to pad, arms long at start.",
+          "phaseProgress": 0.06,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 2,
+          "stageRole": "Movement / Execution",
+          "title": "Drive Elbows Back Without Lifting Chest",
+          "instruction": "Pull smoothly by driving your elbows backward while keeping your ribs anchored on the pad and your shoulders depressed down away from your ears.",
+          "coachingCue": "Pull with elbows while chest stays anchored.",
+          "phaseProgress": 0.52,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 3,
+          "stageRole": "Peak Contraction",
+          "title": "Squeeze Shoulder Blades Together",
+          "instruction": "Retract your scapulae cleanly at the top of the stroke, holding for 1 full second to feel maximum contraction through your middle traps, rhomboids, and lats.",
+          "coachingCue": "Pinch shoulder blades together for 1 second.",
+          "phaseProgress": 0.98,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 4,
+          "stageRole": "Controlled Return & Muscle Activation",
+          "title": "Lower Under Control to Full Stretch",
+          "instruction": "Extend your arms forward on a 2–3 second controlled eccentric count until your shoulder blades glide cleanly apart, keeping continuous tension on the Traps, Lats, Rear Delts, and Biceps.",
+          "coachingCue": "Slow forward reach back to the pad stretch.",
+          "phaseProgress": 0.24,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        }
+      ],
+      "stepImages": [],
+      "instructionImages": {},
+      "mediaItems": []
+    },
+    {
+      "id": "ex-chest-supported-t-bar-row",
+      "slug": "chest-supported-t-bar-row",
+      "name": "Chest-Supported T-Bar Row",
+      "bodyPart": "Back",
+      "category": "Back",
+      "muscleGroupId": "mg-back",
+      "muscleGroup": {
+        "id": "mg-back",
+        "slug": "back",
+        "name": "Back",
+        "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+        "bodyRegion": "Upper Body",
+        "displayOrder": 2
+      },
+      "difficulty": "INTERMEDIATE",
+      "exerciseType": "COMPOUND",
+      "forceType": "Pull",
+      "targetMusclePart": "Mid/Upper Traps, Rhomboids & Lats",
+      "targetPortion": "Mid-Back Density & Lats",
+      "targetEquipment": "Machine (Plate-Loaded T-Bar)",
+      "description": "A plate-loaded, chest-supported lever row that allows heavy progressive overload across the trapezius, rhomboids, rear delts, and lats while bracing the torso flat on an angled pad.",
+      "startingPosition": "Adjust the footplate so your upper sternum rests cleanly against the top edge of the angled pad, lock your feet into the platform, and grasp either the wide overhand or narrow neutral T-bar handles.",
+      "recommendedSets": "3–4 sets",
+      "recommendedReps": "8–12 reps",
+      "restDuration": "90–120 seconds",
+      "commonMistakes": [
+        "Pushing your chest off the pad during the concentric pull to bounce heavy plates upward",
+        "Pulling with rounded shoulders instead of letting the scapulae protract cleanly and then pinch back",
+        "Loading too much weight and turning full-range mid-back rows into short half-reps"
+      ],
+      "safetyTips": [
+        "Select wide overhand handles to emphasize upper/mid traps and rear delts, or narrow neutral handles for lower-lat thickness.",
+        "Keep your ribcage planted on the pad and pause briefly when the handles reach peak contraction."
+      ],
+      "movementDifferences": "Combines the fixed arcing resistance of a plate-loaded T-bar lever arm with full torso bracing for thick mid-back development.",
+      "advantages": [
+        "Allows heavy bilateral back loading with zero lower-back shear",
+        "Dual handle orientations shift focus seamlessly between traps and lats"
+      ],
+      "limitations": [
+        "Requires a dedicated plate-loaded chest-supported T-bar row station"
+      ],
+      "isPopular": true,
+      "primaryMuscles": [
+        {
+          "id": "m-trapezius",
+          "slug": "trapezius",
+          "name": "Trapezius",
+          "scientificName": "Musculus Trapezius (Superior, Middle & Inferior Fibers) & Rhomboids",
+          "bodySide": "BACK",
+          "svgRegionId": "trapezius",
+          "shortDescription": "Large kite-shaped upper- and mid-back muscle extending from the base of the skull to the mid-thoracic spine and clavicles.",
+          "anatomicalFunction": "Scapular elevation (shrugging), retraction (pinching shoulder blades), and upward rotation.",
+          "trainingTip": "Train horizontal rows and face pulls for middle/lower traps in addition to deadlifts and shrugs for upper traps.",
+          "muscleGroupId": "mg-back",
+          "muscleGroup": {
+            "id": "mg-back",
+            "slug": "back",
+            "name": "Back",
+            "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 2
+          },
+          "activationPercent": 95
+        },
+        {
+          "id": "m-latissimus-dorsi",
+          "slug": "latissimus-dorsi",
+          "name": "Latissimus Dorsi",
+          "scientificName": "Latissimus Dorsi & Teres Major",
+          "bodySide": "BACK",
+          "svgRegionId": "latissimus-dorsi",
+          "shortDescription": "Broadest muscle of the back (\"lats\") creating the classic V-taper silhouette from under the armpits to the lower spine.",
+          "anatomicalFunction": "Shoulder adduction, extension, and internal rotation (pulling the upper arm down and back toward the hip).",
+          "trainingTip": "Think about driving your elbows down toward your front pockets rather than pulling with your hands and biceps.",
+          "muscleGroupId": "mg-back",
+          "muscleGroup": {
+            "id": "mg-back",
+            "slug": "back",
+            "name": "Back",
+            "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 2
+          },
+          "activationPercent": 88
+        }
+      ],
+      "secondaryMuscles": [
+        {
+          "id": "m-rear-deltoids",
+          "slug": "rear-deltoids",
+          "name": "Rear Deltoids",
+          "scientificName": "Posterior Deltoideus, Infraspinatus & Teres Minor",
+          "bodySide": "BACK",
+          "svgRegionId": "rear-deltoids",
+          "shortDescription": "Posterior shoulder fibers and upper rotator cuff muscles essential for balanced 3D shoulders and healthy posture.",
+          "anatomicalFunction": "Horizontal shoulder abduction and external rotation of the upper arm.",
+          "trainingTip": "Use lighter loads with strict elbows-wide horizontal sweeps to avoid letting the larger trapezius take over.",
+          "muscleGroupId": "mg-shoulders",
+          "muscleGroup": {
+            "id": "mg-shoulders",
+            "slug": "shoulders",
+            "name": "Shoulders",
+            "description": "Multi-directional deltoid complex enabling overhead pressing, arm elevation, and 360-degree glenohumeral stability.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 3
+          },
+          "activationPercent": 75
+        },
+        {
+          "id": "m-biceps",
+          "slug": "biceps",
+          "name": "Biceps",
+          "scientificName": "Biceps Brachii (Long & Short Heads) & Brachialis",
+          "bodySide": "FRONT",
+          "svgRegionId": "biceps",
+          "shortDescription": "Two-headed muscle on the front of the upper arm flanked by the deep brachialis that pushes the bicep peak upward.",
+          "anatomicalFunction": "Flexes the elbow joint and supinates the forearm (rotates palm upward).",
+          "trainingTip": "Avoid swinging your torso; keep elbows pinned or slightly behind the torso (incline curls) for maximum long-head stretch.",
+          "muscleGroupId": "mg-biceps",
+          "muscleGroup": {
+            "id": "mg-biceps",
+            "slug": "biceps",
+            "name": "Biceps",
+            "description": "Anterior upper-arm flexors responsible for elbow flexion, forearm supination, and pulling assistance.",
+            "bodyRegion": "Arms",
+            "displayOrder": 4
+          },
+          "activationPercent": 66
+        }
+      ],
+      "equipment": [
+        {
+          "id": "eq-machine",
+          "slug": "machine",
+          "name": "Machine",
+          "category": "Selectorized / Plate-Loaded",
+          "description": "Guided-path resistance machines providing high stability so beginners can safely isolate target muscles.",
+          "exerciseCount": 10
+        },
+        {
+          "id": "eq-bench",
+          "slug": "bench",
+          "name": "Flat / Adjustable Bench",
+          "category": "Benches & Racks",
+          "description": "Padded support bench adjustable from flat (0°) to incline (15°–75°) or decline angles.",
+          "exerciseCount": 22
+        }
+      ],
+      "fourStepImagePaths": [],
+      "localMp4VideoPath": "/exercises/chest-supported-t-bar-row/video.mp4",
+      "hasLocalMp4Video": true,
+      "youtubeUrl": null,
+      "mediaUrl": "/exercises/chest-supported-t-bar-row/video.mp4?v=1",
+      "videoUrl": "/exercises/chest-supported-t-bar-row/video.mp4?v=1",
+      "sideVideoUrl": null,
+      "videoNotes": null,
+      "hasCustomVideo": false,
+      "videoUpdatedAt": null,
+      "instructions": [
+        {
+          "stepNumber": 1,
+          "stageRole": "Starting Position",
+          "title": "Plant Feet & Anchor Sternum on Pad",
+          "instruction": "Lie prone against the chest support pad with feet locked firmly on the footplate, unrack the T-bar handles, and allow your arms to hang forward into a controlled scapular stretch.",
+          "coachingCue": "Sternum pinned to pad, shoulders relaxed forward.",
+          "phaseProgress": 0.06,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 2,
+          "stageRole": "Movement / Execution",
+          "title": "Arc Handles Up Toward Upper Abdomen",
+          "instruction": "Drive your elbows smoothly upward and back along the machine arc while keeping your head neutral and chest pressed firmly into the pad.",
+          "coachingCue": "Drive elbows back and keep chest firmly anchored.",
+          "phaseProgress": 0.52,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 3,
+          "stageRole": "Peak Contraction",
+          "title": "Pinch Rhomboids & Middle Traps",
+          "instruction": "Squeeze your shoulder blades hard together at the top of the lever arc for 1 full second so the middle traps, rhomboids, and rear deltoids reach peak tension.",
+          "coachingCue": "Hold peak squeeze for 1 full second without lifting torso.",
+          "phaseProgress": 0.98,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 4,
+          "stageRole": "Controlled Return & Muscle Activation",
+          "title": "Lower Slowly Along Lever Arc",
+          "instruction": "Control the T-bar downward over 2–3 seconds back into full scapular protraction, loading the Traps, Latissimus Dorsi, Rear Delts, and Biceps smoothly before starting the next rep.",
+          "coachingCue": "Slow stretch forward without letting plates slam.",
+          "phaseProgress": 0.24,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        }
+      ],
+      "stepImages": [],
+      "instructionImages": {},
+      "mediaItems": []
+    },
+    {
       "id": "ex-single-arm-dumbbell-row",
       "slug": "single-arm-dumbbell-row",
       "name": "Single-Arm Dumbbell Row",
@@ -9961,8 +10825,8 @@
       "localMp4VideoPath": "/exercises/single-arm-dumbbell-row/video.mp4",
       "hasLocalMp4Video": false,
       "youtubeUrl": "https://www.youtube.com/watch?v=pYcpY20QaE8",
-      "mediaUrl": null,
-      "videoUrl": null,
+      "mediaUrl": "/exercises/single-arm-dumbbell-row/video.mp4?v=1",
+      "videoUrl": "/exercises/single-arm-dumbbell-row/video.mp4?v=1",
       "sideVideoUrl": null,
       "videoNotes": null,
       "hasCustomVideo": false,
@@ -10429,8 +11293,8 @@
       "localMp4VideoPath": "/exercises/conventional-deadlift/video.mp4",
       "hasLocalMp4Video": false,
       "youtubeUrl": "https://www.youtube.com/watch?v=op9kVnSso6Q",
-      "mediaUrl": null,
-      "videoUrl": null,
+      "mediaUrl": "/exercises/conventional-deadlift/video.mp4?v=1",
+      "videoUrl": "/exercises/conventional-deadlift/video.mp4?v=1",
       "sideVideoUrl": null,
       "videoNotes": null,
       "hasCustomVideo": false,
@@ -10683,6 +11547,203 @@
           "updatedAt": "2026-11-30T00:00:00.000Z"
         }
       ]
+    },
+    {
+      "id": "ex-back-extension",
+      "slug": "back-extension",
+      "name": "Back Extension",
+      "bodyPart": "Back",
+      "category": "Back",
+      "muscleGroupId": "mg-back",
+      "muscleGroup": {
+        "id": "mg-back",
+        "slug": "back",
+        "name": "Back",
+        "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+        "bodyRegion": "Upper Body",
+        "displayOrder": 2
+      },
+      "difficulty": "BEGINNER",
+      "exerciseType": "COMPOUND",
+      "forceType": "Pull",
+      "targetMusclePart": "Lower Back, Glutes & Hamstrings",
+      "targetPortion": "Lower Back (Erector Spinae)",
+      "targetEquipment": "Bodyweight (Hyperextension Bench)",
+      "description": "A controlled hip- and spinal-extension movement performed on a 45-degree or Roman chair bench to strengthen the erector spinae, glutes, and hamstrings without heavy axial spinal compression.",
+      "startingPosition": "Adjust the thigh pad just below your hip crease so your pelvis can hinge freely, anchor your ankles securely under the rollers, cross your arms over your chest (or lightly place hands behind ears), and align head-to-heels in a straight neutral line.",
+      "recommendedSets": "3 sets",
+      "recommendedReps": "12–15 reps",
+      "restDuration": "60–90 seconds",
+      "commonMistakes": [
+        "Hyperextending past a straight torso-to-leg line and jamming the lumbar facet joints at the top",
+        "Setting the thigh pad too high, forcing lower-back rounding instead of pivoting at the hips",
+        "Swinging up rapidly with momentum rather than lifting under slow posterior-chain tension"
+      ],
+      "safetyTips": [
+        "Brace your abs lightly and stop each repetition as soon as your torso forms a straight line with your legs.",
+        "Squeeze your glutes first to initiate the upward return so your hips and lower back work together smoothly."
+      ],
+      "movementDifferences": "Targets the lumbar spinal erectors and glute-hamstring tie-in with minimal shear or compressive loading compared to heavy barbell hinges.",
+      "advantages": [
+        "Strengthens lower-back endurance and posture with low joint stress",
+        "Easy to progress from bodyweight to holding a plate or dumbbell at chest level"
+      ],
+      "limitations": [
+        "Requires access to a 45-degree back extension bench or Roman chair"
+      ],
+      "isPopular": true,
+      "primaryMuscles": [
+        {
+          "id": "m-lower-back",
+          "slug": "lower-back",
+          "name": "Lower Back (Erector Spinae)",
+          "scientificName": "Erector Spinae (Iliocostalis, Longissimus, Spinalis) & Multifidus",
+          "bodySide": "BACK",
+          "svgRegionId": "lower-back",
+          "shortDescription": "Twin muscular columns running parallel to the lumbar spine that hold the torso upright and protect the vertebrae.",
+          "anatomicalFunction": "Spinal extension and isometric anti-flexion stabilization during hinges, squats, and rows.",
+          "trainingTip": "Always brace your 360-degree core before hinging; let your hips move backward while keeping your lumbar spine neutral.",
+          "muscleGroupId": "mg-back",
+          "muscleGroup": {
+            "id": "mg-back",
+            "slug": "back",
+            "name": "Back",
+            "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+            "bodyRegion": "Upper Body",
+            "displayOrder": 2
+          },
+          "activationPercent": 95
+        }
+      ],
+      "secondaryMuscles": [
+        {
+          "id": "m-glutes",
+          "slug": "glutes",
+          "name": "Glutes",
+          "scientificName": "Gluteus Maximus, Gluteus Medius & Gluteus Minimus",
+          "bodySide": "BACK",
+          "svgRegionId": "glutes",
+          "shortDescription": "Powerful posterior hip complex responsible for hip thrusting power, single-leg balance, and knee tracking.",
+          "anatomicalFunction": "Hip extension, hip abduction, external rotation, and posterior pelvic stabilization.",
+          "trainingTip": "Combine deep-stretch hip movements (Romanian Deadlifts, Split Squats) with peak-contraction movements (Hip Thrusts).",
+          "muscleGroupId": "mg-glutes",
+          "muscleGroup": {
+            "id": "mg-glutes",
+            "slug": "glutes",
+            "name": "Glutes",
+            "description": "The body’s largest and most powerful hip extensors driving athletic power, pelvic alignment, and lower-back health.",
+            "bodyRegion": "Lower Body",
+            "displayOrder": 9
+          },
+          "activationPercent": 85
+        },
+        {
+          "id": "m-hamstrings",
+          "slug": "hamstrings",
+          "name": "Hamstrings",
+          "scientificName": "Biceps Femoris, Semitendinosus & Semimembranosus",
+          "bodySide": "BACK",
+          "svgRegionId": "hamstrings",
+          "shortDescription": "Three posterior thigh muscles crossing both the hip and knee joints, critical for sprinting and ACL knee stability.",
+          "anatomicalFunction": "Hip extension (hinging upright) and knee flexion (curling heel toward glutes).",
+          "trainingTip": "Complete hamstring development requires BOTH a hip-hinge movement (like RDL) and a knee-flexion movement (like Leg Curls).",
+          "muscleGroupId": "mg-legs",
+          "muscleGroup": {
+            "id": "mg-legs",
+            "slug": "legs",
+            "name": "Legs",
+            "description": "Primary lower-body engines comprising the quadriceps and hamstrings for squatting, hinging, and locomotion.",
+            "bodyRegion": "Lower Body",
+            "displayOrder": 8
+          },
+          "activationPercent": 78
+        }
+      ],
+      "equipment": [
+        {
+          "id": "eq-bodyweight",
+          "slug": "bodyweight",
+          "name": "Bodyweight",
+          "category": "Calisthenics",
+          "description": "Zero-equipment movements using your own body mass and gravity to build foundational relative strength.",
+          "exerciseCount": 15
+        },
+        {
+          "id": "eq-bench",
+          "slug": "bench",
+          "name": "Flat / Adjustable Bench",
+          "category": "Benches & Racks",
+          "description": "Padded support bench adjustable from flat (0°) to incline (15°–75°) or decline angles.",
+          "exerciseCount": 22
+        }
+      ],
+      "fourStepImagePaths": [],
+      "localMp4VideoPath": "/exercises/back-extension/video.mp4",
+      "hasLocalMp4Video": true,
+      "youtubeUrl": null,
+      "mediaUrl": "/exercises/back-extension/video.mp4?v=1",
+      "videoUrl": "/exercises/back-extension/video.mp4?v=1",
+      "sideVideoUrl": null,
+      "videoNotes": null,
+      "hasCustomVideo": false,
+      "videoUpdatedAt": null,
+      "instructions": [
+        {
+          "stepNumber": 1,
+          "stageRole": "Starting Position",
+          "title": "Set Pad Height & Neutral Line",
+          "instruction": "Position the front pad just below your hip bones so your torso can hinge cleanly from the hips, brace your core, and maintain a long neutral spine.",
+          "coachingCue": "Pad below hip crease, ribs tucked.",
+          "phaseProgress": 0.06,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 2,
+          "stageRole": "Movement / Execution",
+          "title": "Hinge Down Under Control",
+          "instruction": "Keeping your upper back flat and chin neutral, hinge forward from your hips until you feel a controlled stretch across the hamstrings and lower back.",
+          "coachingCue": "Pivot at the hips, keep back flat.",
+          "phaseProgress": 0.52,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 3,
+          "stageRole": "Peak Contraction",
+          "title": "Drive Through Glutes & Erectors",
+          "instruction": "Contract your glutes and spinal erectors to raise your torso smoothly until your body forms a straight plank-like line without overarching past neutral.",
+          "coachingCue": "Stop at a straight body line and squeeze glutes.",
+          "phaseProgress": 0.98,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        },
+        {
+          "stepNumber": 4,
+          "stageRole": "Controlled Return & Muscle Activation",
+          "title": "Lower Slowly & Repeat",
+          "instruction": "Pause for 1 second at top alignment, then lower slowly on a 2–3 second eccentric count while maintaining constant tension across the Lower Back, Glutes, and Hamstrings.",
+          "coachingCue": "Control every inch on the way down.",
+          "phaseProgress": 0.24,
+          "imageUrl": null,
+          "imageSource": null,
+          "objectKey": null,
+          "mimeType": null,
+          "fileSize": 0
+        }
+      ],
+      "stepImages": [],
+      "instructionImages": {},
+      "mediaItems": []
     },
     {
       "id": "ex-face-pull",
@@ -26567,8 +27628,8 @@
       },
       "stats": {
         "primaryExerciseCount": 5,
-        "secondaryExerciseCount": 8,
-        "totalExerciseCount": 13
+        "secondaryExerciseCount": 12,
+        "totalExerciseCount": 17
       }
     },
     {
@@ -26592,8 +27653,8 @@
       },
       "stats": {
         "primaryExerciseCount": 5,
-        "secondaryExerciseCount": 12,
-        "totalExerciseCount": 17
+        "secondaryExerciseCount": 13,
+        "totalExerciseCount": 18
       }
     },
     {
@@ -26716,9 +27777,9 @@
         "displayOrder": 2
       },
       "stats": {
-        "primaryExerciseCount": 3,
-        "secondaryExerciseCount": 12,
-        "totalExerciseCount": 15
+        "primaryExerciseCount": 5,
+        "secondaryExerciseCount": 14,
+        "totalExerciseCount": 19
       }
     },
     {
@@ -26741,9 +27802,9 @@
         "displayOrder": 2
       },
       "stats": {
-        "primaryExerciseCount": 5,
+        "primaryExerciseCount": 9,
         "secondaryExerciseCount": 2,
-        "totalExerciseCount": 7
+        "totalExerciseCount": 11
       }
     },
     {
@@ -26767,8 +27828,8 @@
       },
       "stats": {
         "primaryExerciseCount": 2,
-        "secondaryExerciseCount": 4,
-        "totalExerciseCount": 6
+        "secondaryExerciseCount": 7,
+        "totalExerciseCount": 9
       }
     },
     {
@@ -26816,9 +27877,9 @@
         "displayOrder": 2
       },
       "stats": {
-        "primaryExerciseCount": 1,
+        "primaryExerciseCount": 2,
         "secondaryExerciseCount": 5,
-        "totalExerciseCount": 6
+        "totalExerciseCount": 7
       }
     },
     {
@@ -26842,8 +27903,8 @@
       },
       "stats": {
         "primaryExerciseCount": 9,
-        "secondaryExerciseCount": 1,
-        "totalExerciseCount": 10
+        "secondaryExerciseCount": 2,
+        "totalExerciseCount": 11
       }
     },
     {
@@ -26867,8 +27928,8 @@
       },
       "stats": {
         "primaryExerciseCount": 3,
-        "secondaryExerciseCount": 8,
-        "totalExerciseCount": 11
+        "secondaryExerciseCount": 9,
+        "totalExerciseCount": 12
       }
     }
   ],
@@ -26937,9 +27998,9 @@
             "displayOrder": 2
           },
           "stats": {
-            "primaryExerciseCount": 3,
-            "secondaryExerciseCount": 12,
-            "totalExerciseCount": 15
+            "primaryExerciseCount": 5,
+            "secondaryExerciseCount": 14,
+            "totalExerciseCount": 19
           }
         },
         {
@@ -26962,9 +28023,9 @@
             "displayOrder": 2
           },
           "stats": {
-            "primaryExerciseCount": 5,
+            "primaryExerciseCount": 9,
             "secondaryExerciseCount": 2,
-            "totalExerciseCount": 7
+            "totalExerciseCount": 11
           }
         },
         {
@@ -26987,13 +28048,13 @@
             "displayOrder": 2
           },
           "stats": {
-            "primaryExerciseCount": 1,
+            "primaryExerciseCount": 2,
             "secondaryExerciseCount": 5,
-            "totalExerciseCount": 6
+            "totalExerciseCount": 7
           }
         }
       ],
-      "exerciseCount": 6
+      "exerciseCount": 11
     },
     {
       "id": "mg-shoulders",
@@ -27049,8 +28110,8 @@
           },
           "stats": {
             "primaryExerciseCount": 2,
-            "secondaryExerciseCount": 4,
-            "totalExerciseCount": 6
+            "secondaryExerciseCount": 7,
+            "totalExerciseCount": 9
           }
         }
       ],
@@ -27085,8 +28146,8 @@
           },
           "stats": {
             "primaryExerciseCount": 5,
-            "secondaryExerciseCount": 8,
-            "totalExerciseCount": 13
+            "secondaryExerciseCount": 12,
+            "totalExerciseCount": 17
           }
         }
       ],
@@ -27157,8 +28218,8 @@
           },
           "stats": {
             "primaryExerciseCount": 5,
-            "secondaryExerciseCount": 12,
-            "totalExerciseCount": 17
+            "secondaryExerciseCount": 13,
+            "totalExerciseCount": 18
           }
         }
       ],
@@ -27279,8 +28340,8 @@
           },
           "stats": {
             "primaryExerciseCount": 3,
-            "secondaryExerciseCount": 8,
-            "totalExerciseCount": 11
+            "secondaryExerciseCount": 9,
+            "totalExerciseCount": 12
           }
         }
       ],
@@ -27315,8 +28376,8 @@
           },
           "stats": {
             "primaryExerciseCount": 9,
-            "secondaryExerciseCount": 1,
-            "totalExerciseCount": 10
+            "secondaryExerciseCount": 2,
+            "totalExerciseCount": 11
           }
         }
       ],

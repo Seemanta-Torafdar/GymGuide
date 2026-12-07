@@ -15,6 +15,10 @@ import {
 } from 'lucide-react';
 import { SelectedMuscleCard } from '../components/anatomy/SelectedMuscleCard';
 import { ExerciseCard } from '../components/exercises/ExerciseCard';
+import {
+  ExerciseVisualDemo,
+  getExerciseCardImage,
+} from '../components/exercises/ExerciseVisualDemo';
 import { ExerciseDetailModal } from '../components/exercises/ExerciseDetailModal';
 import {
   YouTubePlayerModal,
@@ -57,9 +61,9 @@ function getMovementFamilyKey(ex) {
     return 'flat-press';
   }
   if (s.includes('dip')) return s.includes('tricep') ? 'tricep-dip' : 'decline-press';
-  if (s.includes('pulldown') || s.includes('pull-up')) return 'vertical-pull';
+  if (s.includes('pulldown') || s.includes('pull-up') || s.includes('chin-up')) return 'vertical-pull';
   if (s.includes('row')) return 'horizontal-row';
-  if (s.includes('deadlift') || s.includes('rdl')) return 'hinge';
+  if (s.includes('deadlift') || s.includes('rdl') || s.includes('back extension') || s.includes('hyperextension')) return 'hinge';
   if (s.includes('shoulder press') || s.includes('overhead barbell') || s.includes('arnold')) return 'overhead-press';
   if (s.includes('curl') && !s.includes('leg') && !s.includes('wrist')) return 'bicep-curl';
   if (s.includes('calf')) return 'calf-raise';
@@ -116,6 +120,7 @@ export default function ExerciseLibraryPage() {
   const [studioPerformTrigger, setStudioPerformTrigger] = useState(0);
   const [enlargedImageUrl, setEnlargedImageUrl] = useState(null);
   const [singleImageFallbackSlug, setSingleImageFallbackSlug] = useState(null);
+  const [singleImageFailedSlug, setSingleImageFailedSlug] = useState(null);
   const [studioMediaMode, setStudioMediaMode] = useState('VIDEO');
   const [isStudioYouTubeOpen, setIsStudioYouTubeOpen] = useState(false);
   const simulatorSectionRef = useRef(null);
@@ -735,16 +740,24 @@ export default function ExerciseLibraryPage() {
                 const directVideoSrc =
                   activeStudioExercise.videoUrl || activeStudioExercise.mediaUrl || '';
                 const hasDirectMp4 = /\.(mp4|webm|mov)(\?.*)?$/i.test(directVideoSrc);
+                const cardGuideUrl = getExerciseCardImage(activeStudioExercise.slug);
+                const hasKnownGuideImage =
+                  Boolean(cardGuideUrl) ||
+                  (Array.isArray(activeStudioExercise.fourStepImagePaths) &&
+                    activeStudioExercise.fourStepImagePaths.length > 0);
                 const primarySingleUrl = `/images/exercises/${activeStudioExercise.slug}/four-step-grid.webp?v=74`;
                 const fallbackSingleUrl = `/images/exercises/${activeStudioExercise.slug}/step-01-starting.webp?v=74`;
                 const displayImgUrl =
                   singleImageFallbackSlug === activeStudioExercise.slug
                     ? fallbackSingleUrl
                     : primarySingleUrl;
+                const imageCompletelyFailed =
+                  !hasKnownGuideImage ||
+                  singleImageFailedSlug === activeStudioExercise.slug;
 
                 return (
                   <div className="space-y-2">
-                    {hasDirectMp4 && (
+                    {hasDirectMp4 && !imageCompletelyFailed && (
                       <div className="flex items-center justify-end">
                         <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/10 border border-white/15">
                           <button
@@ -773,22 +786,24 @@ export default function ExerciseLibraryPage() {
                       </div>
                     )}
 
-                    {hasDirectMp4 && studioMediaMode === 'VIDEO' ? (
+                    {hasDirectMp4 && (studioMediaMode === 'VIDEO' || imageCompletelyFailed) ? (
                       <div className="relative rounded-2xl overflow-hidden border-2 border-[#18C978]/80 bg-[#0D1318] shadow-md">
                         <video
                           key={directVideoSrc}
                           src={directVideoSrc}
-                          poster={displayImgUrl}
+                          poster={cardGuideUrl || undefined}
                           controls
                           autoPlay
                           loop
                           muted
                           playsInline
-                          onError={() => setStudioMediaMode('IMAGE')}
+                          onError={() => {
+                            if (!imageCompletelyFailed) setStudioMediaMode('IMAGE');
+                          }}
                           className="w-full h-auto max-h-[640px] object-contain mx-auto block"
                         />
                       </div>
-                    ) : (
+                    ) : !imageCompletelyFailed ? (
                       <div
                         role="button"
                         tabIndex={0}
@@ -812,11 +827,20 @@ export default function ExerciseLibraryPage() {
                           onError={() => {
                             if (singleImageFallbackSlug !== activeStudioExercise.slug) {
                               setSingleImageFallbackSlug(activeStudioExercise.slug);
+                            } else {
+                              setSingleImageFailedSlug(activeStudioExercise.slug);
                             }
                           }}
                           className="w-full h-auto max-h-[640px] object-contain mx-auto block select-none"
                         />
                       </div>
+                    ) : (
+                      <ExerciseVisualDemo
+                        exercise={activeStudioExercise}
+                        size="hero"
+                        selectedEquipmentSlug={studioEquipmentSlug}
+                        heightClass="h-80 sm:h-[420px]"
+                      />
                     )}
                   </div>
                 );

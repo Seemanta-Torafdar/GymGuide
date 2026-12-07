@@ -20,7 +20,10 @@ import {
   ExternalLink,
   History,
 } from 'lucide-react';
-import { ExerciseVisualDemo } from '../components/exercises/ExerciseVisualDemo';
+import {
+  ExerciseVisualDemo,
+  getExerciseCardImage,
+} from '../components/exercises/ExerciseVisualDemo';
 import { FourStepVisualFormSequence } from '../components/exercises/FourStepVisualFormSequence';
 import { ExerciseWorkoutSimulator } from '../components/exercises/ExerciseWorkoutSimulator';
 import { MiniMuscleDiagram } from '../components/anatomy/MiniMuscleDiagram';
@@ -60,10 +63,14 @@ export default function ExerciseDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [useStepOneFallback, setUseStepOneFallback] = useState(false);
+  const [stepOneFailed, setStepOneFailed] = useState(false);
+  const [detailVideoFailed, setDetailVideoFailed] = useState(false);
   const [isYouTubeOpen, setIsYouTubeOpen] = useState(false);
 
   useEffect(() => {
     setUseStepOneFallback(false);
+    setStepOneFailed(false);
+    setDetailVideoFailed(false);
     setIsYouTubeOpen(false);
   }, [id]);
 
@@ -263,21 +270,68 @@ export default function ExerciseDetailPage() {
             )}
           </div>
 
-          <div className="rounded-2xl overflow-hidden border-2 border-[#789575]/60 bg-[#121820]">
-            <img
-              key={exercise.slug}
-              src={
-                useStepOneFallback
-                  ? `/images/exercises/${exercise.slug}/step-01-starting.webp?v=74`
-                  : `/images/exercises/${exercise.slug}/four-step-grid.webp?v=74`
-              }
-              alt={`${exercise.name} Visual Guide`}
-              onError={() => {
-                if (!useStepOneFallback) setUseStepOneFallback(true);
-              }}
-              className="w-full h-auto max-h-[640px] object-contain mx-auto block select-none"
-            />
-          </div>
+          {(() => {
+            const hasKnownGuideImage =
+              Boolean(getExerciseCardImage(exercise.slug)) ||
+              (Array.isArray(exercise.fourStepImagePaths) &&
+                exercise.fourStepImagePaths.length > 0);
+            const directVideoSrc = exercise.videoUrl || exercise.mediaUrl || '';
+            const hasDirectMp4 =
+              !detailVideoFailed &&
+              typeof directVideoSrc === 'string' &&
+              /\.(mp4|webm|mov)(\?.*)?$/i.test(directVideoSrc);
+            const showFallbackMedia = !hasKnownGuideImage || stepOneFailed;
+
+            if (!showFallbackMedia) {
+              return (
+                <div className="rounded-2xl overflow-hidden border-2 border-[#789575]/60 bg-[#121820]">
+                  <img
+                    key={exercise.slug}
+                    src={
+                      useStepOneFallback
+                        ? `/images/exercises/${exercise.slug}/step-01-starting.webp?v=74`
+                        : `/images/exercises/${exercise.slug}/four-step-grid.webp?v=74`
+                    }
+                    alt={`${exercise.name} Visual Guide`}
+                    onError={() => {
+                      if (!useStepOneFallback) {
+                        setUseStepOneFallback(true);
+                      } else {
+                        setStepOneFailed(true);
+                      }
+                    }}
+                    className="w-full h-auto max-h-[640px] object-contain mx-auto block select-none"
+                  />
+                </div>
+              );
+            }
+
+            if (hasDirectMp4) {
+              return (
+                <div className="rounded-2xl overflow-hidden border-2 border-[#789575]/60 bg-[#0D1318]">
+                  <video
+                    key={directVideoSrc}
+                    src={directVideoSrc}
+                    controls
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    onError={() => setDetailVideoFailed(true)}
+                    className="w-full h-auto max-h-[640px] object-contain mx-auto block"
+                  />
+                </div>
+              );
+            }
+
+            return (
+              <ExerciseVisualDemo
+                exercise={exercise}
+                size="hero"
+                heightClass="h-80 sm:h-[420px]"
+              />
+            );
+          })()}
         </div>
       </section>
 

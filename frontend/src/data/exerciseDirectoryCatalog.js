@@ -1,5 +1,5 @@
 /**
- * Complete 69-exercise catalog grouped serially by the 10 GymGuide body parts.
+ * Complete 74-exercise catalog grouped serially by the 10 GymGuide body parts.
  * Every slug matches an existing record in the backend /exercises database.
  */
 export const EXERCISE_DIRECTORY_GROUPS = [
@@ -50,12 +50,17 @@ export const EXERCISE_DIRECTORY_GROUPS = [
     bodyPart: 'Back',
     exercises: [
       { equipment: 'Cable', targetPortion: 'Upper Lats', name: 'Lat Pulldown', slug: 'lat-pulldown' },
+      { equipment: 'Cable', targetPortion: 'Lower & Mid Lats (Close/Neutral Grip)', name: 'Close-Grip Pulldown', slug: 'close-grip-pulldown' },
       { equipment: 'Cable', targetPortion: 'Rear Delt & Mid/Lower Traps', name: 'Face Pull', slug: 'face-pull' },
       { equipment: 'Cable', targetPortion: 'Upper/Mid/Lower Traps & Lower Lats', name: 'Seated Cable Row', slug: 'seated-cable-row' },
+      { equipment: 'Machine (Chest-Supported Pad)', targetPortion: 'Mid/Lower Traps & Lats', name: 'Chest-Supported Row', slug: 'chest-supported-row' },
+      { equipment: 'Machine (Plate-Loaded T-Bar)', targetPortion: 'Mid/Upper Traps, Rhomboids & Lats', name: 'Chest-Supported T-Bar Row', slug: 'chest-supported-t-bar-row' },
       { equipment: 'Dumbbells', targetPortion: 'Lower Lats', name: 'Single-Arm Dumbbell Row', slug: 'single-arm-dumbbell-row' },
       { equipment: 'Barbell', targetPortion: 'Lower Lats & Mid/Lower Traps', name: 'Barbell Bent-Over Row', slug: 'barbell-bent-over-row' },
       { equipment: 'Barbell', targetPortion: 'Lower Back, Glutes & Hamstrings', name: 'Conventional Deadlift', slug: 'conventional-deadlift' },
+      { equipment: 'Bodyweight (Hyperextension Bench)', targetPortion: 'Lower Back (Erector Spinae)', name: 'Back Extension', slug: 'back-extension' },
       { equipment: 'Bodyweight (Pull-Up Bar)', targetPortion: 'Upper Lats', name: 'Pull-Up', slug: 'pull-up' },
+      { equipment: 'Bodyweight (Pull-Up Bar)', targetPortion: 'Lats & Biceps (Supinated Grip)', name: 'Chin-Up', slug: 'chin-up' },
     ],
   },
   {

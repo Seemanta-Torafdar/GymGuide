@@ -115,7 +115,15 @@ export function resolveMovementPattern(exercise) {
   if (text.includes('seated') && text.includes('row')) return 'seated_row';
   if (text.includes('single-arm') && text.includes('row')) return 'single_arm_row';
   if (text.includes('row')) return 'row';
-  if (text.includes('deadlift') || text.includes('rdl')) return 'deadlift';
+  if (
+    text.includes('deadlift') ||
+    text.includes('rdl') ||
+    text.includes('back extension') ||
+    text.includes('back-extension') ||
+    text.includes('hyperextension')
+  ) {
+    return 'deadlift';
+  }
 
   // Shoulders
   if (
