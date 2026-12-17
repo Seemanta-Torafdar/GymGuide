@@ -813,12 +813,12 @@ export default function ExerciseLibraryPage() {
                         <video
                           key={directVideoSrc}
                           src={directVideoSrc}
-                          poster={cardGuideUrl || undefined}
                           controls
                           autoPlay
                           loop
                           muted
                           playsInline
+                          preload="auto"
                           onError={() => {
                             if (!imageCompletelyFailed) setStudioMediaMode('IMAGE');
                           }}

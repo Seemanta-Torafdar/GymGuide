@@ -1,5 +1,5 @@
 /**
- * Complete 92-exercise catalog grouped serially by the 10 GymGuide body parts.
+ * Complete 95-exercise catalog grouped serially by the 10 GymGuide body parts.
  * Every slug matches an existing record in the backend /exercises database.
  */
 export const EXERCISE_DIRECTORY_GROUPS = [
@@ -75,8 +75,9 @@ export const EXERCISE_DIRECTORY_GROUPS = [
       { equipment: 'Machine', targetPortion: 'Quads (Rectus Femoris & VMO Teardrop)', name: 'Seated Leg Extension', slug: 'seated-leg-extension' },
       { equipment: 'Machine', targetPortion: 'Hamstrings (Biceps Femoris & Inner Hamstrings)', name: 'Lying Hamstring Leg Curl', slug: 'lying-hamstring-leg-curl' },
       { equipment: 'Dumbbells / Bodyweight', targetPortion: 'Quads & Glutes', name: 'Bulgarian Split Squat', slug: 'bulgarian-split-squat' },
-      { equipment: 'Dumbbells / Bodyweight', targetPortion: 'Quads & Glutes', name: 'Walking Dumbbell Lunge', slug: 'walking-dumbbell-lunge' },
       { equipment: 'Barbell / Dumbbells', targetPortion: 'Hamstrings & Gluteus Maximus', name: 'Romanian Deadlift', slug: 'romanian-deadlift' },
+      { equipment: 'Dumbbells', targetPortion: 'Hamstrings & Gluteus Maximus', name: 'Dumbbell Romanian Deadlift', slug: 'dumbbell-romanian-deadlift' },
+      { equipment: 'Dumbbells / Bodyweight', targetPortion: 'Hamstrings & Gluteus Maximus', name: 'Single-Leg RDL', slug: 'single-leg-rdl' },
       { equipment: 'Barbell', targetPortion: 'Quads & Gluteus Maximus', name: 'Barbell Back Squat', slug: 'barbell-back-squat' },
     ],
   },
@@ -97,6 +98,7 @@ export const EXERCISE_DIRECTORY_GROUPS = [
     bodyPart: 'Calves',
     exercises: [
       { equipment: 'Machine (Machine / Smith)', targetPortion: 'Upper Calf (Medial & Lateral Gastrocnemius)', name: 'Standing Machine Calf Raise', slug: 'standing-machine-calf-raise' },
+      { equipment: 'Machine (Smith Machine)', targetPortion: 'Upper Calf (Medial & Lateral Gastrocnemius)', name: 'Smith Machine Calf Raise', slug: 'smith-machine-calf-raise' },
       { equipment: 'Machine', targetPortion: 'Upper Calf (Medial & Lateral Gastrocnemius)', name: 'Leg Press Calf Press', slug: 'leg-press-calf-press' },
       { equipment: 'Machine', targetPortion: 'Lower Calf (Soleus)', name: 'Seated Calf Raise', slug: 'seated-calf-raise' },
       { equipment: 'Dumbbells / Bodyweight', targetPortion: 'Upper Calf (Medial & Lateral Gastrocnemius)', name: 'Single-Leg Dumbbell Calf Raise', slug: 'single-leg-dumbbell-calf-raise' },
@@ -160,6 +162,7 @@ export const EXERCISE_DIRECTORY_GROUPS = [
       { equipment: 'Cable', targetPortion: 'Upper Abs (Rectus Abdominis)', name: 'Kneeling Cable Crunch', slug: 'kneeling-cable-crunch' },
       { equipment: 'Dumbbells / Bodyweight', targetPortion: 'Obliques', name: 'Weighted Russian Twist', slug: 'weighted-russian-twist' },
       { equipment: 'Bodyweight', targetPortion: 'Upper Abs (Core Bracing)', name: 'Forearm Plank', slug: 'forearm-plank' },
+      { equipment: 'Bodyweight', targetPortion: 'Obliques (Lateral Core)', name: 'Side Plank', slug: 'side-plank' },
       { equipment: 'Bodyweight', targetPortion: 'Upper Abs & Obliques', name: 'Bicycle Crunch', slug: 'bicycle-crunch' },
       { equipment: 'Bodyweight (Pull-Up Bar)', targetPortion: 'Lower Abs', name: 'Hanging Leg Raise', slug: 'hanging-leg-raise' },
       { equipment: 'Ab Wheel', targetPortion: 'Upper Abs (+ Serratus & Lats)', name: 'Ab Wheel Rollout', slug: 'ab-wheel-rollout' },

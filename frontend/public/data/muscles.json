@@ -95,8 +95,8 @@
                     },
                     "stats": {
                               "primaryExerciseCount": 11,
-                              "secondaryExerciseCount": 20,
-                              "totalExerciseCount": 31
+                              "secondaryExerciseCount": 21,
+                              "totalExerciseCount": 32
                     }
           },
           {
@@ -120,8 +120,8 @@
                     },
                     "stats": {
                               "primaryExerciseCount": 5,
-                              "secondaryExerciseCount": 9,
-                              "totalExerciseCount": 14
+                              "secondaryExerciseCount": 10,
+                              "totalExerciseCount": 15
                     }
           },
           {
@@ -144,9 +144,9 @@
                               "displayOrder": 7
                     },
                     "stats": {
-                              "primaryExerciseCount": 2,
+                              "primaryExerciseCount": 3,
                               "secondaryExerciseCount": 5,
-                              "totalExerciseCount": 7
+                              "totalExerciseCount": 8
                     }
           },
           {
@@ -169,9 +169,9 @@
                               "displayOrder": 8
                     },
                     "stats": {
-                              "primaryExerciseCount": 6,
+                              "primaryExerciseCount": 5,
                               "secondaryExerciseCount": 2,
-                              "totalExerciseCount": 8
+                              "totalExerciseCount": 7
                     }
           },
           {
@@ -194,8 +194,8 @@
                               "displayOrder": 10
                     },
                     "stats": {
-                              "primaryExerciseCount": 4,
-                              "secondaryExerciseCount": 6,
+                              "primaryExerciseCount": 5,
+                              "secondaryExerciseCount": 5,
                               "totalExerciseCount": 10
                     }
           },
@@ -220,8 +220,8 @@
                     },
                     "stats": {
                               "primaryExerciseCount": 6,
-                              "secondaryExerciseCount": 17,
-                              "totalExerciseCount": 23
+                              "secondaryExerciseCount": 19,
+                              "totalExerciseCount": 25
                     }
           },
           {
@@ -320,8 +320,8 @@
                     },
                     "stats": {
                               "primaryExerciseCount": 2,
-                              "secondaryExerciseCount": 6,
-                              "totalExerciseCount": 8
+                              "secondaryExerciseCount": 8,
+                              "totalExerciseCount": 10
                     }
           },
           {
@@ -344,9 +344,9 @@
                               "displayOrder": 9
                     },
                     "stats": {
-                              "primaryExerciseCount": 9,
+                              "primaryExerciseCount": 10,
                               "secondaryExerciseCount": 2,
-                              "totalExerciseCount": 11
+                              "totalExerciseCount": 12
                     }
           },
           {
@@ -369,9 +369,9 @@
                               "displayOrder": 8
                     },
                     "stats": {
-                              "primaryExerciseCount": 3,
-                              "secondaryExerciseCount": 9,
-                              "totalExerciseCount": 12
+                              "primaryExerciseCount": 5,
+                              "secondaryExerciseCount": 8,
+                              "totalExerciseCount": 13
                     }
           }
 ]

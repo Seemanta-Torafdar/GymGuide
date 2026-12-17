@@ -335,6 +335,7 @@ export default function ExerciseDetailPage() {
                     loop
                     muted
                     playsInline
+                    preload="auto"
                     onError={() => setDetailVideoFailed(true)}
                     className="w-full h-auto max-h-[640px] object-contain mx-auto block"
                   />

@@ -164,12 +164,11 @@ export function ExerciseCard({
             <video
               key={directVideoSrc}
               src={directVideoSrc}
-              poster={cardImageUrl || undefined}
               autoPlay
               loop
               muted
               playsInline
-              preload="metadata"
+              preload="auto"
               onError={() => setVideoFailed(true)}
               className="w-full h-full object-contain block pointer-events-none select-none"
             />

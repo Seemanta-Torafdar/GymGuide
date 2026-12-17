@@ -22583,10 +22583,10 @@
                               "/images/exercises/hanging-leg-raise/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/hanging-leg-raise/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=hdng3Nm1x_E",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/hanging-leg-raise/video.mp4?v=1",
+                    "videoUrl": "/exercises/hanging-leg-raise/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -22943,10 +22943,10 @@
                               "/images/exercises/kneeling-cable-crunch/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/kneeling-cable-crunch/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=2fbujeH3F0E",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/kneeling-cable-crunch/video.mp4?v=1",
+                    "videoUrl": "/exercises/kneeling-cable-crunch/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -23325,10 +23325,10 @@
                               "/images/exercises/forearm-plank/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/forearm-plank/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=pSHjTRCQxIw",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/forearm-plank/video.mp4?v=1",
+                    "videoUrl": "/exercises/forearm-plank/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -23583,6 +23583,174 @@
                     ]
           },
           {
+                    "id": "ex-side-plank",
+                    "slug": "side-plank",
+                    "name": "Side Plank",
+                    "bodyPart": "Abs",
+                    "category": "Abs",
+                    "muscleGroupId": "mg-abs",
+                    "muscleGroup": {
+                              "id": "mg-abs",
+                              "slug": "abs",
+                              "name": "Abs",
+                              "description": "Anterior and lateral core musculature stabilizing the trunk, transferring force, and flexing/rotating the spine.",
+                              "bodyRegion": "Core",
+                              "displayOrder": 7
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "STABILITY",
+                    "forceType": "Static",
+                    "targetMusclePart": "Obliques (Lateral Core)",
+                    "targetPortion": "Obliques (Lateral Core)",
+                    "targetEquipment": "Bodyweight",
+                    "description": "An isometric anti-lateral-flexion core exercise targeting the external and internal obliques, quadratus lumborum, and lateral hip stabilizers.",
+                    "startingPosition": "Lie on one side with your legs extended straight and feet stacked (or staggered), prop your upper body on your bottom forearm with the elbow stacked directly beneath your shoulder, and keep your top arm along your hip.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "30–45 seconds per side",
+                    "restDuration": "45–60 seconds",
+                    "commonMistakes": [
+                              "Allowing the bottom hip to sag downward toward the floor as fatigue builds",
+                              "Rolling the shoulders or chest forward instead of keeping the torso stacked sideways",
+                              "Placing the supporting elbow too far away from the shoulder joint"
+                    ],
+                    "safetyTips": [
+                              "Stack your bottom elbow directly under the shoulder to keep joint loading comfortable.",
+                              "Squeeze your glutes and brace your lateral core tightly before lifting your hips into a straight head-to-heel line."
+                    ],
+                    "movementDifferences": "Loads anti-lateral-flexion stability along the side waist (obliques) rather than anterior anti-extension (front plank).",
+                    "advantages": [
+                              "Isolates the obliques and lateral spinal stabilizers with zero equipment required",
+                              "Improves frontal-plane core stiffness and lower-back resilience"
+                    ],
+                    "limitations": [
+                              "Static isometric hold must be balanced symmetrically across both left and right sides"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-obliques",
+                                        "slug": "obliques",
+                                        "name": "Obliques",
+                                        "scientificName": "Obliquus Externus & Internus Abdominis",
+                                        "bodySide": "FRONT",
+                                        "svgRegionId": "obliques",
+                                        "shortDescription": "Diagonal muscular sheets framing the sides of the waist that cinch the midsection and control torso rotation.",
+                                        "anatomicalFunction": "Trunk rotation, lateral flexion, and anti-rotation core stabilization under heavy loads.",
+                                        "trainingTip": "Combine rotational movements with anti-rotation stability drills and controlled breath exhalation at peak contraction.",
+                                        "muscleGroupId": "mg-abs",
+                                        "muscleGroup": {
+                                                  "id": "mg-abs",
+                                                  "slug": "abs",
+                                                  "name": "Abs",
+                                                  "description": "Anterior and lateral core musculature stabilizing the trunk, transferring force, and flexing/rotating the spine.",
+                                                  "bodyRegion": "Core",
+                                                  "displayOrder": 7
+                                        },
+                                        "activationPercent": 95
+                              }
+                    ],
+                    "secondaryMuscles": [
+                              {
+                                        "id": "m-rectus-abdominis",
+                                        "slug": "rectus-abdominis",
+                                        "name": "Rectus Abdominis",
+                                        "scientificName": "Rectus Abdominis & Transversus Abdominis",
+                                        "bodySide": "FRONT",
+                                        "svgRegionId": "rectus-abdominis",
+                                        "shortDescription": "Paired segmented vertical muscle wall (\"six-pack\") spanning from the pubic crest to the fifth-seventh ribs.",
+                                        "anatomicalFunction": "Spinal flexion (curling ribcage toward pelvis), posterior pelvic tilt, and intra-abdominal bracing.",
+                                        "trainingTip": "Focus on curling the spine vertebra by vertebra rather than just flexing at the hip flexors with a flat back.",
+                                        "muscleGroupId": "mg-abs",
+                                        "muscleGroup": {
+                                                  "id": "mg-abs",
+                                                  "slug": "abs",
+                                                  "name": "Abs",
+                                                  "description": "Anterior and lateral core musculature stabilizing the trunk, transferring force, and flexing/rotating the spine.",
+                                                  "bodyRegion": "Core",
+                                                  "displayOrder": 7
+                                        },
+                                        "activationPercent": 75
+                              }
+                    ],
+                    "equipment": [
+                              {
+                                        "id": "eq-bodyweight",
+                                        "slug": "bodyweight",
+                                        "name": "Bodyweight",
+                                        "category": "Calisthenics",
+                                        "description": "Zero-equipment movements using your own body mass and gravity to build foundational relative strength.",
+                                        "exerciseCount": 15
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": null,
+                    "hasLocalMp4Video": false,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/side-plank/image.jpg?v=1",
+                    "videoUrl": "/exercises/side-plank/image.jpg?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Align Side-Lying Forearm & Stacked Legs",
+                                        "instruction": "Lie on one side with your forearm flat and elbow anchored directly underneath your shoulder, legs fully extended straight and stacked cleanly together.",
+                                        "coachingCue": "Elbow stacked under shoulder, straight side line.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Drive Bottom Forearm Down & Lift Hips",
+                                        "instruction": "Brace your obliques and glutes tightly, then press your bottom forearm and foot edge into the floor to raise your hips off the ground into one rigid diagonal line.",
+                                        "coachingCue": "Lift hips cleanly from head to heels.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Hold Straight Lateral Plank Without Hip Sag",
+                                        "instruction": "Maintain maximal tension through the underside obliques while keeping hips square, chest open sideways, and neck neutral for 30–45 seconds per side.",
+                                        "coachingCue": "Keep underside obliques tight and hips lifted.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Lower Slowly & Switch Sides Symmetrically",
+                                        "instruction": "Lower your hips gently back to the floor with control, switch to the opposite forearm, and repeat for balanced Obliques and Rectus Abdominis stabilization.",
+                                        "coachingCue": "Controlled lower; train both sides evenly.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
+          },
+          {
                     "id": "ex-weighted-russian-twist",
                     "slug": "weighted-russian-twist",
                     "name": "Weighted Russian Twist",
@@ -23694,8 +23862,8 @@
                     "localMp4VideoPath": "/exercises/weighted-russian-twist/video.mp4",
                     "hasLocalMp4Video": false,
                     "youtubeUrl": "https://www.youtube.com/watch?v=wkD8rjkodUI",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/weighted-russian-twist/image.jpg?v=1",
+                    "videoUrl": "/exercises/weighted-russian-twist/image.jpg?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -24432,10 +24600,10 @@
                               "/images/exercises/bicycle-crunch/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/bicycle-crunch/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=9FGilxCbdz8",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/bicycle-crunch/video.mp4?v=1",
+                    "videoUrl": "/exercises/bicycle-crunch/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -24879,10 +25047,10 @@
                               "/images/exercises/barbell-back-squat/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/barbell-back-squat/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=ultWZbUMPL8",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/barbell-back-squat/video.mp4?v=1",
+                    "videoUrl": "/exercises/barbell-back-squat/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": "Brace core 360° and track knees in line with toes.",
                     "hasCustomVideo": false,
@@ -25311,10 +25479,10 @@
                               "/images/exercises/romanian-deadlift/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/romanian-deadlift/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=JCXUYuzwNrM",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/romanian-deadlift/video.mp4?v=1",
+                    "videoUrl": "/exercises/romanian-deadlift/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -25569,6 +25737,476 @@
                     ]
           },
           {
+                    "id": "ex-dumbbell-romanian-deadlift",
+                    "slug": "dumbbell-romanian-deadlift",
+                    "name": "Dumbbell Romanian Deadlift",
+                    "bodyPart": "Legs",
+                    "category": "Legs",
+                    "muscleGroupId": "mg-legs",
+                    "muscleGroup": {
+                              "id": "mg-legs",
+                              "slug": "legs",
+                              "name": "Legs",
+                              "description": "Primary lower-body engines comprising the quadriceps and hamstrings for squatting, hinging, and locomotion.",
+                              "bodyRegion": "Lower Body",
+                              "displayOrder": 8
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "COMPOUND",
+                    "forceType": "Pull",
+                    "targetMusclePart": "Hamstrings & Gluteus Maximus",
+                    "targetPortion": "Hamstrings & Gluteus Maximus",
+                    "targetEquipment": "Dumbbells",
+                    "description": "A loaded hip-hinge posterior-chain movement using a pair of dumbbells kept close to the thighs to isolate the hamstrings and glutes with natural wrist and shoulder freedom.",
+                    "startingPosition": "Stand hip-width apart holding a dumbbell in each hand in front of your thighs with palms facing your body, unlock your knees into a soft 15-degree bend, brace your core, and set your shoulders down and back.",
+                    "recommendedSets": "3–4 sets",
+                    "recommendedReps": "10–12 reps",
+                    "restDuration": "90 seconds",
+                    "commonMistakes": [
+                              "Dropping the hips into a squat instead of pushing the glutes smoothly backward",
+                              "Letting the dumbbells swing forward away from your legs, loading the lower back",
+                              "Rounding the lumbar spine near the bottom after hamstring hip-hinge range finishes"
+                    ],
+                    "safetyTips": [
+                              "Keep both dumbbells grazing along the front of your thighs and shins and stop lowering once your hips stop traveling backward (around mid-shin).",
+                              "Keep your neck neutral in line with your braced spine rather than cranking your head upward."
+                    ],
+                    "movementDifferences": "Using independent dumbbells allows your hands to contour slightly around the outer thighs for comfortable shoulder alignment compared with a rigid straight barbell.",
+                    "advantages": [
+                              "Freedom to position weights slightly to the sides reduces lower-back shear strain",
+                              "Quickly scaled up or down in home and commercial gyms without needing a barbell rack"
+                    ],
+                    "limitations": [
+                              "Heavier hamstring overload can become grip-limited before hamstring failure"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-hamstrings",
+                                        "slug": "hamstrings",
+                                        "name": "Hamstrings",
+                                        "scientificName": "Biceps Femoris, Semitendinosus & Semimembranosus",
+                                        "bodySide": "BACK",
+                                        "svgRegionId": "hamstrings",
+                                        "shortDescription": "Three posterior thigh muscles crossing both the hip and knee joints, critical for sprinting and ACL knee stability.",
+                                        "anatomicalFunction": "Hip extension (hinging upright) and knee flexion (curling heel toward glutes).",
+                                        "trainingTip": "Complete hamstring development requires BOTH a hip-hinge movement (like RDL) and a knee-flexion movement (like Leg Curls).",
+                                        "muscleGroupId": "mg-legs",
+                                        "muscleGroup": {
+                                                  "id": "mg-legs",
+                                                  "slug": "legs",
+                                                  "name": "Legs",
+                                                  "description": "Primary lower-body engines comprising the quadriceps and hamstrings for squatting, hinging, and locomotion.",
+                                                  "bodyRegion": "Lower Body",
+                                                  "displayOrder": 8
+                                        },
+                                        "activationPercent": 96
+                              },
+                              {
+                                        "id": "m-glutes",
+                                        "slug": "glutes",
+                                        "name": "Glutes",
+                                        "scientificName": "Gluteus Maximus, Gluteus Medius & Gluteus Minimus",
+                                        "bodySide": "BACK",
+                                        "svgRegionId": "glutes",
+                                        "shortDescription": "Powerful posterior hip complex responsible for hip thrusting power, single-leg balance, and knee tracking.",
+                                        "anatomicalFunction": "Hip extension, hip abduction, external rotation, and posterior pelvic stabilization.",
+                                        "trainingTip": "Combine deep-stretch hip movements (Romanian Deadlifts, Split Squats) with peak-contraction movements (Hip Thrusts).",
+                                        "muscleGroupId": "mg-glutes",
+                                        "muscleGroup": {
+                                                  "id": "mg-glutes",
+                                                  "slug": "glutes",
+                                                  "name": "Glutes",
+                                                  "description": "The body’s largest and most powerful hip extensors driving athletic power, pelvic alignment, and lower-back health.",
+                                                  "bodyRegion": "Lower Body",
+                                                  "displayOrder": 9
+                                        },
+                                        "activationPercent": 90
+                              }
+                    ],
+                    "secondaryMuscles": [
+                              {
+                                        "id": "m-lower-back",
+                                        "slug": "lower-back",
+                                        "name": "Lower Back (Erector Spinae)",
+                                        "scientificName": "Erector Spinae (Iliocostalis, Longissimus, Spinalis) & Multifidus",
+                                        "bodySide": "BACK",
+                                        "svgRegionId": "lower-back",
+                                        "shortDescription": "Twin muscular columns running parallel to the lumbar spine that hold the torso upright and protect the vertebrae.",
+                                        "anatomicalFunction": "Spinal extension and isometric anti-flexion stabilization during hinges, squats, and rows.",
+                                        "trainingTip": "Always brace your 360-degree core before hinging; let your hips move backward while keeping your lumbar spine neutral.",
+                                        "muscleGroupId": "mg-back",
+                                        "muscleGroup": {
+                                                  "id": "mg-back",
+                                                  "slug": "back",
+                                                  "name": "Back",
+                                                  "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+                                                  "bodyRegion": "Upper Body",
+                                                  "displayOrder": 2
+                                        },
+                                        "activationPercent": 75
+                              },
+                              {
+                                        "id": "m-forearms",
+                                        "slug": "forearms",
+                                        "name": "Forearms",
+                                        "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+                                        "bodySide": "BOTH",
+                                        "svgRegionId": "forearms",
+                                        "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+                                        "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+                                        "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+                                        "muscleGroupId": "mg-forearms",
+                                        "muscleGroup": {
+                                                  "id": "mg-forearms",
+                                                  "slug": "forearms",
+                                                  "name": "Forearms",
+                                                  "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 6
+                                        },
+                                        "activationPercent": 70
+                              },
+                              {
+                                        "id": "m-trapezius",
+                                        "slug": "trapezius",
+                                        "name": "Trapezius",
+                                        "scientificName": "Musculus Trapezius (Superior, Middle & Inferior Fibers) & Rhomboids",
+                                        "bodySide": "BACK",
+                                        "svgRegionId": "trapezius",
+                                        "shortDescription": "Large kite-shaped upper- and mid-back muscle extending from the base of the skull to the mid-thoracic spine and clavicles.",
+                                        "anatomicalFunction": "Scapular elevation (shrugging), retraction (pinching shoulder blades), and upward rotation.",
+                                        "trainingTip": "Train horizontal rows and face pulls for middle/lower traps in addition to deadlifts and shrugs for upper traps.",
+                                        "muscleGroupId": "mg-back",
+                                        "muscleGroup": {
+                                                  "id": "mg-back",
+                                                  "slug": "back",
+                                                  "name": "Back",
+                                                  "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+                                                  "bodyRegion": "Upper Body",
+                                                  "displayOrder": 2
+                                        },
+                                        "activationPercent": 60
+                              }
+                    ],
+                    "equipment": [
+                              {
+                                        "id": "eq-dumbbell",
+                                        "slug": "dumbbell",
+                                        "name": "Dumbbell",
+                                        "category": "Free Weights",
+                                        "description": "Handheld independent free weights ideal for correcting left/right imbalances and allowing natural joint paths.",
+                                        "exerciseCount": 20
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/dumbbell-romanian-deadlift/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/dumbbell-romanian-deadlift/video.mp4?v=1",
+                    "videoUrl": "/exercises/dumbbell-romanian-deadlift/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Set Hip-Width Stance & Soft Knee Angle",
+                                        "instruction": "Stand tall holding dumbbells in front of your thighs, brace your abdominals, depress your lats to keep weights close, and maintain a soft 15-degree knee bend.",
+                                        "coachingCue": "Soft knees, lats tight, weights close to thighs.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Push Hips Backward With Neutral Spine",
+                                        "instruction": "Drive your hips horizontally backward while shaving the dumbbells slowly down along your thighs and upper shins without bending your knees further.",
+                                        "coachingCue": "Hinge hips back cleanly; weights graze legs.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Feel Deep Hamstring Stretch & Drive Hips Forward",
+                                        "instruction": "Pause briefly at maximum backward hip hinge (mid-shin height) with a flat back, then squeeze your glutes and hamstrings powerfully to drive your hips forward back upright.",
+                                        "coachingCue": "Pause in hamstring stretch, drive hips through.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Finish Tall Standing Without Overarching Back",
+                                        "instruction": "Lock in glute contraction smoothly at the top without hyperextending the lower spine, maintaining continuous engagement across Hamstrings, Glutes, and Lower Back.",
+                                        "coachingCue": "Stand tall cleanly with glutes locked and spine neutral.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
+          },
+          {
+                    "id": "ex-single-leg-rdl",
+                    "slug": "single-leg-rdl",
+                    "name": "Single-Leg RDL",
+                    "bodyPart": "Legs",
+                    "category": "Legs",
+                    "muscleGroupId": "mg-legs",
+                    "muscleGroup": {
+                              "id": "mg-legs",
+                              "slug": "legs",
+                              "name": "Legs",
+                              "description": "Primary lower-body engines comprising the quadriceps and hamstrings for squatting, hinging, and locomotion.",
+                              "bodyRegion": "Lower Body",
+                              "displayOrder": 8
+                    },
+                    "difficulty": "INTERMEDIATE",
+                    "exerciseType": "COMPOUND",
+                    "forceType": "Pull",
+                    "targetMusclePart": "Hamstrings & Gluteus Maximus",
+                    "targetPortion": "Hamstrings & Gluteus Maximus",
+                    "targetEquipment": "Dumbbells / Bodyweight",
+                    "description": "A unilateral hip-hinge balance exercise targeting the working hamstring, gluteus maximus, and gluteus medius hip stabilizers while eliminating left-to-right lower-body strength asymmetries.",
+                    "startingPosition": "Stand tall on one working foot with a soft 15-degree knee bend (holding a dumbbell or kettlebell in the opposite hand, a dumbbell in each hand, or using bodyweight), square your hips forward, and lightly hover your trailing toes behind you.",
+                    "recommendedSets": "3 sets",
+                    "recommendedReps": "8–10 reps per leg",
+                    "restDuration": "60–90 seconds",
+                    "commonMistakes": [
+                              "Opening and rotating the elevated rear hip outward toward the wall instead of keeping both hip bones level",
+                              "Rounding the upper or lower spine forward while reaching too low toward the floor",
+                              "Bending the standing knee excessively into a single-leg squat rather than hinging back"
+                    ],
+                    "safetyTips": [
+                              "Cue your elevated back-leg toes to point straight down at the floor so your pelvis stays level over your stance leg.",
+                              "Lightly touch the trailing foot near a wall or rack if needed while mastering pure unilateral hip-hinge balance."
+                    ],
+                    "movementDifferences": "Places full load on a single leg in an unstable tripod-free stance, firing gluteus medius and ankle/core stabilizers far more intensely than bilateral RDLs.",
+                    "advantages": [
+                              "Rapidly exposes and corrects left/right hamstring and glute strength imbalances",
+                              "Develops powerful single-leg balance, pelvic anti-rotation, and runner/field-sport stability"
+                    ],
+                    "limitations": [
+                              "Balance demands can cap maximal loading compared with supported bilateral Romanian deadlifts"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-hamstrings",
+                                        "slug": "hamstrings",
+                                        "name": "Hamstrings",
+                                        "scientificName": "Biceps Femoris, Semitendinosus & Semimembranosus",
+                                        "bodySide": "BACK",
+                                        "svgRegionId": "hamstrings",
+                                        "shortDescription": "Three posterior thigh muscles crossing both the hip and knee joints, critical for sprinting and ACL knee stability.",
+                                        "anatomicalFunction": "Hip extension (hinging upright) and knee flexion (curling heel toward glutes).",
+                                        "trainingTip": "Complete hamstring development requires BOTH a hip-hinge movement (like RDL) and a knee-flexion movement (like Leg Curls).",
+                                        "muscleGroupId": "mg-legs",
+                                        "muscleGroup": {
+                                                  "id": "mg-legs",
+                                                  "slug": "legs",
+                                                  "name": "Legs",
+                                                  "description": "Primary lower-body engines comprising the quadriceps and hamstrings for squatting, hinging, and locomotion.",
+                                                  "bodyRegion": "Lower Body",
+                                                  "displayOrder": 8
+                                        },
+                                        "activationPercent": 95
+                              },
+                              {
+                                        "id": "m-glutes",
+                                        "slug": "glutes",
+                                        "name": "Glutes",
+                                        "scientificName": "Gluteus Maximus, Gluteus Medius & Gluteus Minimus",
+                                        "bodySide": "BACK",
+                                        "svgRegionId": "glutes",
+                                        "shortDescription": "Powerful posterior hip complex responsible for hip thrusting power, single-leg balance, and knee tracking.",
+                                        "anatomicalFunction": "Hip extension, hip abduction, external rotation, and posterior pelvic stabilization.",
+                                        "trainingTip": "Combine deep-stretch hip movements (Romanian Deadlifts, Split Squats) with peak-contraction movements (Hip Thrusts).",
+                                        "muscleGroupId": "mg-glutes",
+                                        "muscleGroup": {
+                                                  "id": "mg-glutes",
+                                                  "slug": "glutes",
+                                                  "name": "Glutes",
+                                                  "description": "The body’s largest and most powerful hip extensors driving athletic power, pelvic alignment, and lower-back health.",
+                                                  "bodyRegion": "Lower Body",
+                                                  "displayOrder": 9
+                                        },
+                                        "activationPercent": 92
+                              }
+                    ],
+                    "secondaryMuscles": [
+                              {
+                                        "id": "m-lower-back",
+                                        "slug": "lower-back",
+                                        "name": "Lower Back (Erector Spinae)",
+                                        "scientificName": "Erector Spinae (Iliocostalis, Longissimus, Spinalis) & Multifidus",
+                                        "bodySide": "BACK",
+                                        "svgRegionId": "lower-back",
+                                        "shortDescription": "Twin muscular columns running parallel to the lumbar spine that hold the torso upright and protect the vertebrae.",
+                                        "anatomicalFunction": "Spinal extension and isometric anti-flexion stabilization during hinges, squats, and rows.",
+                                        "trainingTip": "Always brace your 360-degree core before hinging; let your hips move backward while keeping your lumbar spine neutral.",
+                                        "muscleGroupId": "mg-back",
+                                        "muscleGroup": {
+                                                  "id": "mg-back",
+                                                  "slug": "back",
+                                                  "name": "Back",
+                                                  "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+                                                  "bodyRegion": "Upper Body",
+                                                  "displayOrder": 2
+                                        },
+                                        "activationPercent": 75
+                              },
+                              {
+                                        "id": "m-forearms",
+                                        "slug": "forearms",
+                                        "name": "Forearms",
+                                        "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
+                                        "bodySide": "BOTH",
+                                        "svgRegionId": "forearms",
+                                        "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
+                                        "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
+                                        "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
+                                        "muscleGroupId": "mg-forearms",
+                                        "muscleGroup": {
+                                                  "id": "mg-forearms",
+                                                  "slug": "forearms",
+                                                  "name": "Forearms",
+                                                  "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
+                                                  "bodyRegion": "Arms",
+                                                  "displayOrder": 6
+                                        },
+                                        "activationPercent": 70
+                              },
+                              {
+                                        "id": "m-trapezius",
+                                        "slug": "trapezius",
+                                        "name": "Trapezius",
+                                        "scientificName": "Musculus Trapezius (Superior, Middle & Inferior Fibers) & Rhomboids",
+                                        "bodySide": "BACK",
+                                        "svgRegionId": "trapezius",
+                                        "shortDescription": "Large kite-shaped upper- and mid-back muscle extending from the base of the skull to the mid-thoracic spine and clavicles.",
+                                        "anatomicalFunction": "Scapular elevation (shrugging), retraction (pinching shoulder blades), and upward rotation.",
+                                        "trainingTip": "Train horizontal rows and face pulls for middle/lower traps in addition to deadlifts and shrugs for upper traps.",
+                                        "muscleGroupId": "mg-back",
+                                        "muscleGroup": {
+                                                  "id": "mg-back",
+                                                  "slug": "back",
+                                                  "name": "Back",
+                                                  "description": "Complex posterior chain network governing pulling strength, posture, scapular control, and spinal protection.",
+                                                  "bodyRegion": "Upper Body",
+                                                  "displayOrder": 2
+                                        },
+                                        "activationPercent": 60
+                              }
+                    ],
+                    "equipment": [
+                              {
+                                        "id": "eq-dumbbell",
+                                        "slug": "dumbbell",
+                                        "name": "Dumbbell",
+                                        "category": "Free Weights",
+                                        "description": "Handheld independent free weights ideal for correcting left/right imbalances and allowing natural joint paths.",
+                                        "exerciseCount": 20
+                              },
+                              {
+                                        "id": "eq-bodyweight",
+                                        "slug": "bodyweight",
+                                        "name": "Bodyweight",
+                                        "category": "Calisthenics",
+                                        "description": "Zero-equipment movements using your own body mass and gravity to build foundational relative strength.",
+                                        "exerciseCount": 15
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/single-leg-rdl/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/single-leg-rdl/video.mp4?v=1",
+                    "videoUrl": "/exercises/single-leg-rdl/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Establish Soft-Knee Single-Leg Balance",
+                                        "instruction": "Root your stance foot firmly into the floor with a soft 15-degree knee bend, square both hips forward, brace your core, and keep the dumbbell(s) close to your front thigh.",
+                                        "coachingCue": "Root stance foot, square hips, brace core.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Hinge Hips Back & Extend Trail Leg Behind",
+                                        "instruction": "Push your hips smoothly backward while lifting your free leg straight behind you like a seesaw, lowering torso and leg together as one rigid plank with neutral spine.",
+                                        "coachingCue": "Move torso and back leg as one rigid seesaw.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Pause Near Parallel With Square Pelvis",
+                                        "instruction": "Stop just shy of torso parallel (mid-shin height) once you feel a deep stretch through the standing hamstring without twisting your pelvis outward.",
+                                        "coachingCue": "Deep standing hamstring stretch; keep hips square.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Drive Through Heel Back to Tall Stand",
+                                        "instruction": "Push through your mid-foot and heel and squeeze your glute to snap your hips back upright smoothly, training Hamstrings, Glutes, and Core Stabilizers evenly per side.",
+                                        "coachingCue": "Drive through heel and lock hips tall.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
+          },
+          {
                     "id": "ex-45-degree-leg-press",
                     "slug": "45-degree-leg-press",
                     "name": "45-Degree Leg Press",
@@ -25715,10 +26353,10 @@
                               "/images/exercises/45-degree-leg-press/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/45-degree-leg-press/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=IZxyjW7MPJQ",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/45-degree-leg-press/video.mp4?v=1",
+                    "videoUrl": "/exercises/45-degree-leg-press/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -26134,8 +26772,8 @@
                     "localMp4VideoPath": "/exercises/bulgarian-split-squat/video.mp4",
                     "hasLocalMp4Video": false,
                     "youtubeUrl": "https://www.youtube.com/watch?v=2C-uNgKwPLE",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/bulgarian-split-squat/image.jpg?v=1",
+                    "videoUrl": "/exercises/bulgarian-split-squat/image.jpg?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -26493,10 +27131,10 @@
                               "/images/exercises/lying-hamstring-leg-curl/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/lying-hamstring-leg-curl/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=1Tq3QdYUuHs",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/lying-hamstring-leg-curl/video.mp4?v=1",
+                    "videoUrl": "/exercises/lying-hamstring-leg-curl/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -26832,10 +27470,10 @@
                               "/images/exercises/seated-leg-extension/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/seated-leg-extension/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=YyvSfVjQeL0",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/seated-leg-extension/video.mp4?v=1",
+                    "videoUrl": "/exercises/seated-leg-extension/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -27085,436 +27723,6 @@
                                         "targetMusclePart": "Quads (Rectus Femoris & VMO Teardrop)",
                                         "streamUrl": "/images/exercises/seated-leg-extension/step-04-return-muscle.webp?v=4",
                                         "signedUrl": "/images/exercises/seated-leg-extension/step-04-return-muscle.webp?v=4",
-                                        "updatedAt": "2026-11-30T00:00:00.000Z"
-                              }
-                    ]
-          },
-          {
-                    "id": "ex-walking-dumbbell-lunge",
-                    "slug": "walking-dumbbell-lunge",
-                    "name": "Walking Dumbbell Lunge",
-                    "bodyPart": "Legs",
-                    "category": "Legs",
-                    "muscleGroupId": "mg-legs",
-                    "muscleGroup": {
-                              "id": "mg-legs",
-                              "slug": "legs",
-                              "name": "Legs",
-                              "description": "Primary lower-body engines comprising the quadriceps and hamstrings for squatting, hinging, and locomotion.",
-                              "bodyRegion": "Lower Body",
-                              "displayOrder": 8
-                    },
-                    "difficulty": "BEGINNER",
-                    "exerciseType": "COMPOUND",
-                    "forceType": "Push",
-                    "targetMusclePart": "Quads & Glutes",
-                    "targetPortion": "Quads & Glutes",
-                    "targetEquipment": "Dumbbells / Bodyweight",
-                    "description": "A dynamic unilateral lower-body exercise that builds athletic quadriceps, glutes, hip stability, and coordination.",
-                    "startingPosition": "Stand tall with feet hip-width apart holding dumbbells at your sides (or bodyweight only), shoulders pulled back and gaze forward.",
-                    "recommendedSets": "3 sets",
-                    "recommendedReps": "10–12 steps per leg",
-                    "restDuration": "75 seconds",
-                    "commonMistakes": [
-                              "Banging the back knee hard into the gym floor",
-                              "Stepping in a narrow tightrope line instead of maintaining hip-width tracks"
-                    ],
-                    "safetyTips": [
-                              "Stop your back knee 1 inch above the floor on every step for smooth, continuous muscular control."
-                    ],
-                    "movementDifferences": "Combines single-leg deceleration, deep knee/hip flexion, and forward propulsion.",
-                    "advantages": [
-                              "Trains balance, glute-hamstring tie-in, and quadriceps in a functional walking pattern"
-                    ],
-                    "limitations": [
-                              "Requires open floor space (can be done as Stationary Reverse Lunges in tight spaces)"
-                    ],
-                    "isPopular": false,
-                    "primaryMuscles": [
-                              {
-                                        "id": "m-quadriceps",
-                                        "slug": "quadriceps",
-                                        "name": "Quadriceps",
-                                        "scientificName": "Quadriceps Femoris (Rectus Femoris, Vastus Lateralis, Medialis, Intermedius)",
-                                        "bodySide": "FRONT",
-                                        "svgRegionId": "quadriceps",
-                                        "shortDescription": "Four powerful muscles forming the front of the thigh that absorb impact and propel the body upward from a squat.",
-                                        "anatomicalFunction": "Knee extension (straightening the leg) and hip flexion (via the bi-articular rectus femoris).",
-                                        "trainingTip": "Maximize safely controlled knee flexion depth in squats and split squats to recruit the full length of the quad fibers.",
-                                        "muscleGroupId": "mg-legs",
-                                        "muscleGroup": {
-                                                  "id": "mg-legs",
-                                                  "slug": "legs",
-                                                  "name": "Legs",
-                                                  "description": "Primary lower-body engines comprising the quadriceps and hamstrings for squatting, hinging, and locomotion.",
-                                                  "bodyRegion": "Lower Body",
-                                                  "displayOrder": 8
-                                        },
-                                        "activationPercent": 92
-                              },
-                              {
-                                        "id": "m-glutes",
-                                        "slug": "glutes",
-                                        "name": "Glutes",
-                                        "scientificName": "Gluteus Maximus, Gluteus Medius & Gluteus Minimus",
-                                        "bodySide": "BACK",
-                                        "svgRegionId": "glutes",
-                                        "shortDescription": "Powerful posterior hip complex responsible for hip thrusting power, single-leg balance, and knee tracking.",
-                                        "anatomicalFunction": "Hip extension, hip abduction, external rotation, and posterior pelvic stabilization.",
-                                        "trainingTip": "Combine deep-stretch hip movements (Romanian Deadlifts, Split Squats) with peak-contraction movements (Hip Thrusts).",
-                                        "muscleGroupId": "mg-glutes",
-                                        "muscleGroup": {
-                                                  "id": "mg-glutes",
-                                                  "slug": "glutes",
-                                                  "name": "Glutes",
-                                                  "description": "The body’s largest and most powerful hip extensors driving athletic power, pelvic alignment, and lower-back health.",
-                                                  "bodyRegion": "Lower Body",
-                                                  "displayOrder": 9
-                                        },
-                                        "activationPercent": 89
-                              }
-                    ],
-                    "secondaryMuscles": [
-                              {
-                                        "id": "m-hamstrings",
-                                        "slug": "hamstrings",
-                                        "name": "Hamstrings",
-                                        "scientificName": "Biceps Femoris, Semitendinosus & Semimembranosus",
-                                        "bodySide": "BACK",
-                                        "svgRegionId": "hamstrings",
-                                        "shortDescription": "Three posterior thigh muscles crossing both the hip and knee joints, critical for sprinting and ACL knee stability.",
-                                        "anatomicalFunction": "Hip extension (hinging upright) and knee flexion (curling heel toward glutes).",
-                                        "trainingTip": "Complete hamstring development requires BOTH a hip-hinge movement (like RDL) and a knee-flexion movement (like Leg Curls).",
-                                        "muscleGroupId": "mg-legs",
-                                        "muscleGroup": {
-                                                  "id": "mg-legs",
-                                                  "slug": "legs",
-                                                  "name": "Legs",
-                                                  "description": "Primary lower-body engines comprising the quadriceps and hamstrings for squatting, hinging, and locomotion.",
-                                                  "bodyRegion": "Lower Body",
-                                                  "displayOrder": 8
-                                        },
-                                        "activationPercent": 65
-                              },
-                              {
-                                        "id": "m-calves",
-                                        "slug": "calves",
-                                        "name": "Calves",
-                                        "scientificName": "Gastrocnemius (Medial & Lateral Heads) & Soleus",
-                                        "bodySide": "BOTH",
-                                        "svgRegionId": "calves",
-                                        "shortDescription": "Diamond-shaped gastrocnemius and deep soleus muscle on the lower leg that power walking, running, and jumping.",
-                                        "anatomicalFunction": "Ankle plantarflexion (pointing toes downward / rising onto balls of the feet).",
-                                        "trainingTip": "Pause for 2 full seconds at the bottom stretch of every rep to eliminate Achilles tendon bounce and force muscle work.",
-                                        "muscleGroupId": "mg-calves",
-                                        "muscleGroup": {
-                                                  "id": "mg-calves",
-                                                  "slug": "calves",
-                                                  "name": "Calves",
-                                                  "description": "Lower-leg plantarflexors providing ankle stability, explosive push-off, and lower-limb shock absorption.",
-                                                  "bodyRegion": "Lower Body",
-                                                  "displayOrder": 10
-                                        },
-                                        "activationPercent": 55
-                              },
-                              {
-                                        "id": "m-forearms",
-                                        "slug": "forearms",
-                                        "name": "Forearms",
-                                        "scientificName": "Brachioradialis, Flexor Carpi Radialis & Extensor Digitorum",
-                                        "bodySide": "BOTH",
-                                        "svgRegionId": "forearms",
-                                        "shortDescription": "Multi-compartment muscles running from the lower humerus to the wrist and fingers, crucial for grip strength.",
-                                        "anatomicalFunction": "Wrist flexion, wrist extension, radial/ulnar deviation, and isometric crushing/supporting grip.",
-                                        "trainingTip": "Train both heavy loaded carries (Farmer’s Walks) and high-rep wrist curls/reverse curls for balanced forearm thickness.",
-                                        "muscleGroupId": "mg-forearms",
-                                        "muscleGroup": {
-                                                  "id": "mg-forearms",
-                                                  "slug": "forearms",
-                                                  "name": "Forearms",
-                                                  "description": "Dense network of wrist flexors, extensors, and brachioradialis providing grip endurance and wrist control.",
-                                                  "bodyRegion": "Arms",
-                                                  "displayOrder": 6
-                                        },
-                                        "activationPercent": 50
-                              }
-                    ],
-                    "equipment": [
-                              {
-                                        "id": "eq-dumbbell",
-                                        "slug": "dumbbell",
-                                        "name": "Dumbbell",
-                                        "category": "Free Weights",
-                                        "description": "Handheld independent free weights ideal for correcting left/right imbalances and allowing natural joint paths."
-                              },
-                              {
-                                        "id": "eq-bodyweight",
-                                        "slug": "bodyweight",
-                                        "name": "Bodyweight",
-                                        "category": "Calisthenics",
-                                        "description": "Zero-equipment movements using your own body mass and gravity to build foundational relative strength."
-                              }
-                    ],
-                    "fourStepImagePaths": [
-                              "/images/exercises/walking-dumbbell-lunge/step-01-starting.webp?v=4",
-                              "/images/exercises/walking-dumbbell-lunge/step-02-movement.webp?v=4",
-                              "/images/exercises/walking-dumbbell-lunge/step-03-contraction.webp?v=4",
-                              "/images/exercises/walking-dumbbell-lunge/step-04-return-muscle.webp?v=4"
-                    ],
-                    "localMp4VideoPath": "/exercises/walking-dumbbell-lunge/video.mp4",
-                    "hasLocalMp4Video": false,
-                    "youtubeUrl": "https://www.youtube.com/watch?v=D7KaRcUTQeE",
-                    "mediaUrl": null,
-                    "videoUrl": null,
-                    "sideVideoUrl": null,
-                    "videoNotes": null,
-                    "hasCustomVideo": false,
-                    "videoUpdatedAt": null,
-                    "instructions": [
-                              {
-                                        "stepNumber": 1,
-                                        "stageRole": "Starting Position",
-                                        "title": "Step Forward on Hip-Width Tracks",
-                                        "instruction": "Take a controlled stride forward with your right leg while keeping your torso tall and braced. Stand tall with feet hip-width apart holding dumbbells at your sides (or bodyweight only), shoulders pulled back and gaze forward.",
-                                        "coachingCue": "Step on train tracks, not a tightrope.",
-                                        "phaseProgress": 0.06,
-                                        "imageUrl": "/images/exercises/walking-dumbbell-lunge/step-01-starting.webp?v=4",
-                                        "imageSource": "minio",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-01-starting.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000
-                              },
-                              {
-                                        "stepNumber": 2,
-                                        "stageRole": "Movement / Execution",
-                                        "title": "Lower to Dual 90° Knees",
-                                        "instruction": "Bend both knees simultaneously until your front thigh is parallel to the floor and your rear knee hovers 1 inch off the ground.",
-                                        "coachingCue": "Front shin stays balanced over mid-foot.",
-                                        "phaseProgress": 0.52,
-                                        "imageUrl": "/images/exercises/walking-dumbbell-lunge/step-02-movement.webp?v=4",
-                                        "imageSource": "minio",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-02-movement.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000
-                              },
-                              {
-                                        "stepNumber": 3,
-                                        "stageRole": "Peak Contraction",
-                                        "title": "Drive Forward Into Next Stride",
-                                        "instruction": "Push through your front heel/mid-foot to bring your back foot forward directly into the next alternating lunge step. Pause briefly at peak contraction to fully engage Quadriceps and Glutes.",
-                                        "coachingCue": "Stay tall—do not collapse chest.",
-                                        "phaseProgress": 0.98,
-                                        "imageUrl": "/images/exercises/walking-dumbbell-lunge/step-03-contraction.webp?v=4",
-                                        "imageSource": "minio",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-03-contraction.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000
-                              },
-                              {
-                                        "stepNumber": 4,
-                                        "stageRole": "Controlled Return & Muscle Activation",
-                                        "title": "Controlled Return & Muscle Activation",
-                                        "instruction": "Transition cleanly back to the starting posture over 2–3 seconds while breathing rhythmically. Notice primary tension across Quadriceps and Glutes supported by Hamstrings, Calves, and Forearms.",
-                                        "coachingCue": "Exhale through peak drive; inhale smoothly on the controlled return.",
-                                        "phaseProgress": 0.24,
-                                        "imageUrl": "/images/exercises/walking-dumbbell-lunge/step-04-return-muscle.webp?v=4",
-                                        "imageSource": "minio",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-04-return-muscle.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000
-                              }
-                    ],
-                    "stepImages": [
-                              {
-                                        "stepNumber": 1,
-                                        "stageRole": "Starting Position",
-                                        "title": "Step Forward on Hip-Width Tracks",
-                                        "instruction": "Take a controlled stride forward with your right leg while keeping your torso tall and braced. Stand tall with feet hip-width apart holding dumbbells at your sides (or bodyweight only), shoulders pulled back and gaze forward.",
-                                        "coachingCue": "Step on train tracks, not a tightrope.",
-                                        "phaseProgress": 0.06,
-                                        "imageUrl": "/images/exercises/walking-dumbbell-lunge/step-01-starting.webp?v=4",
-                                        "imageSource": "minio",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-01-starting.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000
-                              },
-                              {
-                                        "stepNumber": 2,
-                                        "stageRole": "Movement / Execution",
-                                        "title": "Lower to Dual 90° Knees",
-                                        "instruction": "Bend both knees simultaneously until your front thigh is parallel to the floor and your rear knee hovers 1 inch off the ground.",
-                                        "coachingCue": "Front shin stays balanced over mid-foot.",
-                                        "phaseProgress": 0.52,
-                                        "imageUrl": "/images/exercises/walking-dumbbell-lunge/step-02-movement.webp?v=4",
-                                        "imageSource": "minio",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-02-movement.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000
-                              },
-                              {
-                                        "stepNumber": 3,
-                                        "stageRole": "Peak Contraction",
-                                        "title": "Drive Forward Into Next Stride",
-                                        "instruction": "Push through your front heel/mid-foot to bring your back foot forward directly into the next alternating lunge step. Pause briefly at peak contraction to fully engage Quadriceps and Glutes.",
-                                        "coachingCue": "Stay tall—do not collapse chest.",
-                                        "phaseProgress": 0.98,
-                                        "imageUrl": "/images/exercises/walking-dumbbell-lunge/step-03-contraction.webp?v=4",
-                                        "imageSource": "minio",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-03-contraction.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000
-                              },
-                              {
-                                        "stepNumber": 4,
-                                        "stageRole": "Controlled Return & Muscle Activation",
-                                        "title": "Controlled Return & Muscle Activation",
-                                        "instruction": "Transition cleanly back to the starting posture over 2–3 seconds while breathing rhythmically. Notice primary tension across Quadriceps and Glutes supported by Hamstrings, Calves, and Forearms.",
-                                        "coachingCue": "Exhale through peak drive; inhale smoothly on the controlled return.",
-                                        "phaseProgress": 0.24,
-                                        "imageUrl": "/images/exercises/walking-dumbbell-lunge/step-04-return-muscle.webp?v=4",
-                                        "imageSource": "minio",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-04-return-muscle.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000
-                              }
-                    ],
-                    "instructionImages": {
-                              "1": {
-                                        "id": "static-img-walking-dumbbell-lunge-step-1",
-                                        "exerciseId": "ex-walking-dumbbell-lunge",
-                                        "mediaType": "IMAGE",
-                                        "stepNumber": 1,
-                                        "angle": "front",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-01-starting.webp",
-                                        "originalFilename": "step-01-starting.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000,
-                                        "width": 1280,
-                                        "height": 720,
-                                        "targetMusclePart": "Quads & Glutes",
-                                        "streamUrl": "/images/exercises/walking-dumbbell-lunge/step-01-starting.webp?v=4",
-                                        "signedUrl": "/images/exercises/walking-dumbbell-lunge/step-01-starting.webp?v=4",
-                                        "updatedAt": "2026-11-30T00:00:00.000Z"
-                              },
-                              "2": {
-                                        "id": "static-img-walking-dumbbell-lunge-step-2",
-                                        "exerciseId": "ex-walking-dumbbell-lunge",
-                                        "mediaType": "IMAGE",
-                                        "stepNumber": 2,
-                                        "angle": "front",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-02-movement.webp",
-                                        "originalFilename": "step-02-movement.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000,
-                                        "width": 1280,
-                                        "height": 720,
-                                        "targetMusclePart": "Quads & Glutes",
-                                        "streamUrl": "/images/exercises/walking-dumbbell-lunge/step-02-movement.webp?v=4",
-                                        "signedUrl": "/images/exercises/walking-dumbbell-lunge/step-02-movement.webp?v=4",
-                                        "updatedAt": "2026-11-30T00:00:00.000Z"
-                              },
-                              "3": {
-                                        "id": "static-img-walking-dumbbell-lunge-step-3",
-                                        "exerciseId": "ex-walking-dumbbell-lunge",
-                                        "mediaType": "IMAGE",
-                                        "stepNumber": 3,
-                                        "angle": "front",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-03-contraction.webp",
-                                        "originalFilename": "step-03-contraction.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000,
-                                        "width": 1280,
-                                        "height": 720,
-                                        "targetMusclePart": "Quads & Glutes",
-                                        "streamUrl": "/images/exercises/walking-dumbbell-lunge/step-03-contraction.webp?v=4",
-                                        "signedUrl": "/images/exercises/walking-dumbbell-lunge/step-03-contraction.webp?v=4",
-                                        "updatedAt": "2026-11-30T00:00:00.000Z"
-                              },
-                              "4": {
-                                        "id": "static-img-walking-dumbbell-lunge-step-4",
-                                        "exerciseId": "ex-walking-dumbbell-lunge",
-                                        "mediaType": "IMAGE",
-                                        "stepNumber": 4,
-                                        "angle": "front",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-04-return-muscle.webp",
-                                        "originalFilename": "step-04-return-muscle.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000,
-                                        "width": 1280,
-                                        "height": 720,
-                                        "targetMusclePart": "Quads & Glutes",
-                                        "streamUrl": "/images/exercises/walking-dumbbell-lunge/step-04-return-muscle.webp?v=4",
-                                        "signedUrl": "/images/exercises/walking-dumbbell-lunge/step-04-return-muscle.webp?v=4",
-                                        "updatedAt": "2026-11-30T00:00:00.000Z"
-                              }
-                    },
-                    "mediaItems": [
-                              {
-                                        "id": "static-img-walking-dumbbell-lunge-step-1",
-                                        "exerciseId": "ex-walking-dumbbell-lunge",
-                                        "mediaType": "IMAGE",
-                                        "stepNumber": 1,
-                                        "angle": "front",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-01-starting.webp",
-                                        "originalFilename": "step-01-starting.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000,
-                                        "width": 1280,
-                                        "height": 720,
-                                        "targetMusclePart": "Quads & Glutes",
-                                        "streamUrl": "/images/exercises/walking-dumbbell-lunge/step-01-starting.webp?v=4",
-                                        "signedUrl": "/images/exercises/walking-dumbbell-lunge/step-01-starting.webp?v=4",
-                                        "updatedAt": "2026-11-30T00:00:00.000Z"
-                              },
-                              {
-                                        "id": "static-img-walking-dumbbell-lunge-step-2",
-                                        "exerciseId": "ex-walking-dumbbell-lunge",
-                                        "mediaType": "IMAGE",
-                                        "stepNumber": 2,
-                                        "angle": "front",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-02-movement.webp",
-                                        "originalFilename": "step-02-movement.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000,
-                                        "width": 1280,
-                                        "height": 720,
-                                        "targetMusclePart": "Quads & Glutes",
-                                        "streamUrl": "/images/exercises/walking-dumbbell-lunge/step-02-movement.webp?v=4",
-                                        "signedUrl": "/images/exercises/walking-dumbbell-lunge/step-02-movement.webp?v=4",
-                                        "updatedAt": "2026-11-30T00:00:00.000Z"
-                              },
-                              {
-                                        "id": "static-img-walking-dumbbell-lunge-step-3",
-                                        "exerciseId": "ex-walking-dumbbell-lunge",
-                                        "mediaType": "IMAGE",
-                                        "stepNumber": 3,
-                                        "angle": "front",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-03-contraction.webp",
-                                        "originalFilename": "step-03-contraction.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000,
-                                        "width": 1280,
-                                        "height": 720,
-                                        "targetMusclePart": "Quads & Glutes",
-                                        "streamUrl": "/images/exercises/walking-dumbbell-lunge/step-03-contraction.webp?v=4",
-                                        "signedUrl": "/images/exercises/walking-dumbbell-lunge/step-03-contraction.webp?v=4",
-                                        "updatedAt": "2026-11-30T00:00:00.000Z"
-                              },
-                              {
-                                        "id": "static-img-walking-dumbbell-lunge-step-4",
-                                        "exerciseId": "ex-walking-dumbbell-lunge",
-                                        "mediaType": "IMAGE",
-                                        "stepNumber": 4,
-                                        "angle": "front",
-                                        "objectKey": "exercises/walking-dumbbell-lunge/step-04-return-muscle.webp",
-                                        "originalFilename": "step-04-return-muscle.webp",
-                                        "mimeType": "image/webp",
-                                        "fileSize": 64000,
-                                        "width": 1280,
-                                        "height": 720,
-                                        "targetMusclePart": "Quads & Glutes",
-                                        "streamUrl": "/images/exercises/walking-dumbbell-lunge/step-04-return-muscle.webp?v=4",
-                                        "signedUrl": "/images/exercises/walking-dumbbell-lunge/step-04-return-muscle.webp?v=4",
                                         "updatedAt": "2026-11-30T00:00:00.000Z"
                               }
                     ]
@@ -27651,10 +27859,10 @@
                               "/images/exercises/barbell-hip-thrust/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/barbell-hip-thrust/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=SEdqd1n0cvg",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/barbell-hip-thrust/video.mp4?v=1",
+                    "videoUrl": "/exercises/barbell-hip-thrust/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -28040,10 +28248,10 @@
                               "/images/exercises/bodyweight-glute-bridge/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/bodyweight-glute-bridge/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=OUgsJ8-Vi0E",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/bodyweight-glute-bridge/video.mp4?v=1",
+                    "videoUrl": "/exercises/bodyweight-glute-bridge/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -28400,10 +28608,10 @@
                               "/images/exercises/cable-glute-kickback/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/cable-glute-kickback/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=dJa_Nf4zd40",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/cable-glute-kickback/video.mp4?v=1",
+                    "videoUrl": "/exercises/cable-glute-kickback/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -28845,10 +29053,10 @@
                               "/images/exercises/sumo-barbell-deadlift/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/sumo-barbell-deadlift/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=XsrD5y8EIKU",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/sumo-barbell-deadlift/video.mp4?v=1",
+                    "videoUrl": "/exercises/sumo-barbell-deadlift/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -29190,10 +29398,10 @@
                               "/images/exercises/standing-machine-calf-raise/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/standing-machine-calf-raise/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=gwLzBJYoWlI",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/standing-machine-calf-raise/video.mp4?v=1",
+                    "videoUrl": "/exercises/standing-machine-calf-raise/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -29448,6 +29656,152 @@
                     ]
           },
           {
+                    "id": "ex-smith-machine-calf-raise",
+                    "slug": "smith-machine-calf-raise",
+                    "name": "Smith Machine Calf Raise",
+                    "bodyPart": "Calves",
+                    "category": "Calves",
+                    "muscleGroupId": "mg-calves",
+                    "muscleGroup": {
+                              "id": "mg-calves",
+                              "slug": "calves",
+                              "name": "Calves",
+                              "description": "Lower-leg plantarflexors providing ankle stability, explosive push-off, and lower-limb shock absorption.",
+                              "bodyRegion": "Lower Body",
+                              "displayOrder": 10
+                    },
+                    "difficulty": "BEGINNER",
+                    "exerciseType": "ISOLATION",
+                    "forceType": "Push",
+                    "targetMusclePart": "Upper Calf (Medial & Lateral Gastrocnemius)",
+                    "targetPortion": "Upper Calf (Medial & Lateral Gastrocnemius)",
+                    "targetEquipment": "Smith Machine",
+                    "description": "A guided straight-leg standing calf raise performed inside a Smith machine over a step block to load the medial and lateral gastrocnemius safely with fixed bar stability and heavy progressive overload.",
+                    "startingPosition": "Place a sturdy calf block or weight plates directly beneath the Smith machine bar, step up with the balls of your feet along the front edge of the block, rest the padded bar comfortably across your upper traps, unhook the safety latches, and keep knees straight with a tiny soft unlock.",
+                    "recommendedSets": "4 sets",
+                    "recommendedReps": "12–15 reps",
+                    "restDuration": "60 seconds",
+                    "commonMistakes": [
+                              "Bouncing rapidly off the bottom stretch using elastic Achilles tendon recoil",
+                              "Flexing the knees mid-rep instead of keeping legs straight to target the upper calf",
+                              "Positioning the calf block forward or behind the bar path, creating awkward lower-back lean"
+                    ],
+                    "safetyTips": [
+                              "Pause for 2 full seconds in the deep bottom stretch on every rep to remove tendon bounce and load the gastrocnemius cleanly.",
+                              "Set the Smith machine lower safety stops just below bottom heel drop height before unracking heavy loads."
+                    ],
+                    "movementDifferences": "Allows infinite plate-loaded progression and bar pad positioning on a fixed vertical track when a dedicated standing calf machine is unavailable or maxed out.",
+                    "advantages": [
+                              "Enables heavy progressive overload in any gym equipped with a Smith machine and step block",
+                              "Integrated safety catches allow easy racking and high-effort sets to near failure safely"
+                    ],
+                    "limitations": [
+                              "Places vertical compression down the upper traps and spine compared with seated or leg-press calf presses"
+                    ],
+                    "isPopular": true,
+                    "primaryMuscles": [
+                              {
+                                        "id": "m-calves",
+                                        "slug": "calves",
+                                        "name": "Calves",
+                                        "scientificName": "Gastrocnemius (Medial & Lateral Heads) & Soleus",
+                                        "bodySide": "BOTH",
+                                        "svgRegionId": "calves",
+                                        "shortDescription": "Diamond-shaped gastrocnemius and deep soleus muscle on the lower leg that power walking, running, and jumping.",
+                                        "anatomicalFunction": "Ankle plantarflexion (pointing toes downward / rising onto balls of the feet).",
+                                        "trainingTip": "Pause for 2 full seconds at the bottom stretch of every rep to eliminate Achilles tendon bounce and force muscle work.",
+                                        "muscleGroupId": "mg-calves",
+                                        "muscleGroup": {
+                                                  "id": "mg-calves",
+                                                  "slug": "calves",
+                                                  "name": "Calves",
+                                                  "description": "Lower-leg plantarflexors providing ankle stability, explosive push-off, and lower-limb shock absorption.",
+                                                  "bodyRegion": "Lower Body",
+                                                  "displayOrder": 10
+                                        },
+                                        "activationPercent": 97
+                              }
+                    ],
+                    "secondaryMuscles": [],
+                    "equipment": [
+                              {
+                                        "id": "eq-smith",
+                                        "slug": "smith-machine",
+                                        "name": "Smith Machine",
+                                        "category": "Benches & Racks",
+                                        "description": "Fixed vertical track barbell system with integrated safety catches for controlled pressing and calf work.",
+                                        "exerciseCount": 1
+                              }
+                    ],
+                    "fourStepImagePaths": [],
+                    "localMp4VideoPath": "/exercises/smith-machine-calf-raise/video.mp4",
+                    "hasLocalMp4Video": true,
+                    "youtubeUrl": null,
+                    "mediaUrl": "/exercises/smith-machine-calf-raise/video.mp4?v=1",
+                    "videoUrl": "/exercises/smith-machine-calf-raise/video.mp4?v=1",
+                    "sideVideoUrl": null,
+                    "videoNotes": null,
+                    "hasCustomVideo": false,
+                    "videoUpdatedAt": null,
+                    "instructions": [
+                              {
+                                        "stepNumber": 1,
+                                        "stageRole": "Starting Position",
+                                        "title": "Set Balls of Feet Under Smith Bar",
+                                        "instruction": "Place a secure calf block squarely beneath the Smith bar, rest the bar across your upper traps, position the balls of your feet along the block edge with heels hanging free, unrack the bar, and keep knees straight.",
+                                        "coachingCue": "Knees straight, bar balanced vertically over mid-foot.",
+                                        "phaseProgress": 0.06,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 2,
+                                        "stageRole": "Movement / Execution",
+                                        "title": "Lower Heels Into Deep 2-Second Stretch",
+                                        "instruction": "Slowly lower your heels as far below the edge of the block as ankle mobility allows and pause for 1–2 seconds at the bottom to load the gastrocnemius cleanly.",
+                                        "coachingCue": "Controlled stretch; eliminate all tendon bounce.",
+                                        "phaseProgress": 0.52,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 3,
+                                        "stageRole": "Peak Contraction",
+                                        "title": "Drive High Onto Balls of Feet & Squeeze",
+                                        "instruction": "Push powerfully through the ball of your big toe straight up the fixed vertical track to maximum tip-toe height and squeeze the upper calves firmly for 1 full beat.",
+                                        "coachingCue": "Rise as high as possible and hold top contraction.",
+                                        "phaseProgress": 0.98,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              },
+                              {
+                                        "stepNumber": 4,
+                                        "stageRole": "Controlled Return & Muscle Activation",
+                                        "title": "Descend Smoothly Back Into Full Ankle Stretch",
+                                        "instruction": "Lower heels slowly across 2–3 seconds under constant resistance down to full dorsiflexion, keeping Medial & Lateral Gastrocnemius engaged without twisting the ankles.",
+                                        "coachingCue": "Smooth 2–3 second eccentric descent per repetition.",
+                                        "phaseProgress": 0.24,
+                                        "imageUrl": null,
+                                        "imageSource": null,
+                                        "objectKey": null,
+                                        "mimeType": null,
+                                        "fileSize": 0
+                              }
+                    ],
+                    "stepImages": [],
+                    "instructionImages": {},
+                    "mediaItems": []
+          },
+          {
                     "id": "ex-seated-calf-raise",
                     "slug": "seated-calf-raise",
                     "name": "Seated Calf Raise",
@@ -29528,10 +29882,10 @@
                               "/images/exercises/seated-calf-raise/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/seated-calf-raise/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=JbyjNymZOt0",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/seated-calf-raise/video.mp4?v=1",
+                    "videoUrl": "/exercises/seated-calf-raise/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -29866,10 +30220,10 @@
                               "/images/exercises/leg-press-calf-press/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/leg-press-calf-press/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=KxEYX_cuesM",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/leg-press-calf-press/video.mp4?v=1",
+                    "videoUrl": "/exercises/leg-press-calf-press/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,
@@ -30211,10 +30565,10 @@
                               "/images/exercises/single-leg-dumbbell-calf-raise/step-04-return-muscle.webp?v=4"
                     ],
                     "localMp4VideoPath": "/exercises/single-leg-dumbbell-calf-raise/video.mp4",
-                    "hasLocalMp4Video": false,
+                    "hasLocalMp4Video": true,
                     "youtubeUrl": "https://www.youtube.com/watch?v=wxwY7GXxL4k",
-                    "mediaUrl": null,
-                    "videoUrl": null,
+                    "mediaUrl": "/exercises/single-leg-dumbbell-calf-raise/video.mp4?v=1",
+                    "videoUrl": "/exercises/single-leg-dumbbell-calf-raise/video.mp4?v=1",
                     "sideVideoUrl": null,
                     "videoNotes": null,
                     "hasCustomVideo": false,

@@ -190,7 +190,7 @@ export function SecureRangeVideoPlayer({
         loop
         muted
         playsInline
-        preload="metadata"
+        preload="auto"
         controls={controls}
         onLoadedData={() => setLoadingVideo(false)}
         onCanPlay={() => setLoadingVideo(false)}

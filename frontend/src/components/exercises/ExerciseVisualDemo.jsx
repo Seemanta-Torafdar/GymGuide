@@ -58,7 +58,6 @@ export const UPLOADED_SINGLE_IMAGE_EXERCISES = {
   'lying-hamstring-leg-curl':
     '/images/exercises/lying-hamstring-leg-curl/four-step-grid.webp?v=74',
   'bulgarian-split-squat': '/images/exercises/bulgarian-split-squat/four-step-grid.webp?v=74',
-  'walking-dumbbell-lunge': '/images/exercises/walking-dumbbell-lunge/four-step-grid.webp?v=74',
   'romanian-deadlift': '/images/exercises/romanian-deadlift/four-step-grid.webp?v=74',
   'barbell-back-squat': '/images/exercises/barbell-back-squat/four-step-grid.webp?v=74',
   'cable-glute-kickback': '/images/exercises/cable-glute-kickback/four-step-grid.webp?v=74',
